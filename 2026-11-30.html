@@ -1,0 +1,611 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#14150f"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="apple-touch-icon.png"><title>PodcastLM — Monday, 30 November 2026</title><style>
+:root{
+  --bg:#fbfbfa; --panel:#fff; --ink:#1a1a18; --muted:#6b6b66; --line:#e6e4df;
+  --accent:#b4552d; --accent-soft:#fdf3ee;
+  --long:#1a7340; --short:#c0392b; --watch:#2563a8; --reduce:#b8730f;
+  --radius:10px;
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#14150f; --panel:#1c1d16; --ink:#eceade; --muted:#a3a094;
+         --line:#2f3126; --accent:#e08a5f; --accent-soft:#241a13;
+         --long:#5cc98a; --short:#ef7d6e; --watch:#7db3e8; --reduce:#e0a44a; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+     line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px 96px}
+
+/* masthead */
+header.top{border-bottom:1px solid var(--line);background:var(--panel);
+           position:sticky;top:0;z-index:20;backdrop-filter:saturate(1.4) blur(6px)}
+header.top .wrap{padding-top:14px;padding-bottom:14px;display:flex;
+                 align-items:baseline;gap:14px;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-.01em}
+.brand a{color:inherit}
+.crumb{color:var(--muted);font-size:13px}
+.crumb a{color:var(--muted)}
+/* header action — sits right, stays a 44px tap target on a phone */
+.btn{display:inline-flex;align-items:center;gap:2px;
+     padding:9px 15px;min-height:38px;border:1px solid var(--line);
+     border-radius:99px;background:var(--bg);color:var(--ink);
+     font-size:13.5px;font-weight:550;white-space:nowrap;line-height:1}
+.btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.btn:active{transform:translateY(1px)}
+
+/* hero */
+.hero{padding:44px 0 26px}
+.hero h1{font-family:var(--serif);font-size:clamp(30px,5vw,42px);line-height:1.12;
+         margin:0 0 10px;letter-spacing:-.02em;font-weight:600}
+.hero .meta{color:var(--muted);font-size:14px}
+.pill{display:inline-block;padding:2px 9px;border:1px solid var(--line);
+      border-radius:99px;font-size:12px;color:var(--muted);margin-right:6px}
+
+/* sections */
+section{padding:28px 0 4px;border-top:1px solid var(--line)}
+section:first-of-type{border-top:none}
+h2{font-family:var(--serif);font-size:13px;font-weight:700;text-transform:uppercase;
+   letter-spacing:.14em;color:var(--accent);margin:0 0 16px}
+h3{font-family:var(--serif);font-size:21px;font-weight:600;margin:28px 0 8px;
+   letter-spacing:-.01em}
+p{margin:0 0 13px}
+ul{margin:0 0 14px;padding-left:20px}
+li{margin:5px 0}
+strong{font-weight:650}
+.tag{font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+
+/* TL;DR */
+.tldr{background:var(--accent-soft);border:1px solid var(--line);
+      border-left:3px solid var(--accent);border-radius:var(--radius);
+      padding:18px 20px;margin-bottom:6px}
+.tldr p:last-child,.tldr ul:last-child{margin-bottom:0}
+.tldr ul{list-style:none;padding-left:0}
+.tldr li{padding-left:15px;position:relative}
+.tldr li::before{content:'—';position:absolute;left:0;color:var(--accent)}
+
+/* trade cards */
+.cards{display:grid;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+      padding:15px 17px}
+.card .head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:7px}
+.card .asset{font-family:var(--serif);font-size:18px;font-weight:600}
+.card .who{color:var(--muted);font-size:13px}
+.card p{margin:6px 0 0;font-size:14.5px}
+.card .label{color:var(--muted);font-size:11px;text-transform:uppercase;
+             letter-spacing:.08em;margin-right:5px}
+.dir-long{color:var(--long)} .dir-short{color:var(--short)}
+.dir-avoid{color:var(--short)} .dir-reduce{color:var(--reduce)}
+.dir-watching{color:var(--watch)} .dir-other{color:var(--muted)}
+.tier{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);
+      margin:22px 0 10px;padding-bottom:5px;border-bottom:1px dashed var(--line)}
+
+/* topics */
+.topic{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--muted);
+       border-radius:var(--radius);padding:15px 17px;margin:12px 0}
+.topic .t{font-weight:650;margin-bottom:9px}
+
+/* index */
+.days{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:9px}
+.days a{display:flex;justify-content:space-between;align-items:center;gap:14px;
+        background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+        padding:14px 17px;color:inherit}
+.days a:hover{border-color:var(--accent);text-decoration:none}
+.days .d{font-family:var(--serif);font-size:17px;font-weight:600}
+.days .s{color:var(--muted);font-size:13px;text-align:right}
+
+
+/* right-side outline rail (desktop) */
+.layout{display:block}
+@media(min-width:1150px){
+  .layout{display:grid;grid-template-columns:minmax(0,820px) 220px;gap:44px;
+          max-width:1120px;margin:0 auto;padding:0 20px}
+  .layout>.wrap{max-width:none;padding:0}
+  .layout .rail{display:block}
+}
+.rail{display:none;position:sticky;top:76px;align-self:start;max-height:calc(100vh - 100px);
+      overflow-y:auto;padding:8px 0 24px;font-size:12.5px}
+.rail .rt{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);
+          margin-bottom:10px}
+.rail a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--line);
+        line-height:1.4}
+.rail a:hover{color:var(--accent);text-decoration:none}
+.rail a.on{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+
+/* floating buttons */
+.fab{position:fixed;right:16px;z-index:40;display:flex;align-items:center;justify-content:center;
+     width:44px;height:44px;border-radius:50%;background:var(--panel);color:var(--ink);
+     border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:18px;
+     cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.fab.show{opacity:1;pointer-events:auto}
+.fab:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+#fab-top{bottom:18px}
+#fab-toc{bottom:72px}
+@media(min-width:1150px){#fab-toc{display:none}}
+
+/* outline drawer (mobile) */
+.drawer-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;opacity:0;
+           pointer-events:none;transition:opacity .2s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(320px,85vw);background:var(--panel);
+        z-index:61;transform:translateX(105%);transition:transform .22s ease;
+        padding:20px 18px;overflow-y:auto;border-left:1px solid var(--line)}
+body.drawer-open .drawer{transform:none}
+body.drawer-open .drawer-bg{opacity:1;pointer-events:auto}
+.drawer .rt{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);
+            margin:2px 0 12px}
+.drawer a{display:block;padding:9px 10px;border-radius:8px;color:var(--ink);font-size:14.5px}
+.drawer a:hover{background:var(--accent-soft);text-decoration:none}
+.drawer a.on{color:var(--accent);font-weight:600}
+
+/* search */
+.sbtn{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;min-height:36px;
+      border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--muted);
+      font-size:13px;cursor:pointer;white-space:nowrap}
+.sbtn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.search-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:70;opacity:0;
+           pointer-events:none;transition:opacity .15s}
+.search-box{position:fixed;top:min(12vh,110px);left:50%;transform:translateX(-50%) scale(.98);
+            width:min(620px,92vw);background:var(--panel);border:1px solid var(--line);
+            border-radius:14px;z-index:71;opacity:0;pointer-events:none;transition:all .15s;
+            box-shadow:0 18px 60px rgba(0,0,0,.35);overflow:hidden}
+body.search-open .search-bg{opacity:1;pointer-events:auto}
+body.search-open .search-box{opacity:1;pointer-events:auto;transform:translateX(-50%) scale(1)}
+.search-box input{width:100%;border:0;outline:0;background:transparent;color:var(--ink);
+                  font-size:17px;padding:17px 19px;border-bottom:1px solid var(--line);
+                  font-family:var(--sans)}
+.search-res{max-height:52vh;overflow-y:auto;padding:8px}
+.search-res a{display:block;padding:10px 12px;border-radius:9px;color:var(--ink)}
+.search-res a:hover,.search-res a.sel{background:var(--accent-soft);text-decoration:none}
+.search-res .st{font-weight:600;font-size:14.5px}
+.search-res .ss{color:var(--muted);font-size:12.5px;margin-top:1px}
+.search-res .empty{padding:16px;color:var(--muted);font-size:14px;text-align:center}
+
+/* episode cards inside a digest's episode index */
+.eplist{display:grid;gap:10px}
+.eplist a.epc{display:block;background:var(--panel);border:1px solid var(--line);
+              border-radius:var(--radius);padding:13px 16px;color:inherit}
+.eplist a.epc:hover{border-color:var(--accent);text-decoration:none}
+.eplist .epc .es{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.eplist .epc .et{font-family:var(--serif);font-size:16.5px;font-weight:600;margin:2px 0 3px}
+.eplist .epc .em{color:var(--muted);font-size:13px}
+.eplist div.epc{background:var(--panel);border:1px solid var(--line);opacity:.75;
+                border-radius:var(--radius);padding:13px 16px}
+
+/* episode page */
+blockquote.q{margin:14px 0;padding:13px 17px;background:var(--panel);border-left:3px solid var(--accent);
+             border-radius:var(--radius);font-family:var(--serif);font-size:16px;font-style:italic}
+blockquote.q .qw{display:block;margin-top:7px;font-family:var(--sans);font-size:12.5px;
+                 font-style:normal;color:var(--muted)}
+.verdict{background:var(--accent-soft);border:1px solid var(--line);border-left:3px solid var(--accent);
+         border-radius:var(--radius);padding:15px 18px;font-family:var(--serif);font-size:16.5px}
+.ivrow{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);
+       font-size:14.5px;flex-wrap:wrap}
+.ivrow:last-child{border-bottom:0}
+.ivrow .who{font-weight:600;min-width:130px}
+.ivrow .what{color:var(--ink)}
+
+footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);
+       color:var(--muted);font-size:12.5px}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+      padding:12px 15px;font-size:12.5px;color:var(--muted);margin-top:20px}
+@media(max-width:600px){
+  .hero{padding:30px 0 20px}
+  nav.toc{position:static}
+  .card .head{gap:6px}
+}
+
+/* ── thoughts: highlight-to-save journaling ─────────────────────────────
+   Everything here is device-local (localStorage). No account, no backend,
+   nothing leaves the browser — which is also why the Thoughts page carries
+   an export: localStorage does not sync between a phone and a laptop. */
+.tpill{position:absolute;z-index:90;display:none;align-items:center;gap:6px;
+       padding:9px 14px;min-height:40px;border-radius:99px;border:1px solid var(--line);
+       background:var(--panel);color:var(--ink);font:550 13.5px/1 var(--sans);
+       box-shadow:0 6px 22px rgba(0,0,0,.18);cursor:pointer;white-space:nowrap}
+.tpill.show{display:inline-flex}
+.tpill:active{transform:translateY(1px)}
+.tcomp-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;opacity:0;
+          pointer-events:none;transition:opacity .16s}
+.tcomp{position:fixed;z-index:101;left:50%;transform:translateX(-50%) scale(.98);
+       top:min(9vh,80px);width:min(640px,94vw);background:var(--panel);
+       border:1px solid var(--line);border-radius:14px;opacity:0;pointer-events:none;
+       box-shadow:0 20px 60px rgba(0,0,0,.34);transition:opacity .16s,transform .16s;
+       overflow:hidden}
+body.tcomp-open .tcomp-bg{opacity:1;pointer-events:auto}
+body.tcomp-open .tcomp{opacity:1;pointer-events:auto;transform:translateX(-50%) scale(1)}
+.tcomp .th{padding:14px 18px;border-bottom:1px solid var(--line);
+           font:600 14px/1.3 var(--sans);display:flex;align-items:center;gap:8px}
+.tcomp .th .x{margin-left:auto;cursor:pointer;color:var(--muted);font-size:20px;
+              line-height:1;padding:2px 6px}
+.tcomp blockquote{margin:0;padding:14px 18px;border-left:3px solid var(--accent);
+       background:var(--accent-soft);font-family:var(--serif);font-size:15.5px;
+       line-height:1.55;max-height:31vh;overflow-y:auto}
+.tcomp textarea{width:100%;border:0;outline:0;background:transparent;color:var(--ink);
+       font:15px/1.6 var(--sans);padding:14px 18px;min-height:104px;resize:vertical}
+.tcomp .tf{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--line);
+           align-items:center;flex-wrap:wrap}
+.tcomp .src{color:var(--muted);font-size:12.5px;margin-right:auto;
+            overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:52%}
+.tbtn{padding:9px 16px;min-height:38px;border-radius:99px;border:1px solid var(--line);
+      background:var(--bg);color:var(--ink);font:550 13.5px/1 var(--sans);cursor:pointer}
+.tbtn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.tbtn:active{transform:translateY(1px)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(12px);
+       background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:99px;
+       font:550 13.5px/1 var(--sans);z-index:120;opacity:0;pointer-events:none;
+       transition:opacity .2s,transform .2s;box-shadow:0 8px 26px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.tbadge{display:inline-block;min-width:17px;padding:0 5px;margin-left:5px;
+        border-radius:99px;background:var(--accent);color:#fff;
+        font:600 11px/17px var(--sans);text-align:center;vertical-align:middle}
+.tbadge:empty,.tbadge[data-n="0"]{display:none}
+/* saved passages keep a mark on the page they came from */
+mark.tmark{background:var(--accent-soft);color:inherit;
+           box-shadow:inset 0 -2px 0 var(--accent);border-radius:2px}
+
+/* thoughts page */
+.th-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+         padding:16px 18px;margin:0 0 14px}
+.th-card blockquote{margin:0 0 10px;padding-left:13px;border-left:3px solid var(--accent);
+         font-family:var(--serif);font-size:15.5px;line-height:1.55;color:var(--ink)}
+.th-card .note{white-space:pre-wrap;font-size:15px;line-height:1.6;margin:0 0 10px}
+.th-card .note:empty{display:none}
+.th-card .m{display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+            color:var(--muted);font-size:12.5px}
+.th-card .m .del{margin-left:auto;cursor:pointer;border:0;background:none;
+                 color:var(--muted);font-size:12.5px;padding:4px}
+.th-card .m .del:hover{color:var(--short)}
+.th-tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px;align-items:center}
+.th-tools input[type=search]{flex:1;min-width:180px;padding:10px 14px;border-radius:99px;
+      border:1px solid var(--line);background:var(--panel);color:var(--ink);font:14px var(--sans)}
+.th-empty{text-align:center;padding:56px 20px;color:var(--muted)}
+.th-empty .big{font-size:34px;margin-bottom:10px}
+/* header actions wrap instead of overflowing once there are four of them */
+.hbtns{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:560px){
+  header.top .wrap{gap:8px}
+  .hbtns{gap:6px;width:100%;justify-content:flex-start}
+  .btn{padding:8px 12px;font-size:13px}
+}
+
+/* calls table */
+.c-chips{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px}
+.c-chips button{padding:7px 13px;min-height:36px;border-radius:99px;cursor:pointer;
+  border:1px solid var(--line);background:var(--panel);color:var(--muted);
+  font:550 13px/1 var(--sans);display:inline-flex;align-items:center;gap:6px}
+.c-chips button.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.c-chips .n{font-size:11px;opacity:.75}
+.c-tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.c-tools input,.c-tools select{padding:9px 13px;border-radius:99px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);font:13.5px var(--sans);min-height:38px}
+.c-tools input{flex:1;min-width:180px}
+.c-count{color:var(--muted);font-size:12.5px;margin:0 0 10px}
+.c-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--panel)}
+.ctab{width:100%;border-collapse:collapse;font-size:14px}
+.ctab th{text-align:left;font:600 11px/1 var(--sans);text-transform:uppercase;
+  letter-spacing:.1em;color:var(--muted);padding:12px 14px;border-bottom:1px solid var(--line);
+  position:sticky;top:0;background:var(--panel);z-index:1}
+.ctab td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.ctab tr:last-child td{border-bottom:0}
+.ctab .cd{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.ctab .cw{font-weight:600;min-width:130px}
+.ctab .cs{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+.ctab .ca{min-width:220px}
+.ctab .ca a{font-weight:600}
+.ctab .cr{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.ctab .cempty{text-align:center;color:var(--muted);padding:34px}
+@media(max-width:640px){
+  .ctab thead{display:none}
+  .ctab,.ctab tbody,.ctab tr,.ctab td{display:block;width:100%}
+  .ctab tr{border-bottom:1px solid var(--line);padding:12px 14px}
+  .ctab tr:last-child{border-bottom:0}
+  .ctab td{border:0;padding:2px 0}
+  .ctab .cd{font-size:12px}
+}
+#th-import{display:none;width:100%;margin:14px 0 0;padding:12px;border-radius:10px;
+      border:1px solid var(--line);background:var(--panel);color:var(--ink);
+      font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;min-height:120px}
+</style><script>window.PLM_SYNC={"url": "https://script.google.com/macros/s/AKfycbx2ObwbqlptbkCgTLSFxxhli-fkEfYknFLGTx3hVSaVK1tsHUgzzV1q_yXkHrfXFyq1zg/exec", "key": "1FbfvC8B6hV8n1eTfvQ5I9khFoWjtiqj"};</script></head><body data-root="" data-canon="2026-11-30.html"><header class="top"><div class="wrap"><span class="brand"><a href="index.html">PodcastLM</a></span><span class="crumb">Monday, 30 November 2026</span><span class="hbtns"><button class="sbtn" type="button">⌕ Search</button><a class="btn" href="weekly.html">◷&nbsp; Weekly</a><a class="btn" href="calls.html">◈&nbsp; Calls</a><a class="btn" href="thoughts.html">✎&nbsp; Thoughts<span class="tbadge" data-n="0"></span></a><a class="btn" href="archive.html">☰&nbsp; Archive</a></span></div></header><div class="layout"><div class="wrap"><div class="hero"><h1>Monday, 30 November 2026</h1><div class="meta"><span class="pill">3 episodes (4 files — 1 arrived twice from two sources)</span>Investment Analysis &amp; Factors, Macroeconomics &amp; Strategy</div></div><section id="tl-dr-read-this-first"><h2>TL;DR (read this first)</h2><div class="tldr"><p>Felix Zulauf&#x27;s detailed roadmap for a final, vicious equity melt-up into Q1 2027 followed by a brutal crash dominates today&#x27;s macro narrative. This forecast of a &quot;panic decline&quot; creates a stark contrast with Tavi Costa&#x27;s urgent call to buy the dip in hard assets, particularly precious metals, which he sees as a career-defining opportunity. The core debate is one of timing and asset class leadership: whether to ride a final wave in overvalued tech or rotate immediately into undervalued commodities for the next phase of the cycle.</p>
+<ul><li>CENTRAL TENSION: A final, vicious equity rally into Q1 2027 (Zulauf) vs. an immediate, powerful rotation into hard assets (Costa).</li><li>TOP THEME: The Final Melt-Up &amp; Crash Cycle: A detailed forecast for a stock rally to new highs before a 30-50% crash in 2027.</li><li>DIVERGENT: Copper: Felix Zulauf is explicitly short, forecasting a 50% price drop, while Tavi Costa is avoiding it but sees AI buildout driving long-term commodity demand.</li><li>HIGH-CONVICTION TRADE: Long Gold, supported by Felix Zulauf and Tavi Costa, who both see the current weakness as a significant buying opportunity.</li><li>CALENDAR: Spring 2027, the inflection point identified by Felix Zulauf for the start of a &quot;brutal crash&quot; in equities.</li></ul></div></section>
+<section id="trade-ideas-positions"><h2>TRADE IDEAS &amp; POSITIONS</h2><div class="cards"><div class="tier">HIGH CONVICTION</div>
+<div class="card"><div class="head"><span class="asset">Gold</span><span class="tag dir-long">LONG / BUY</span><span class="who">Tavi Costa — Adam Taggart | Thoughtful Money · Felix Zulauf — The Monetary Matters Network</span></div><p><span class="label">why</span>Both speakers see the fundamental thesis for hard assets as intact or strengthening. Costa points to sovereign buying and a mid-cycle correction within a larger bull market. Zulauf expects gold to rally with stocks in Q1 2027 and then diverge to the upside during a systemic crisis in H2 2027.</p><p><span class="label">context</span>Zulauf&#x27;s buy level is below $4,000. Costa sees this as a strategic, long-term entry point.</p><p><span class="label">voices</span>Tavi Costa — Adam Taggart | Thoughtful Money: Views the current market as &quot;one of the best windows of opportunities&quot; in his career to buy gold. · Felix Zulauf — The Monetary Matters Network: Advises buying gold below $4,000, seeing the recent dip as a liquidation-driven event creating a buying opportunity.</p></div>
+<div class="tier">OPPORTUNISTIC</div>
+<div class="card"><div class="head"><span class="asset">Silver Companies</span><span class="tag dir-long">LONG</span><span class="who">Tavi Costa — Adam Taggart | Thoughtful Money</span></div><p><span class="label">Tavi Costa — Adam Taggart | Thoughtful Money</span>Believes they have &quot;never been so undervalued,&quot; with some producing at sub-$15/oz while prices are near $40, creating incredible margins. He sees a potentially &quot;very explosive&quot; setup due to tight capital structures.</p><p><span class="label">context</span>65% of his fund is invested in silver companies.</p></div>
+<div class="card"><div class="head"><span class="asset">US Long-Term Bonds (e.g., 10-Year Treasuries)</span><span class="tag dir-long">LONG / BULLISH</span><span class="who">Felix Zulauf — The Monetary Matters Network</span></div><p><span class="label">Felix Zulauf — The Monetary Matters Network</span>Forecasts a 200 basis point decline in 10-year Treasury yields over the next 12 months, driven by an anticipated economic slowdown, falling inflation, and the market having already overtightened financial conditions.</p><p><span class="label">context</span>Believes yields peaked a few weeks ago in the 5.25% to 5.5% range.</p></div>
+<div class="card"><div class="head"><span class="asset">US Dollar</span><span class="tag dir-short">SHORT / BEARISH</span><span class="who">Felix Zulauf — The Monetary Matters Network</span></div><p><span class="label">Felix Zulauf — The Monetary Matters Network</span>Predicts a sharp weakening next year due to capital outflows from the US equity market during the anticipated crash and the need to finance the large US current account deficit.</p></div>
+<div class="card"><div class="head"><span class="asset">Japanese Yen (vs. USD)</span><span class="tag dir-long">LONG</span><span class="who">Felix Zulauf — The Monetary Matters Network</span></div><p><span class="label">Felix Zulauf — The Monetary Matters Network</span>As an expression of his short dollar view, he favors current account surplus currencies.</p><p><span class="label">context</span>Sees USD/JPY moving from 160 down to 135.</p></div>
+<div class="card"><div class="head"><span class="asset">Copper</span><span class="tag dir-short">SHORT / BEARISH</span><span class="who">Felix Zulauf — The Monetary Matters Network</span></div><p><span class="label">Felix Zulauf — The Monetary Matters Network</span>Believes the commodity complex is in a down cycle that will last into late 2027.</p><p><span class="label">context</span>Turned bearish at about $6 and expects the price can &quot;cut in half from now&quot; to a potential target of $3.</p></div>
+<div class="card"><div class="head"><span class="asset">Equities (Broad Market)</span><span class="tag dir-reduce">REDUCE</span><span class="who">Felix Zulauf — The Monetary Matters Network</span></div><p><span class="label">Felix Zulauf — The Monetary Matters Network</span>Advises average investors to use the expected &quot;vicious bounce&quot; into Q1 2027 to reduce equity exposure to a level where they can &quot;sleep well&quot; through a potential 50% decline.</p><p><span class="label">context</span>This is a tactical call to sell into strength ahead of a forecasted &quot;brutal crash&quot; in H2 2027.</p></div>
+<div class="card"><div class="head"><span class="asset">Silver</span><span class="tag dir-other">BUY</span><span class="who">Felix Zulauf — The Monetary Matters Network</span></div><p><span class="label">Felix Zulauf — The Monetary Matters Network</span>Part of his broader bullish view on precious metals as a hedge against a future systemic crisis.</p><p><span class="label">context</span>Recommends buying below $50, with a target range of $45 to $50.</p></div>
+<div class="card"><div class="head"><span class="asset">European Banks</span><span class="tag dir-other">BEARISH</span><span class="who">Felix Zulauf — The Monetary Matters Network</span></div><p><span class="label">Felix Zulauf — The Monetary Matters Network</span>Sees excessive risk on their balance sheets.</p><p><span class="label">context</span>A 6-to-12-month outlook.</p></div>
+<div class="card"><div class="head"><span class="asset">Quality Gold Miners (Agnico Eagle - <strong>AEM</strong>, Wheaton Precious Metals - <strong>WPM</strong>)</span><span class="tag dir-long">LONG</span><span class="who">Adam Taggart — Adam Taggart | Thoughtful Money</span></div><p><span class="label">Adam Taggart — Adam Taggart | Thoughtful Money</span>Views them as some of the highest quality miners or royalty companies, which look attractive on a short-term basis due to oversold conditions.</p></div>
+<div class="card"><div class="head"><span class="asset">Call options on Treasuries</span><span class="tag dir-long">LONG</span><span class="who">Tavi Costa — Adam Taggart | Thoughtful Money</span></div><p><span class="label">Tavi Costa — Adam Taggart | Thoughtful Money</span>Believes Treasuries &quot;look attractive&quot; as the Fed&#x27;s tightening is misaligned with decelerating growth, suggesting rates are mispriced.</p></div>
+<div class="card"><div class="head"><span class="asset">Copper Companies</span><span class="tag dir-avoid">AVOID</span><span class="who">Tavi Costa — Adam Taggart | Thoughtful Money</span></div><p><span class="label">Tavi Costa — Adam Taggart | Thoughtful Money</span>Does not see a compelling entry point compared to the extreme undervaluation in precious metals miners.</p></div>
+<div class="card"><div class="head"><span class="asset">Oil</span><span class="tag dir-short">AVOID (Shorting)</span><span class="who">Tavi Costa — Adam Taggart | Thoughtful Money</span></div><p><span class="label">Tavi Costa — Adam Taggart | Thoughtful Money</span>While he thinks prices &quot;could fall from here,&quot; he is not taking a short position.</p></div>
+<div class="tier">WATCHING</div>
+<div class="card"><div class="head"><span class="asset">Gas</span><span class="tag dir-watching">WATCHING</span><span class="who">Tavi Costa — Adam Taggart | Thoughtful Money</span></div><p><span class="label">Tavi Costa — Adam Taggart | Thoughtful Money</span>Notes that gas &quot;looks more attractive than oil itself,&quot; but did not state an explicit position.</p></div></div></section>
+<section id="divergent-views"><h2>DIVERGENT VIEWS</h2><div class="topic"><div class="t">Near-Term Market Leadership: Tech Melt-Up vs. Hard Asset Rotation</div><p>Felix Zulauf — The Monetary Matters Network: BULLISH ON TECH (Short-Term) <strong>Reasoning:</strong> Expects a &quot;vicious bounce&quot; in stocks, particularly technology, into Q1 2027, potentially taking the S&amp;P 500 to 8,500. He argues this will be driven by aggressive fund managers who have liquidated positions and will be forced by performance pressure (FOMO) to chase the rally, creating the &quot;last gasp&quot; of the bull market.</p>
+<p>Tavi Costa — Adam Taggart | Thoughtful Money: BULLISH ON HARD ASSETS (Now) <strong>Reasoning:</strong> Believes the current environment is one of the best opportunities to buy hard assets, particularly precious metals, which have just experienced a significant flush. He anticipates a rotation of capital out of &quot;very hyped and overvalue[d]&quot; AI/tech companies into the resource sector, similar to the dynamic after the 2000 tech bubble burst.</p></div>
+<div class="topic"><div class="t">Copper Outlook</div><p>Felix Zulauf — The Monetary Matters Network: BEARISH <strong>Reasoning:</strong> He is explicitly bearish on copper, having turned so at $6, and expects its price to potentially be &quot;cut in half&quot; to $3. This is part of his broader view that the entire commodity complex is in a cyclical down-cycle that will extend into late 2027.</p>
+<p>Tavi Costa — Adam Taggart | Thoughtful Money: NEUTRAL / AVOID <strong>Reasoning:</strong> While not explicitly bearish, Costa is avoiding copper companies, stating the entry point is not nearly as attractive as in precious metals. His broader thesis that the AI infrastructure buildout will drive demand for hard assets suggests a more constructive long-term view, but for now, he sees better opportunities elsewhere.</p></div></section>
+<section id="dominant-themes"><h2>DOMINANT THEMES</h2><h3>The Final Melt-Up &amp; Subsequent Crash (2 shows)</h3>
+<p>THESIS: The market is on a pre-defined path toward a final, sharp rally in early 2027, driven by institutional performance chasing, which will set the stage for a severe &quot;panic decline&quot; later in the year as an earnings bubble in the technology sector bursts. This framework, laid out in detail by Felix Zulauf, provides a specific timeline and levels for both the end of the bull market and the nature of the subsequent bear market.</p>
+<p>RALLY THEN CRASH (Felix Zulauf) Felix Zulauf — The Monetary Matters Network expects a &quot;vicious bounce&quot; in stocks into Q1 2027, potentially pushing the S&amp;P 500 to 8,500, led by technology stocks like <strong>Nvidia</strong> which could rally 50% or more. He attributes this to aggressive money managers being underinvested and forced to chase the rally. However, he sees this as the &quot;last gasp&quot; before a &quot;brutal crash&quot; from spring 2027 into late 2027, forecasting a 30% drop for the S&amp;P 500 and a 50% drop for the NASDAQ 100. The trigger for the crash will be the bursting of an &quot;earnings bubble&quot; in tech, where he notes unsustainable 60% net profit margins (for S&amp;P tech ex-top six).</p>
+<p>ROTATE NOW (Tavi Costa) Tavi Costa — Adam Taggart | Thoughtful Money presents an alternative path, arguing the primary trade is an immediate rotation out of overvalued technology and into undervalued hard assets. He draws a parallel to the 2000 tech bubble, after which the mining sector began a major rally while tech languished. This implies that waiting for a final tech melt-up is a mistake and the opportunity is in the resource sector now.</p>
+<p>KEY TENSION: Resolution depends on whether capital flows continue to chase technology stocks into Q1 2027, validating Zulauf&#x27;s melt-up thesis, or if a capital rotation into commodities begins sooner, confirming Costa&#x27;s view.</p>
+<h3>Hard Assets at an Inflection Point (2 shows)</h3>
+<p>THESIS: Following a significant price correction, hard assets, particularly precious metals, are at a major buying opportunity. This view is driven by a combination of structural supply issues, strong balance sheets in the mining sector, persistent sovereign demand, and the anticipation of a macro environment shifting toward lower rates and a weaker dollar.</p>
+<p>BULLS (Tavi Costa, Felix Zulauf) Tavi Costa — Adam Taggart | Thoughtful Money argues this is &quot;one of the best windows of opportunities&quot; in his career to buy gold and especially silver miners, which he says have &quot;never been so undervalued.&quot; He sees the recent decline as a mid-cycle correction, not the end of the bull market, and points to strong fundamentals like incredible margins for silver producers and continued buying from sovereign institutions. Felix Zulauf — The Monetary Matters Network concurs on gold, advising to buy the dip below $4,000. He sees it as a crucial asset that will outperform during the systemic crisis he anticipates in H2 2027.</p>
+<p>NEUTRAL/AVOIDERS (Tavi Costa) While bullish on precious metals, Tavi Costa — Adam Taggart | Thoughtful Money is avoiding copper companies, judging them less attractive. He also believes oil prices could fall from current levels. This highlights a divergence within the hard asset space.</p>
+<p>KEY TENSION: The performance of precious metals versus industrial commodities will determine if this is a broad-based commodity cycle or one specifically centered on monetary metals as a safe-haven play.</p></section>
+<section id="guest-briefs"><h2>GUEST BRIEFS</h2><h3>Felix Zulauf — The Monetary Matters Network</h3>
+<p><strong>Thesis:</strong> The market is in the final stage of a bull market, which will conclude with a &quot;vicious&quot; melt-up into Q1 2027 driven by manager FOMO. This will be immediately followed by a &quot;brutal,&quot; &quot;panic-like&quot; crash in H2 2027 as a technology earnings bubble bursts. His strategy is to be long bonds and short the dollar for the next year, while using the equity rally to reduce exposure and buy gold ahead of the subsequent systemic crisis.</p>
+<p><strong>Predictions:</strong></p>
+<ul><li>S&amp;P 500 to rally to a potential 8,500 in Q1/Q2 2027, then crash 30% (to below 5,000) in H2 2027.</li><li>NASDAQ 100 to crash 50% in H2 2027.</li><li>10-year Treasury yields to fall 200 bps over the next 12 months from their recent 5.25-5.5% peak.</li><li>US Dollar to &quot;weaken sharply&quot; in 2027, with USD/JPY falling from 160 to 135.</li><li>Oil to hit $60 in 2027.</li><li>Copper to fall by 50% to $3.</li></ul>
+<p><strong>Would change view if:</strong> Not stated.</p>
+<h3>Tavi Costa — Adam Taggart | Thoughtful Money</h3>
+<p><strong>Thesis:</strong> The recent sharp decline in precious metals is a mid-cycle correction within a secular bull market for hard assets, creating one of the best buying opportunities in years. This bull market is driven by the &quot;trifecta of macro imbalances&quot; (1940s debt, 1970s inflation, 1990s valuations) and will be fueled by an eventual pivot to lower rates and a weaker dollar, which he sees as the defining macro drivers of the next decade.</p>
+<p><strong>Predictions:</strong></p>
+<ul><li>Silver price to reach &quot;probably 60 to 70 bucks an ounce&quot; in the next 6 to 12 months.</li><li>The two defining macro drivers of the next decade will be lower rates and a weaker dollar.</li></ul>
+<p><strong>Would change view if:</strong> Not stated.</p>
+<h3>Jacob Pjari — Excess Returns</h3>
+<p><strong>Thesis:</strong> Traditional accounting-based value investing is broken for &quot;new economy&quot; industries due to the rise of intangible assets. A better approach is to use sentiment analysis for high-intangible sectors and classical fundamental analysis for &quot;old economy&quot; sectors. He believes the ultimate beneficiaries of the current AI infrastructure buildout will not be the mega-cap &quot;builders,&quot; but the small-cap &quot;users&quot; who can leverage the new technology to expand margins.</p>
+<p><strong>Predictions:</strong></p>
+<ul><li>Small caps will be the primary beneficiaries of AI investments.</li><li>AI infrastructure companies will become more like utilities than monopolies, ultimately disappointing investors.</li></ul>
+<p><strong>Would change view if:</strong> Not stated.</p>
+<h3>Adam Taggart — Adam Taggart | Thoughtful Money</h3>
+<p><strong>Thesis:</strong> High-quality, well-managed mining and royalty companies represent an attractive short-term opportunity after being caught in the broader precious metals sell-off. His position in <strong>AEM</strong> and <strong>WPM</strong> reflects a belief that the market has oversold the best-in-class names.</p>
+<p><strong>Predictions:</strong> Not stated.</p>
+<p><strong>Would change view if:</strong> Not stated.</p></section>
+<section id="conviction-scenarios"><h2>CONVICTION &amp; SCENARIOS</h2><p>Felix Zulauf — The Monetary Matters Network: Has a working hypothesis that the S&amp;P 500 could go to 8,500 in Q1/Q2 2027 before a major crash. He notes that a VIX at 30 is an indication of being at or near a bottom, but expects the VIX will be much higher (50 or so) at the cycle bottom in late 2027.</p></section>
+<section id="tickers-assets"><h2>TICKERS &amp; ASSETS</h2><h3>THESIS TICKERS</h3>
+<p><strong>AEM</strong> (Agnico Eagle) — Adam Taggart — Adam Taggart | Thoughtful Money — A high-quality miner that is attractive short-term due to oversold conditions. <strong>WPM</strong> (Wheaton Precious Metals) — Adam Taggart — Adam Taggart | Thoughtful Money — A high-quality royalty company that is attractive short-term due to oversold conditions.</p>
+<h3>TRADE EXPRESSION</h3>
+<p><strong>GDX</strong> — [Long gold miners] — Tavi Costa — Adam Taggart | Thoughtful Money <strong>GDXJ</strong> — [Long junior gold miners] — Tavi Costa — Adam Taggart | Thoughtful Money</p>
+<h3>WATCH LEVELS</h3>
+<p><strong>Gold</strong> — Buy below $4,000 — Felix Zulauf — The Monetary Matters Network <strong>Silver</strong> — Buy below $50 (target range $45-50) — Felix Zulauf — The Monetary Matters Network <strong>VIX</strong> — A level of 30 indicates a potential bottom — Felix Zulauf — The Monetary Matters Network</p>
+<h3>CONTEXT MENTIONS</h3>
+<p><strong>AMZN</strong> (Amazon) — Referenced by Zulauf as a hyperscaler and by Pjari in context of intangibles. <strong>AT&amp;T</strong> — Referenced by Pjari in context of the 1990s telecom boom. <strong>Bitcoin</strong> — Referenced by Costa in passing. <strong>Cisco</strong> — Referenced by Pjari in context of the 1990s telecom boom. <strong>GOOG</strong> (Google) — Referenced by Pjari in context of intangibles. <strong>Goldman Sachs</strong> — Referenced by Pjari in context of risk models. <strong>JP Morgan</strong> — Referenced by Pjari in context of risk models. <strong>META</strong> (Meta) — Referenced by Zulauf as a hyperscaler and by Pjari in context of intangibles. <strong>Micron</strong> — Referenced by Pjari in context of intangibles. <strong>MSCI World</strong> — Referenced by Zulauf. <strong>NVDA</strong> (Nvidia) — Referenced by Zulauf as a stock that could rally 50%+ in Q1 2027; referenced by Pjari in context of intangibles. <strong>United Healthcare</strong> — Referenced by Zulauf as a defensive stock. <strong>Visa</strong> — Referenced by Zulauf as a defensive stock.</p></section>
+<section id="spotlight-investment-analysis-factors-ex"><h2>SPOTLIGHT: Investment Analysis Factors: Excess Returns: Hidden Assets Powered the Mag Seven? A $45B Quant on Valuing What Can&#x27;t Be Seen</h2><p><strong>Host:</strong> Kai <strong>Guest:</strong> Jacob Pjari, Bridgeway Capital Management</p>
+<ul><li><strong>Thesis:</strong> The rise of intangible assets (R&amp;D, brand value, etc.) since 2010 has broken traditional accounting-based value screens like Price-to-Book, especially in &quot;new economy&quot; sectors like software and biotech.</li><li><strong>Solution:</strong> Pjari advocates for a bifurcated approach: use classical fundamental analysis for &quot;old economy&quot; industries (utilities, transports) where it still works, but pivot to sentiment-based metrics for high-intangible industries.</li><li><strong>AI Analogy:</strong> He compares the current AI infrastructure buildout to the 1990s telecom boom, predicting the &quot;builders&quot; (mega-cap AI firms) will end up as low-margin utilities, while the &quot;users&quot; (especially small caps) will be the primary beneficiaries by leveraging the new infrastructure to boost productivity and margins.</li><li><strong>AI &amp; Earnings Quality:</strong> Pjari warns that the massive capex from AI companies, combined with depreciation schedules, is making current earnings look good but will negatively impact future earnings quality, requiring valuation adjustments.</li><li><strong>Risk Warning:</strong> He flags a major overlooked risk in markets: commercial risk models (used by many quants and institutions) create &quot;crowding risk&quot; by pushing investors into the same &quot;least systematic risk&quot; names, which was a factor in the 2007 quant meltdown.</li></ul></section>
+<section id="notable-data-figures"><h2>NOTABLE DATA &amp; FIGURES</h2><ul><li><strong>60%:</strong> Unsustainable net profit margins in the S&amp;P technology sector, excluding the six largest companies. — Felix Zulauf — The Monetary Matters Network</li><li><strong>$60-70/oz:</strong> Tavi Costa&#x27;s estimated intrinsic price for silver over the next 6 to 12 months. — Tavi Costa — Adam Taggart | Thoughtful Money</li><li><strong>200 bps:</strong> The expected decline in 10-year US Treasury yields over the next 12 months. — Felix Zulauf — The Monetary Matters Network</li><li><strong>30%:</strong> The potential decline for the S&amp;P 500 in the H2 2027 crash. — Felix Zulauf — The Monetary Matters Network</li><li><strong>50%:</strong> The potential decline for the NASDAQ 100 in the H2 2027 crash. — Felix Zulauf — The Monetary Matters Network</li><li><strong>$60/bbl:</strong> Felix Zulauf&#x27;s target for oil prices next year. — Felix Zulauf — The Monetary Matters Network</li><li><strong>$3/lb:</strong> Felix Zulauf&#x27;s potential target for copper, a 50% decline from current levels. — Felix Zulauf — The Monetary Matters Network</li><li><strong>8%:</strong> The potential level for 10-year US Treasury yields in late 2027/2028 after a &quot;mother of all stimulation.&quot; — Felix Zulauf — The Monetary Matters Network</li><li><strong>1%:</strong> The estimated contribution of AI to overall productivity growth, not a &quot;quantum jump.&quot; — Felix Zulauf — The Monetary Matters Network</li><li><strong>Sub-$15/oz:</strong> Production cost for some silver miners, while the silver price is around $40. — Tavi Costa — Adam Taggart | Thoughtful Money</li></ul></section>
+<section id="watch-catalysts"><h2>WATCH CATALYSTS</h2><ul><li><strong>Q1 2027:</strong> The period when Felix Zulauf expects a final &quot;vicious bounce&quot; in stocks to peak. — Felix Zulauf — The Monetary Matters Network</li><li><strong>Spring 2027:</strong> The expected start of a &quot;panic decline&quot; or &quot;brutal crash&quot; in the stock market. — Felix Zulauf — The Monetary Matters Network</li><li><strong>Late 2027:</strong> The expected cyclical low for the stock market and commodity complex. — Felix Zulauf — The Monetary Matters Network</li></ul></section>
+<section id="miscellaneous"><h2>MISCELLANEOUS</h2><ul><li><strong>Risk Model Crowding:</strong> Commercial risk models may be creating a hidden crowding risk by systematically directing funds into the same &quot;least systematic risk&quot; stocks, a dynamic that contributed to the 2007 quant meltdown. — Jacob Pjari — Excess Returns</li><li><strong>Trifecta of Imbalances:</strong> The current macro environment is defined by a unique combination of 1940s-level debt, 1970s-style inflation, and 1990s-level valuations. — Tavi Costa — Adam Taggart | Thoughtful Money</li><li><strong>Dollar&#x27;s Role in a Crash:</strong> Unlike previous risk-off periods where the dollar strengthened, it is expected to weaken sharply during the next major stock market decline due to the loss of its reserve status and large US deficits. — Felix Zulauf — The Monetary Matters Network</li><li><strong>LLM Backtesting Flaw:</strong> Using Large Language Models for historical simulation studies is problematic due to the &quot;point-in-time LLM&quot; problem, where models trained on current data have inherent look-ahead bias. — Jacob Pjari — Excess Returns</li><li><strong>Miner Resilience:</strong> The fact that mining stocks are not &quot;getting killed&quot; despite recent declines in metal prices may indicate seller exhaustion and a potential bottoming process. — Tavi Costa — Adam Taggart | Thoughtful Money</li></ul></section>
+<section id="data-quality-note"><h2>DATA QUALITY NOTE</h2><ul><li><strong>Overlapping Episodes:</strong> Two summaries were provided for appearances by Felix Zulauf on The Monetary Matters Network. The content is nearly identical, suggesting they are from the same recording session. His views have been synthesized and treated as a single source to avoid redundancy.</li><li><strong>Cross-Show Appearances:</strong> Felix Zulauf&#x27;s appearances on The Monetary Matters Network (today), The Julia La Roche Show (2026-11-25), and Adam Taggart Thoughtful Money (2026-11-19) were noted in the source material. This digest is based only on the material from today&#x27;s provided summaries.</li><li><strong>Ticker Discrepancies:</strong> No ticker discrepancies were identified in the source material. All tickers match their associated assets.</li></ul></section>
+<section id="episode-index"><h2>EPISODE INDEX</h2><div class="eplist"><a class="epc" href="ep/2026-11-30/excess-returns-hidden-assets-powered-the.html"><span class="es">Excess Returns</span><div class="et">Hidden Assets Powered the Mag Seven A 45B Quant on Valuing What Cant Be Seen</div><div class="em">Host: Kai · Guest: Jacob Pjari, Co-Chief Investment Officer and Portfolio Manager at Bridgeway Capital Management</div></a><a class="epc" href="ep/2026-11-30/adam-taggart-thoughtful-money-this-is-on.html"><span class="es">Adam Taggart Thoughtful Money</span><div class="et">This Is One Of The Best Opportunities To Buy Gold In My Career Tavi Costa</div><div class="em">Host: Adam Taggart · Guest: Tavi Costa, Founder and CEO of Aurora Capital</div></a><a class="epc" href="ep/2026-11-30/the-monetary-matters-network-felix-zulau.html"><span class="es">The Monetary Matters Network</span><div class="et">Felix Zulauf Before a Brutal Crash in Spring 2027 I Expect a Vicious Bounce In S</div><div class="em">Host: Jack Farley · Guest: Felix Zulauf, Macro Investor, Zulauf Consulting</div></a><a class="epc" href="ep/2026-11-30/the-monetary-matters-network-why-felix-z.html"><span class="es">The Monetary Matters Network</span><div class="et">Why Felix Zulauf Expects a Winter Rally in Stocks Before a Brutal Crash From New</div><div class="em">Host: Jack Farley · Guest: Felix Zulauf, Macro Investor, Zuloff Consulting</div></a></div></section><div class="note"><strong>How this page was made.</strong> Automatically generated from public podcast transcripts by a language model, and published without human review. Speaker attributions are inferred, not labelled — the transcripts carry no speaker tags. Measured against hand-checked ground truth, roughly 6% of calls are attributed to the wrong person, names are sometimes garbled, and about 1 quote in 1,400 does not appear in the source at all. Coverage is partial: dense episodes lose about a third of what was said. Nothing here is investment advice, and no one named on this page has reviewed or endorsed what is attributed to them. Treat every line as a pointer back to the original episode, not as a record of what someone said. Corrections: <a href="https://github.com/joeedessa/podcast-digest/issues">open an issue</a>.</div><footer>Built 2026-11-30 · <a href="archive.html">All days</a></footer></div><aside class="rail"><div class="rt">On this page</div><a href="#tl-dr-read-this-first">TL;DR (read this first)</a><a href="#trade-ideas-positions">TRADE IDEAS &amp; POSITIONS</a><a href="#divergent-views">DIVERGENT VIEWS</a><a href="#dominant-themes">DOMINANT THEMES</a><a href="#guest-briefs">GUEST BRIEFS</a><a href="#conviction-scenarios">CONVICTION &amp; SCENARIOS</a><a href="#tickers-assets">TICKERS &amp; ASSETS</a><a href="#spotlight-investment-analysis-factors-ex">★ Investment Analysis Fa…</a><a href="#notable-data-figures">NOTABLE DATA &amp; FIGURES</a><a href="#watch-catalysts">WATCH CATALYSTS</a><a href="#miscellaneous">MISCELLANEOUS</a><a href="#data-quality-note">DATA QUALITY NOTE</a><a href="#episode-index">EPISODE INDEX</a></aside></div><div class="drawer-bg"></div><nav class="drawer"><div class="rt">On this page</div><a href="#tl-dr-read-this-first">TL;DR (read this first)</a><a href="#trade-ideas-positions">TRADE IDEAS &amp; POSITIONS</a><a href="#divergent-views">DIVERGENT VIEWS</a><a href="#dominant-themes">DOMINANT THEMES</a><a href="#guest-briefs">GUEST BRIEFS</a><a href="#conviction-scenarios">CONVICTION &amp; SCENARIOS</a><a href="#tickers-assets">TICKERS &amp; ASSETS</a><a href="#spotlight-investment-analysis-factors-ex">★ Investment Analysis Fa…</a><a href="#notable-data-figures">NOTABLE DATA &amp; FIGURES</a><a href="#watch-catalysts">WATCH CATALYSTS</a><a href="#miscellaneous">MISCELLANEOUS</a><a href="#data-quality-note">DATA QUALITY NOTE</a><a href="#episode-index">EPISODE INDEX</a></nav><button id="fab-toc" class="fab" type="button" aria-label="Outline">☰</button><a id="fab-top" class="fab" aria-label="Back to top">↑</a><div class="search-bg"></div><div class="search-box"><input type="search" placeholder="Search digests and episodes…" aria-label="Search"><div class="search-res"></div></div><button class="tpill" type="button">✎ Save as thought</button><div class="tcomp-bg"></div><div class="tcomp"><div class="th">✎ New thought<span class="x" role="button" aria-label="Close">×</span></div><blockquote></blockquote><textarea placeholder="What do you make of it? (optional)"></textarea><div class="tf"><span class="src"></span><button class="tbtn cancel" type="button">Cancel</button><button class="tbtn primary save" type="button">Save</button></div></div><div class="toast"></div><script>
+(function(){
+var qs=function(x){return document.querySelector(x)},qa=function(x){return [].slice.call(document.querySelectorAll(x))};
+var top=qs('#fab-top');
+if(top){addEventListener('scroll',function(){top.classList.toggle('show',scrollY>600)},{passive:true});
+        top.onclick=function(){scrollTo({top:0,behavior:'smooth'})};}
+var toc=qs('#fab-toc');
+if(toc){toc.classList.add('show');
+        addEventListener('scroll',function(){toc.classList.toggle('show',true)},{passive:true});}
+function closeDrawer(){document.body.classList.remove('drawer-open')}
+if(toc){toc.onclick=function(){document.body.classList.add('drawer-open')};
+        qs('.drawer-bg').onclick=closeDrawer;
+        qa('.drawer a').forEach(function(a){a.addEventListener('click',closeDrawer)});}
+var links=qa('.rail a, .drawer a');
+if(links.length){
+  var map={};links.forEach(function(a){var id=a.getAttribute('href').slice(1);(map[id]=map[id]||[]).push(a)});
+  var cur=null;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){
+      if(cur&&map[cur])map[cur].forEach(function(a){a.classList.remove('on')});
+      cur=e.target.id;
+      if(map[cur])map[cur].forEach(function(a){a.classList.add('on')});
+    }});
+  },{rootMargin:'-10% 0px -80% 0px'});
+  qa('section[id]').forEach(function(x){io.observe(x)});
+}
+var ROOT=document.body.getAttribute('data-root')||'';
+var idx=null,inp=qs('.search-box input'),res=qs('.search-res');
+function openS(){document.body.classList.add('search-open');inp.focus();
+  if(!idx){fetch(ROOT+'search-index.json').then(function(r){return r.json()})
+    .then(function(j){idx=j;run()}).catch(function(){res.innerHTML='<div class=empty>index unavailable</div>'});}}
+function closeS(){document.body.classList.remove('search-open')}
+function run(){
+  if(!idx)return;
+  var q=inp.value.trim().toLowerCase();
+  var hits=!q?idx.slice(0,20):idx.filter(function(e){
+    return (e.t+' '+e.s+' '+e.d).toLowerCase().indexOf(q)>=0}).slice(0,30);
+  res.innerHTML=hits.length?hits.map(function(e){
+    return '<a href="'+ROOT+e.u+'"><div class=st>'+e.t+'</div><div class=ss>'+e.d+' · '+e.s+'</div></a>';
+  }).join(''):'<div class=empty>no matches</div>';}
+if(inp){inp.addEventListener('input',run);
+  qs('.sbtn').onclick=openS;qs('.search-bg').onclick=closeS;
+  addEventListener('keydown',function(e){
+    if(e.key==='/'&&!document.body.classList.contains('search-open')&&
+       document.activeElement.tagName!=='INPUT'){e.preventDefault();openS();}
+    if(e.key==='Escape'){closeS();closeDrawer();}});}
+})();
+
+(function(){
+/* ── thoughts ───────────────────────────────────────────────────────────
+   Select text on any page -> a pill offers to keep it, with a note. Stored
+   in localStorage under one key, so it is private to this browser and
+   survives the nightly rebuild (the store is keyed to the origin, not to
+   the page). Cross-device is deliberately export/import rather than an
+   account: the site is static and has nowhere to put a server. */
+var KEY='plm_thoughts', MIN=12, SYNC=window.PLM_SYNC||null;
+var qs=function(x){return document.querySelector(x)};
+function load(){try{var j=JSON.parse(localStorage.getItem(KEY)||'{}');
+                    return Array.isArray(j.items)?j.items:[]}catch(e){return []}}
+function put(items){try{localStorage.setItem(KEY,JSON.stringify({v:1,items:items}));return 1}
+                    catch(e){return 0}}
+function badge(){var b=qs('.tbadge');if(!b)return;var n=load().length;
+                 b.textContent=n?n:'';b.setAttribute('data-n',n)}
+var toastEl=qs('.toast'),toastT;
+function toast(m){if(!toastEl)return;toastEl.textContent=m;toastEl.classList.add('show');
+  clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('show')},2200)}
+/* ── sync ────────────────────────────────────────────────────────────────
+   When an endpoint is configured the browser copy becomes a cache rather
+   than the record: every page pulls the shared set on load and pushes what
+   it has that the server does not. Everything degrades to local-only if the
+   network or the endpoint is unavailable — a thought is never lost because
+   sync failed, it just has not travelled yet. Deletes are tombstoned server
+   side so they propagate instead of resurrecting from another device. */
+function post(payload,cb){
+  if(!SYNC)return cb&&cb(0);
+  payload.k=SYNC.key;
+  /* text/plain keeps this a "simple request": Apps Script cannot answer the
+     CORS preflight that application/json would trigger. */
+  fetch(SYNC.url,{method:'POST',mode:'cors',redirect:'follow',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify(payload)})
+    .then(function(r){return r.json()}).then(function(j){cb&&cb(!j.error)})
+    .catch(function(){cb&&cb(0)});
+}
+function pull(cb){
+  if(!SYNC)return cb&&cb(null);
+  fetch(SYNC.url+'?k='+encodeURIComponent(SYNC.key)+'&_='+Date.now(),
+        {mode:'cors',redirect:'follow'})
+    .then(function(r){return r.json()})
+    .then(function(j){cb&&cb(j&&j.items?j.items:null)})
+    .catch(function(){cb&&cb(null)});
+}
+function merge(remote){
+  /* union by id, newest timestamp wins; anything local the server has not
+     seen is pushed up so a thought written offline still arrives. */
+  var local=load(),seen={},out=[];
+  remote.forEach(function(i){seen[i.id]=i});
+  var missing=local.filter(function(i){return !seen[i.id]});
+  local.forEach(function(i){
+    var r=seen[i.id];
+    if(!r||(i.ts||0)>(r.ts||0))seen[i.id]=i;
+  });
+  for(var k in seen)out.push(seen[k]);
+  out.sort(function(a,b){return (b.ts||0)-(a.ts||0)});
+  put(out);badge();
+  if(missing.length)post({action:'save',items:missing});
+  return out;
+}
+function sync(cb){
+  pull(function(remote){
+    if(remote)merge(remote);
+    cb&&cb(!!remote);
+  });
+}
+window.plmThoughts={load:load,put:put,toast:toast,badge:badge,
+                    sync:sync,post:post,enabled:!!SYNC};
+
+/* index.html is a copy of the newest digest, so its own address points at
+   whatever is newest — a thought saved there must record the dated page. */
+function permalink(){
+  var b=document.body,c=b.getAttribute('data-canon');
+  if(!c)return location.href.split('#')[0];
+  try{return new URL((b.getAttribute('data-root')||'')+c,location.href).href}
+  catch(e){return location.href.split('#')[0]}
+}
+var pill=qs('.tpill'),comp=qs('.tcomp'),pending=null;
+if(pill&&comp){
+  var ta=comp.querySelector('textarea'),quoteEl=comp.querySelector('blockquote'),
+      srcEl=comp.querySelector('.src');
+  /* asked per selection, not cached at load: a touchscreen laptop can switch
+     between pointer types, and the answer decides which side of the selection
+     the pill goes on. */
+  function coarse(){return matchMedia('(pointer:coarse)').matches}
+
+  function sectionOf(node){
+    var el=node&&node.nodeType===1?node:(node&&node.parentElement);
+    if(!el||!el.closest)return '';
+    if(el.closest('.tcomp,header.top,.rail,.drawer,.search-box'))return null; /* not content */
+    var sec=el.closest('section[id]');
+    if(sec){var h=sec.querySelector('h2,h3');if(h)return h.textContent.trim()}
+    return '';
+  }
+  function hide(){pill.classList.remove('show')}
+  function onSelect(){
+    var s=getSelection();
+    if(!s||s.isCollapsed||!s.rangeCount)return hide();
+    var txt=s.toString().replace(/\s+/g,' ').trim();
+    if(txt.length<MIN)return hide();
+    var r=s.getRangeAt(0), sec=sectionOf(r.startContainer);
+    if(sec===null)return hide();                      /* selection in chrome, not prose */
+    var rect=r.getBoundingClientRect();
+    if(!rect.width&&!rect.height)return hide();
+    pending={q:txt,s:sec};
+    pill.classList.add('show');
+    var pw=pill.offsetWidth,ph=pill.offsetHeight,
+        x=rect.left+rect.width/2+scrollX,
+        /* on touch devices the OS callout sits above the selection, so go below */
+        y=coarse()?(rect.bottom+scrollY+14):(rect.top+scrollY-ph-10);
+    x=Math.max(8+pw/2,Math.min(x,innerWidth-8-pw/2));
+    if(y<scrollY+4)y=rect.bottom+scrollY+12;
+    pill.style.left=(x-pw/2)+'px';pill.style.top=y+'px';
+  }
+  document.addEventListener('mouseup',function(){setTimeout(onSelect,10)});
+  document.addEventListener('touchend',function(){setTimeout(onSelect,260)});
+  document.addEventListener('selectionchange',function(){
+    var s=getSelection();if(!s||s.isCollapsed)hide()});
+  addEventListener('scroll',function(){if(pill.classList.contains('show'))hide()},{passive:true});
+
+  /* keep the selection alive when the pill is tapped */
+  pill.addEventListener('pointerdown',function(e){e.preventDefault()});
+  pill.addEventListener('click',function(){
+    if(!pending)return;
+    quoteEl.textContent=pending.q;
+    srcEl.textContent=(pending.s?pending.s+' · ':'')+document.title.replace(/^PodcastLM — /,'');
+    ta.value='';hide();document.body.classList.add('tcomp-open');
+    setTimeout(function(){ta.focus()},60);
+  });
+  function close(){document.body.classList.remove('tcomp-open');
+                   var s=getSelection();if(s)s.removeAllRanges()}
+  comp.querySelector('.x').onclick=close;
+  qs('.tcomp-bg').onclick=close;
+  comp.querySelector('.cancel').onclick=close;
+  comp.querySelector('.save').onclick=function(){
+    if(!pending)return close();
+    var items=load(),rec={id:'t'+Date.now()+Math.random().toString(36).slice(2,6),
+      q:pending.q,n:ta.value.trim(),s:pending.s||'',
+      t:document.title.replace(/^PodcastLM — /,''),u:permalink(),ts:Date.now()};
+    items.unshift(rec);
+    var ok=put(items);
+    toast(ok?(SYNC?'Saved · syncing…':'Saved to Thoughts')
+            :'Could not save — storage is full');
+    if(ok&&SYNC)post({action:'save',items:[rec]},function(sent){
+      if(sent)toast('Saved to all your devices');
+      else toast('Saved here — will sync when reachable');
+    });
+    badge();close();mark();
+  };
+  addEventListener('keydown',function(e){
+    if(e.key==='Escape')close();
+    if((e.metaKey||e.ctrlKey)&&e.key==='Enter'&&document.body.classList.contains('tcomp-open'))
+      comp.querySelector('.save').click();
+  });
+
+  /* re-mark passages saved from THIS page. Only when the quote sits inside a
+     single text node — spanning elements would mean rewriting markup, and a
+     highlight is never worth corrupting the page it decorates. */
+  function mark(){
+    var here=permalink(),
+        want=load().filter(function(i){return i.u===here}).map(function(i){return i.q});
+    if(!want.length)return;
+    var w=document.createTreeWalker(qs('.layout')||document.body,NodeFilter.SHOW_TEXT),
+        nodes=[],n;
+    while((n=w.nextNode()))if(n.nodeValue.trim().length>MIN&&
+        !(n.parentElement&&n.parentElement.closest('mark.tmark,script,style')))nodes.push(n);
+    want.forEach(function(q){
+      for(var i=0;i<nodes.length;i++){
+        var idx=nodes[i].nodeValue.indexOf(q);
+        if(idx<0)continue;
+        var r=document.createRange();
+        r.setStart(nodes[i],idx);r.setEnd(nodes[i],idx+q.length);
+        var m=document.createElement('mark');m.className='tmark';
+        try{r.surroundContents(m)}catch(e){}
+        return;
+      }
+    });
+  }
+  mark();
+}
+badge();
+/* pull on every page so a thought saved on the phone shows up marked on the
+   laptop; re-mark afterwards in case the pull brought new ones for this page */
+if(SYNC)sync(function(){badge();if(pill&&comp)mark();});
+})();
+</script></body></html>
