@@ -1,0 +1,683 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#14150f"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="apple-touch-icon.png"><title>PodcastLM — Friday, 4 December 2026</title><style>
+:root{
+  --bg:#fbfbfa; --panel:#fff; --ink:#1a1a18; --muted:#6b6b66; --line:#e6e4df;
+  --accent:#b4552d; --accent-soft:#fdf3ee;
+  --long:#1a7340; --short:#c0392b; --watch:#2563a8; --reduce:#b8730f;
+  --radius:10px;
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#14150f; --panel:#1c1d16; --ink:#eceade; --muted:#a3a094;
+         --line:#2f3126; --accent:#e08a5f; --accent-soft:#241a13;
+         --long:#5cc98a; --short:#ef7d6e; --watch:#7db3e8; --reduce:#e0a44a; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+     line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px 96px}
+
+/* masthead */
+header.top{border-bottom:1px solid var(--line);background:var(--panel);
+           position:sticky;top:0;z-index:20;backdrop-filter:saturate(1.4) blur(6px)}
+header.top .wrap{padding-top:14px;padding-bottom:14px;display:flex;
+                 align-items:baseline;gap:14px;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-.01em}
+.brand a{color:inherit}
+.crumb{color:var(--muted);font-size:13px}
+.crumb a{color:var(--muted)}
+/* header action — sits right, stays a 44px tap target on a phone */
+.btn{display:inline-flex;align-items:center;gap:2px;
+     padding:9px 15px;min-height:38px;border:1px solid var(--line);
+     border-radius:99px;background:var(--bg);color:var(--ink);
+     font-size:13.5px;font-weight:550;white-space:nowrap;line-height:1}
+.btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.btn:active{transform:translateY(1px)}
+
+/* hero */
+.hero{padding:44px 0 26px}
+.hero h1{font-family:var(--serif);font-size:clamp(30px,5vw,42px);line-height:1.12;
+         margin:0 0 10px;letter-spacing:-.02em;font-weight:600}
+.hero .meta{color:var(--muted);font-size:14px}
+.pill{display:inline-block;padding:2px 9px;border:1px solid var(--line);
+      border-radius:99px;font-size:12px;color:var(--muted);margin-right:6px}
+
+/* sections */
+section{padding:28px 0 4px;border-top:1px solid var(--line)}
+section:first-of-type{border-top:none}
+h2{font-family:var(--serif);font-size:13px;font-weight:700;text-transform:uppercase;
+   letter-spacing:.14em;color:var(--accent);margin:0 0 16px}
+h3{font-family:var(--serif);font-size:21px;font-weight:600;margin:28px 0 8px;
+   letter-spacing:-.01em}
+p{margin:0 0 13px}
+ul{margin:0 0 14px;padding-left:20px}
+li{margin:5px 0}
+strong{font-weight:650}
+.tag{font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+
+/* TL;DR */
+.tldr{background:var(--accent-soft);border:1px solid var(--line);
+      border-left:3px solid var(--accent);border-radius:var(--radius);
+      padding:18px 20px;margin-bottom:6px}
+.tldr p:last-child,.tldr ul:last-child{margin-bottom:0}
+.tldr ul{list-style:none;padding-left:0}
+.tldr li{padding-left:15px;position:relative}
+.tldr li::before{content:'—';position:absolute;left:0;color:var(--accent)}
+
+/* trade cards */
+.cards{display:grid;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+      padding:15px 17px}
+.card .head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:7px}
+.card .asset{font-family:var(--serif);font-size:18px;font-weight:600}
+.card .who{color:var(--muted);font-size:13px}
+.card p{margin:6px 0 0;font-size:14.5px}
+.card .label{color:var(--muted);font-size:11px;text-transform:uppercase;
+             letter-spacing:.08em;margin-right:5px}
+.dir-long{color:var(--long)} .dir-short{color:var(--short)}
+.dir-avoid{color:var(--short)} .dir-reduce{color:var(--reduce)}
+.dir-watching{color:var(--watch)} .dir-other{color:var(--muted)}
+.tier{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);
+      margin:22px 0 10px;padding-bottom:5px;border-bottom:1px dashed var(--line)}
+
+/* topics */
+.topic{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--muted);
+       border-radius:var(--radius);padding:15px 17px;margin:12px 0}
+.topic .t{font-weight:650;margin-bottom:9px}
+
+/* index */
+.days{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:9px}
+.days a{display:flex;justify-content:space-between;align-items:center;gap:14px;
+        background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+        padding:14px 17px;color:inherit}
+.days a:hover{border-color:var(--accent);text-decoration:none}
+.days .d{font-family:var(--serif);font-size:17px;font-weight:600}
+.days .s{color:var(--muted);font-size:13px;text-align:right}
+
+
+/* right-side outline rail (desktop) */
+.layout{display:block}
+@media(min-width:1150px){
+  .layout{display:grid;grid-template-columns:minmax(0,820px) 220px;gap:44px;
+          max-width:1120px;margin:0 auto;padding:0 20px}
+  .layout>.wrap{max-width:none;padding:0}
+  .layout .rail{display:block}
+}
+.rail{display:none;position:sticky;top:76px;align-self:start;max-height:calc(100vh - 100px);
+      overflow-y:auto;padding:8px 0 24px;font-size:12.5px}
+.rail .rt{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);
+          margin-bottom:10px}
+.rail a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--line);
+        line-height:1.4}
+.rail a:hover{color:var(--accent);text-decoration:none}
+.rail a.on{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+
+/* floating buttons */
+.fab{position:fixed;right:16px;z-index:40;display:flex;align-items:center;justify-content:center;
+     width:44px;height:44px;border-radius:50%;background:var(--panel);color:var(--ink);
+     border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:18px;
+     cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.fab.show{opacity:1;pointer-events:auto}
+.fab:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+#fab-top{bottom:18px}
+#fab-toc{bottom:72px}
+@media(min-width:1150px){#fab-toc{display:none}}
+
+/* outline drawer (mobile) */
+.drawer-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;opacity:0;
+           pointer-events:none;transition:opacity .2s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(320px,85vw);background:var(--panel);
+        z-index:61;transform:translateX(105%);transition:transform .22s ease;
+        padding:20px 18px;overflow-y:auto;border-left:1px solid var(--line)}
+body.drawer-open .drawer{transform:none}
+body.drawer-open .drawer-bg{opacity:1;pointer-events:auto}
+.drawer .rt{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);
+            margin:2px 0 12px}
+.drawer a{display:block;padding:9px 10px;border-radius:8px;color:var(--ink);font-size:14.5px}
+.drawer a:hover{background:var(--accent-soft);text-decoration:none}
+.drawer a.on{color:var(--accent);font-weight:600}
+
+/* search */
+.sbtn{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;min-height:36px;
+      border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--muted);
+      font-size:13px;cursor:pointer;white-space:nowrap}
+.sbtn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.search-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:70;opacity:0;
+           pointer-events:none;transition:opacity .15s}
+.search-box{position:fixed;top:min(12vh,110px);left:50%;transform:translateX(-50%) scale(.98);
+            width:min(620px,92vw);background:var(--panel);border:1px solid var(--line);
+            border-radius:14px;z-index:71;opacity:0;pointer-events:none;transition:all .15s;
+            box-shadow:0 18px 60px rgba(0,0,0,.35);overflow:hidden}
+body.search-open .search-bg{opacity:1;pointer-events:auto}
+body.search-open .search-box{opacity:1;pointer-events:auto;transform:translateX(-50%) scale(1)}
+.search-box input{width:100%;border:0;outline:0;background:transparent;color:var(--ink);
+                  font-size:17px;padding:17px 19px;border-bottom:1px solid var(--line);
+                  font-family:var(--sans)}
+.search-res{max-height:52vh;overflow-y:auto;padding:8px}
+.search-res a{display:block;padding:10px 12px;border-radius:9px;color:var(--ink)}
+.search-res a:hover,.search-res a.sel{background:var(--accent-soft);text-decoration:none}
+.search-res .st{font-weight:600;font-size:14.5px}
+.search-res .ss{color:var(--muted);font-size:12.5px;margin-top:1px}
+.search-res .empty{padding:16px;color:var(--muted);font-size:14px;text-align:center}
+
+/* episode cards inside a digest's episode index */
+.eplist{display:grid;gap:10px}
+.eplist a.epc{display:block;background:var(--panel);border:1px solid var(--line);
+              border-radius:var(--radius);padding:13px 16px;color:inherit}
+.eplist a.epc:hover{border-color:var(--accent);text-decoration:none}
+.eplist .epc .es{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.eplist .epc .et{font-family:var(--serif);font-size:16.5px;font-weight:600;margin:2px 0 3px}
+.eplist .epc .em{color:var(--muted);font-size:13px}
+.eplist div.epc{background:var(--panel);border:1px solid var(--line);opacity:.75;
+                border-radius:var(--radius);padding:13px 16px}
+
+/* episode page */
+blockquote.q{margin:14px 0;padding:13px 17px;background:var(--panel);border-left:3px solid var(--accent);
+             border-radius:var(--radius);font-family:var(--serif);font-size:16px;font-style:italic}
+blockquote.q .qw{display:block;margin-top:7px;font-family:var(--sans);font-size:12.5px;
+                 font-style:normal;color:var(--muted)}
+.verdict{background:var(--accent-soft);border:1px solid var(--line);border-left:3px solid var(--accent);
+         border-radius:var(--radius);padding:15px 18px;font-family:var(--serif);font-size:16.5px}
+.ivrow{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);
+       font-size:14.5px;flex-wrap:wrap}
+.ivrow:last-child{border-bottom:0}
+.ivrow .who{font-weight:600;min-width:130px}
+.ivrow .what{color:var(--ink)}
+
+footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);
+       color:var(--muted);font-size:12.5px}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+      padding:12px 15px;font-size:12.5px;color:var(--muted);margin-top:20px}
+@media(max-width:600px){
+  .hero{padding:30px 0 20px}
+  nav.toc{position:static}
+  .card .head{gap:6px}
+}
+
+/* ── thoughts: highlight-to-save journaling ─────────────────────────────
+   Everything here is device-local (localStorage). No account, no backend,
+   nothing leaves the browser — which is also why the Thoughts page carries
+   an export: localStorage does not sync between a phone and a laptop. */
+.tpill{position:absolute;z-index:90;display:none;align-items:center;gap:6px;
+       padding:9px 14px;min-height:40px;border-radius:99px;border:1px solid var(--line);
+       background:var(--panel);color:var(--ink);font:550 13.5px/1 var(--sans);
+       box-shadow:0 6px 22px rgba(0,0,0,.18);cursor:pointer;white-space:nowrap}
+.tpill.show{display:inline-flex}
+.tpill:active{transform:translateY(1px)}
+.tcomp-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;opacity:0;
+          pointer-events:none;transition:opacity .16s}
+.tcomp{position:fixed;z-index:101;left:50%;transform:translateX(-50%) scale(.98);
+       top:min(9vh,80px);width:min(640px,94vw);background:var(--panel);
+       border:1px solid var(--line);border-radius:14px;opacity:0;pointer-events:none;
+       box-shadow:0 20px 60px rgba(0,0,0,.34);transition:opacity .16s,transform .16s;
+       overflow:hidden}
+body.tcomp-open .tcomp-bg{opacity:1;pointer-events:auto}
+body.tcomp-open .tcomp{opacity:1;pointer-events:auto;transform:translateX(-50%) scale(1)}
+.tcomp .th{padding:14px 18px;border-bottom:1px solid var(--line);
+           font:600 14px/1.3 var(--sans);display:flex;align-items:center;gap:8px}
+.tcomp .th .x{margin-left:auto;cursor:pointer;color:var(--muted);font-size:20px;
+              line-height:1;padding:2px 6px}
+.tcomp blockquote{margin:0;padding:14px 18px;border-left:3px solid var(--accent);
+       background:var(--accent-soft);font-family:var(--serif);font-size:15.5px;
+       line-height:1.55;max-height:31vh;overflow-y:auto}
+.tcomp textarea{width:100%;border:0;outline:0;background:transparent;color:var(--ink);
+       font:15px/1.6 var(--sans);padding:14px 18px;min-height:104px;resize:vertical}
+.tcomp .tf{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--line);
+           align-items:center;flex-wrap:wrap}
+.tcomp .src{color:var(--muted);font-size:12.5px;margin-right:auto;
+            overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:52%}
+.tbtn{padding:9px 16px;min-height:38px;border-radius:99px;border:1px solid var(--line);
+      background:var(--bg);color:var(--ink);font:550 13.5px/1 var(--sans);cursor:pointer}
+.tbtn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.tbtn:active{transform:translateY(1px)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(12px);
+       background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:99px;
+       font:550 13.5px/1 var(--sans);z-index:120;opacity:0;pointer-events:none;
+       transition:opacity .2s,transform .2s;box-shadow:0 8px 26px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.tbadge{display:inline-block;min-width:17px;padding:0 5px;margin-left:5px;
+        border-radius:99px;background:var(--accent);color:#fff;
+        font:600 11px/17px var(--sans);text-align:center;vertical-align:middle}
+.tbadge:empty,.tbadge[data-n="0"]{display:none}
+/* saved passages keep a mark on the page they came from */
+mark.tmark{background:var(--accent-soft);color:inherit;
+           box-shadow:inset 0 -2px 0 var(--accent);border-radius:2px}
+
+/* thoughts page */
+.th-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+         padding:16px 18px;margin:0 0 14px}
+.th-card blockquote{margin:0 0 10px;padding-left:13px;border-left:3px solid var(--accent);
+         font-family:var(--serif);font-size:15.5px;line-height:1.55;color:var(--ink)}
+.th-card .note{white-space:pre-wrap;font-size:15px;line-height:1.6;margin:0 0 10px}
+.th-card .note:empty{display:none}
+.th-card .m{display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+            color:var(--muted);font-size:12.5px}
+.th-card .m .del{margin-left:auto;cursor:pointer;border:0;background:none;
+                 color:var(--muted);font-size:12.5px;padding:4px}
+.th-card .m .del:hover{color:var(--short)}
+.th-tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px;align-items:center}
+.th-tools input[type=search]{flex:1;min-width:180px;padding:10px 14px;border-radius:99px;
+      border:1px solid var(--line);background:var(--panel);color:var(--ink);font:14px var(--sans)}
+.th-empty{text-align:center;padding:56px 20px;color:var(--muted)}
+.th-empty .big{font-size:34px;margin-bottom:10px}
+/* header actions wrap instead of overflowing once there are four of them */
+.hbtns{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:560px){
+  header.top .wrap{gap:8px}
+  .hbtns{gap:6px;width:100%;justify-content:flex-start}
+  .btn{padding:8px 12px;font-size:13px}
+}
+
+/* calls table */
+.c-chips{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px}
+.c-chips button{padding:7px 13px;min-height:36px;border-radius:99px;cursor:pointer;
+  border:1px solid var(--line);background:var(--panel);color:var(--muted);
+  font:550 13px/1 var(--sans);display:inline-flex;align-items:center;gap:6px}
+.c-chips button.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.c-chips .n{font-size:11px;opacity:.75}
+.c-tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.c-tools input,.c-tools select{padding:9px 13px;border-radius:99px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);font:13.5px var(--sans);min-height:38px}
+.c-tools input{flex:1;min-width:180px}
+.c-count{color:var(--muted);font-size:12.5px;margin:0 0 10px}
+.c-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--panel)}
+.ctab{width:100%;border-collapse:collapse;font-size:14px}
+.ctab th{text-align:left;font:600 11px/1 var(--sans);text-transform:uppercase;
+  letter-spacing:.1em;color:var(--muted);padding:12px 14px;border-bottom:1px solid var(--line);
+  position:sticky;top:0;background:var(--panel);z-index:1}
+.ctab td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.ctab tr:last-child td{border-bottom:0}
+.ctab .cd{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.ctab .cw{font-weight:600;min-width:130px}
+.ctab .cs{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+.ctab .ca{min-width:220px}
+.ctab .ca a{font-weight:600}
+.ctab .cr{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.ctab .cempty{text-align:center;color:var(--muted);padding:34px}
+@media(max-width:640px){
+  .ctab thead{display:none}
+  .ctab,.ctab tbody,.ctab tr,.ctab td{display:block;width:100%}
+  .ctab tr{border-bottom:1px solid var(--line);padding:12px 14px}
+  .ctab tr:last-child{border-bottom:0}
+  .ctab td{border:0;padding:2px 0}
+  .ctab .cd{font-size:12px}
+}
+#th-import{display:none;width:100%;margin:14px 0 0;padding:12px;border-radius:10px;
+      border:1px solid var(--line);background:var(--panel);color:var(--ink);
+      font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;min-height:120px}
+</style><script>window.PLM_SYNC={"url": "https://script.google.com/macros/s/AKfycbx2ObwbqlptbkCgTLSFxxhli-fkEfYknFLGTx3hVSaVK1tsHUgzzV1q_yXkHrfXFyq1zg/exec", "key": "1FbfvC8B6hV8n1eTfvQ5I9khFoWjtiqj"};</script></head><body data-root="" data-canon="2026-12-04.html"><header class="top"><div class="wrap"><span class="brand"><a href="index.html">PodcastLM</a></span><span class="crumb">Friday, 4 December 2026</span><span class="hbtns"><button class="sbtn" type="button">⌕ Search</button><a class="btn" href="weekly.html">◷&nbsp; Weekly</a><a class="btn" href="calls.html">◈&nbsp; Calls</a><a class="btn" href="thoughts.html">✎&nbsp; Thoughts<span class="tbadge" data-n="0"></span></a><a class="btn" href="archive.html">☰&nbsp; Archive</a></span></div></header><div class="layout"><div class="wrap"><div class="hero"><h1>Friday, 4 December 2026</h1><div class="meta"><span class="pill">19 episodes (20 files — 1 arrived twice from two sources)</span>Commodities &amp; Hard Assets, Equities &amp; Trading, Investment Analysis &amp; Factors, Macroeconomics &amp; Strategy, Real Estate &amp; Wealth Building</div></div><section id="tl-dr-read-this-first"><h2>TL;DR (read this first)</h2><div class="tldr"><p>Aggressive monetary tightening expectations collided with cascading AI infrastructure constraints today as Todd Horwitz — Wealthion, Darius Dale — Adam Taggart | Thoughtful Money®, and Dario Perkins — GlobalData TS Lombard: Perkins Vs Beamish warned that sticky inflation will compel the Federal Reserve to continue hiking rates into December and 2027. This hawkish macro backdrop is rupturing the speculative tech complex, where Charlie McElligott — Macro Voices and Steve Eisman — Steve Eisman identified circular vendor financing and physical power bottlenecks as existential threats to mega-cap multiples. Resolution hinges on whether the December FOMC meeting delivers an unexpected 50-basis-point shock or validates year-end liquidity backstops before 2027 debt maturities force widespread capital repricing.</p>
+<ul><li>CENTRAL TENSION: Persistent inflation and hawkish Fed tightening versus an overleveraged AI infrastructure capex boom facing power bottlenecks and saturation.</li><li>TOP THEME: Late-Cycle AI Bubble &amp; Circular Financing — escalating CapEx depreciation and physical energy constraints threaten mega-cap equity leadership.</li><li>DIVERGENT: US 10-Year Treasuries — Marc Faber — Wealth Building Blueprint – Vladyslav Grabarskyy buying for 5% yields versus Todd Horwitz — Wealthion forecasting yields spiking to 6%.</li><li>HIGH-CONVICTION TRADE: Avoid / Short Nvidia (<strong>NVDA</strong>) — Jason Shapiro — Markets Unscripted, Chris — Jimmy Connor, and Claire Brown — The Monetary Matters Network.</li><li>CALENDAR: December Federal Reserve FOMC interest rate decision.</li></ul></div></section>
+<section id="trade-ideas-positions"><h2>TRADE IDEAS &amp; POSITIONS</h2><div class="cards"><div class="tier">HIGH CONVICTION</div>
+<div class="card"><div class="head"><span class="asset">Nvidia (<strong>NVDA</strong>)</span><span class="tag dir-avoid">AVOID</span><span class="who">Jason Shapiro — Markets Unscripted · Chris — Jimmy Connor</span></div><p><span class="label">why</span>Retail participation is completely saturated with no incremental marginal buyers remaining, while circular financing dependencies and severe semiconductor distribution selling create heavy downside skew regardless of broader market direction.</p><p><span class="label">context</span>Multi-month horizon; Jason Shapiro notes retail crowding dynamics mirror the opposite of 2023-2024 short squeezes.</p><p><span class="label">voices</span>Jason Shapiro — Markets Unscripted: Universal retail crowding and exhausted buying power mathematically eliminate forward outperformance potential. · Chris — Jimmy Connor: Semiconductor distribution selling and breakdown risk threaten to drag broader market indices down.</p></div>
+<div class="tier">OPPORTUNISTIC</div>
+<div class="card"><div class="head"><span class="asset">Energy Select Sector SPDR Fund (<strong>XLE</strong>)</span><span class="tag dir-long">LONG</span><span class="who">Patrick Ceresna — Macro Voices</span></div><p><span class="label">Patrick Ceresna — Macro Voices</span>Barbells semiconductor exposure against rising energy and power generation constraints tied to data center expansion, with defined downside risk via long options.</p><p><span class="label">context</span>Buy equity around $63.75 and purchase January 15, 2027 $60 puts for ~$0.75 per share, capping downside to ~7% over a 6-week evaluation window.</p></div>
+<div class="card"><div class="head"><span class="asset">VanEck Semiconductor ETF (<strong>SMH</strong>)</span><span class="tag dir-long">LONG</span><span class="who">Patrick Ceresna — Macro Voices</span></div><p><span class="label">Patrick Ceresna — Macro Voices</span>Expresses short-term upside participation in the AI momentum bounce while establishing defined risk against circular financing failure.</p><p><span class="label">context</span>Buy equity around $458 and purchase January 15, 2027 $430 puts for ~$17.60 per share, capping downside to ~10% over a 6-week evaluation window.</p></div>
+<div class="card"><div class="head"><span class="asset">US 10-Year Treasuries</span><span class="tag dir-long">LONG</span><span class="who">Marc Faber — Wealth Building Blueprint – Vladyslav Grabarskyy</span></div><p><span class="label">Marc Faber — Wealth Building Blueprint – Vladyslav Grabarskyy</span>Securing a fixed 5% nominal yield offers attractive absolute returns and capital preservation relative to negative or negligible yields in Europe and Switzerland.</p><p><span class="label">context</span>Half position bought; remaining half to be accumulated in late December 2026 or early January 2027.</p></div>
+<div class="card"><div class="head"><span class="asset">Universal Technical Institute (<strong>UTI</strong>)</span><span class="tag dir-long">LONG</span><span class="who">Harris Kupperman — Excess Returns</span></div><p><span class="label">Harris Kupperman — Excess Returns</span>Structural bottleneck of skilled trade labor in the US will widen as white-collar jobs are displaced by software while physical infrastructure construction surges.</p><p><span class="label">context</span>Core equity holding.</p></div>
+<div class="card"><div class="head"><span class="asset">Lincoln Educational Services (<strong>LC</strong>)</span><span class="tag dir-long">LONG</span><span class="who">Harris Kupperman — Excess Returns</span></div><p><span class="label">Harris Kupperman — Excess Returns</span>Pure-play beneficiary of vocational training demand driven by infrastructure, re-industrialization, and data center buildouts.</p><p><span class="label">context</span>Core equity holding.</p></div>
+<div class="card"><div class="head"><span class="asset">SK Hynix</span><span class="tag dir-long">LONG</span><span class="who">Harris Kupperman — Excess Returns</span></div><p><span class="label">Harris Kupperman — Excess Returns</span>Memory functions as the critical physical commodity bottleneck of the compute supply chain, purchased near the cyclical bottom.</p><p><span class="label">context</span>Core equity holding.</p></div>
+<div class="card"><div class="head"><span class="asset">Alphabet (<strong>GOOGL</strong>)</span><span class="tag dir-long">LONG</span><span class="who">Claire Brown — The Monetary Matters Network</span></div><p><span class="label">Claire Brown — The Monetary Matters Network</span>Reasonable valuation multiple relative to quality growth peers, directly monetizing data center capacity and enterprise infrastructure.</p><p><span class="label">context</span>Long-term core allocation.</p></div>
+<div class="card"><div class="head"><span class="asset">Amazon (<strong>AMZN</strong>)</span><span class="tag dir-long">LONG</span><span class="who">Claire Brown — The Monetary Matters Network</span></div><p><span class="label">Claire Brown — The Monetary Matters Network</span>High-quality balance sheet trading at an attractive valuation, insulating the portfolio against multiple compression seen in speculative tech.</p><p><span class="label">context</span>Long-term core allocation.</p></div>
+<div class="card"><div class="head"><span class="asset">Palladium</span><span class="tag dir-long">LONG</span><span class="who">Dale Pinkert — Maggie Lake Talking Markets</span></div><p><span class="label">Dale Pinkert — Maggie Lake Talking Markets</span>Severe supply concentration in South Africa and Russia sets up potential government reclassification as a critical strategic metal amid multi-year supply deficits.</p><p><span class="label">context</span>1–2 year target to take out previous all-time highs; adding on pullbacks.</p><p><span class="label">changes if</span>Fed hikes aggressively and prior swing lows break without technical support.</p></div>
+<div class="card"><div class="head"><span class="asset">Platinum</span><span class="tag dir-long">LONG</span><span class="who">Dale Pinkert — Maggie Lake Talking Markets</span></div><p><span class="label">Dale Pinkert — Maggie Lake Talking Markets</span>Geopolitical supply risks and historical undervaluation relative to gold and palladium warrant strategic metal reclassification.</p><p><span class="label">context</span>Multi-year structural horizon.</p></div>
+<div class="card"><div class="head"><span class="asset">Gold &amp; Silver Junior Miners (<strong>GDX</strong>)</span><span class="tag dir-long">LONG</span><span class="who">Dale Pinkert — Maggie Lake Talking Markets</span></div><p><span class="label">Dale Pinkert — Maggie Lake Talking Markets</span>Mining equities formed prominent weekly reversal candles and absorbed physical selloffs, indicating technical accumulation.</p><p><span class="label">context</span>Medium-term horizon targeting prior-year highs.</p></div>
+<div class="card"><div class="head"><span class="asset">Strategic Rare Earth Equities (<strong>USAR</strong>, <strong>UUUU</strong>, <strong>MP</strong>)</span><span class="tag dir-long">LONG</span><span class="who">Dale Pinkert — Maggie Lake Talking Markets</span></div><p><span class="label">Dale Pinkert — Maggie Lake Talking Markets</span>Strong positive technical divergences amid US critical mineral supply chain re-shoring initiatives.</p><p><span class="label">context</span>Core strategic metals allocation.</p></div>
+<div class="card"><div class="head"><span class="asset">Tesla (<strong>TSLA</strong>)</span><span class="tag dir-short">SHORT</span><span class="who">Claire Brown — The Monetary Matters Network</span></div><p><span class="label">Claire Brown — The Monetary Matters Network</span>Overextended valuation multiples face fundamental derating once corporate restructuring and prospective combination announcements materialize.</p><p><span class="label">context</span>Initiation planned around formal SpaceX transaction announcements.</p></div>
+<div class="card"><div class="head"><span class="asset">SpaceX</span><span class="tag dir-short">SHORT</span><span class="who">Claire Brown — The Monetary Matters Network</span></div><p><span class="label">Claire Brown — The Monetary Matters Network</span>Astronomical private-market addressable market assumptions for space data centers fail unit-economic viability tests.</p><p><span class="label">context</span>Short expression upon public liquidity or merger event.</p></div>
+<div class="card"><div class="head"><span class="asset">Fair Isaac Corporation (<strong>FICO</strong>)</span><span class="tag dir-short">SHORT</span><span class="who">Steve Eisman — Steve Eisman</span></div><p><span class="label">Steve Eisman — Steve Eisman</span>Monopolistic pricing power reached unsustainable extremes, inviting direct regulatory scrutiny aimed at eroding its competitive moat.</p><p><span class="label">context</span>Initiated in 2026.</p></div>
+<div class="card"><div class="head"><span class="asset">Financial Select Sector SPDR Fund (<strong>XLF</strong>)</span><span class="tag dir-short">SHORT</span><span class="who">Dale Pinkert — Maggie Lake Talking Markets</span></div><p><span class="label">Dale Pinkert — Maggie Lake Talking Markets</span>Deteriorating loan quality and non-performing loan spikes in regional banking pose contagion risks to broad financials.</p><p><span class="label">context</span>Holding puts to fade technical bear market rallies.</p></div>
+<div class="card"><div class="head"><span class="asset">Gold</span><span class="tag dir-short">SHORT</span><span class="who">Todd Horwitz — Wealthion</span></div><p><span class="label">Todd Horwitz — Wealthion</span>Near-term speculative chase has exhausted momentum; impending Federal Reserve rate hikes will drive yields higher and pressure non-yielding assets.</p><p><span class="label">context</span>Shorting tactical rallies.</p></div>
+<div class="card"><div class="head"><span class="asset">S&amp;P 500 Equities</span><span class="tag dir-short">SHORT</span><span class="who">Todd Horwitz — Wealthion</span></div><p><span class="label">Todd Horwitz — Wealthion</span>Cyclically adjusted valuations rival 1999–2000 levels while rising consumer defaults and a hawkish Fed threaten a 40% to 60% bear market decline.</p><p><span class="label">context</span>Short-term active trading short on technical bounces.</p></div>
+<div class="card"><div class="head"><span class="asset">Low-Quality US Equities</span><span class="tag dir-reduce">REDUCE</span><span class="who">Claire Brown — The Monetary Matters Network</span></div><p><span class="label">Claire Brown — The Monetary Matters Network</span>Factor volatility matching the August 2007 quant unwind requires degrossing and deleveraging before year-end tax-loss bounces clear.</p><p><span class="label">context</span>Significant portfolio deleveraging underway.</p></div>
+<div class="card"><div class="head"><span class="asset">US Treasury Long Bonds (<strong>TLT</strong>)</span><span class="tag dir-avoid">AVOID</span><span class="who">Chris — Jimmy Connor</span></div><p><span class="label">Chris — Jimmy Connor</span>Multi-year structural bond bear market driven by massive federal deficit expansion and higher yield trajectories toward 6%.</p><p><span class="label">context</span>Cash allocations favored over duration.</p></div>
+<div class="card"><div class="head"><span class="asset">Google (<strong>GOOG</strong>)</span><span class="tag dir-avoid">AVOID</span><span class="who">Chris — Jimmy Connor</span></div><p><span class="label">Chris — Jimmy Connor</span>Heavy capital spending on AI infrastructure threatens to cannibalize margins without offsetting traditional search revenue loss.</p><p><span class="label">context</span>Tactical avoid.</p></div>
+<div class="card"><div class="head"><span class="asset">Energy Sector &amp; Exxon Mobil (<strong>XOM</strong>)</span><span class="tag dir-avoid">AVOID</span><span class="who">Chris — Jimmy Connor</span></div><p><span class="label">Chris — Jimmy Connor</span>Conflicting short-term downward and long-term upward trend signals indicate negative risk-reward.</p><p><span class="label">context</span>Stand aside until constructive base forms.</p></div>
+<div class="card"><div class="head"><span class="asset">Marathon Petroleum (<strong>MPC</strong>)</span><span class="tag dir-avoid">AVOID</span><span class="who">Chris — Jimmy Connor</span></div><p><span class="label">Chris — Jimmy Connor</span>Unfavorable technical structure lacking bullish flag confirmation.</p><p><span class="label">context</span>Steer clear until clear reversal.</p></div>
+<div class="card"><div class="head"><span class="asset">Regional Banking (<strong>KRE</strong>) &amp; JP Morgan (<strong>JPM</strong>)</span><span class="tag dir-avoid">AVOID</span><span class="who">Chris — Jimmy Connor</span></div><p><span class="label">Chris — Jimmy Connor</span>Negative on-balance volume and insider selling signal deep structural balance sheet stress across banking credit books.</p><p><span class="label">context</span>Complete sector avoid.</p></div>
+<div class="card"><div class="head"><span class="asset">Canadian Banks &amp; Financials (<strong>RBC</strong>, <strong>CNQ</strong>)</span><span class="tag dir-avoid">AVOID</span><span class="who">Chris — Jimmy Connor</span></div><p><span class="label">Chris — Jimmy Connor</span>Systemic credit deterioration across North American financials pointing toward a retest of $165 support on Royal Bank.</p><p><span class="label">context</span>Stand aside.</p></div>
+<div class="card"><div class="head"><span class="asset">Sprott Physical Uranium Trust (<strong>SRUUF</strong>)</span><span class="tag dir-avoid">AVOID</span><span class="who">Chris — Jimmy Connor</span></div><p><span class="label">Chris — Jimmy Connor</span>Forced institutional liquidation and margin calls drove prices below downward-sloping 150-day moving averages.</p><p><span class="label">context</span>Technical exit until liquidation clears.</p></div>
+<div class="card"><div class="head"><span class="asset">Micron Technology (<strong>MU</strong>)</span><span class="tag dir-avoid">AVOID</span><span class="who">Jason Shapiro — Markets Unscripted</span></div><p><span class="label">Jason Shapiro — Markets Unscripted</span>Chasing late-cycle cyclical semiconductor names based on deceptively low P/E ratios exposes capital to severe multiple contraction.</p><p><span class="label">context</span>Classic cyclical growth trap.</p></div>
+<div class="card"><div class="head"><span class="asset">Frontier AI Startups (OpenAI / Anthropic)</span><span class="tag dir-avoid">AVOID</span><span class="who">Steve Eisman — Steve Eisman</span></div><p><span class="label">Steve Eisman — Steve Eisman</span>Lack of economic moats, non-existent switching costs, and total dependency on hyperscaler capex backstops make IPO valuations uninvestable.</p><p><span class="label">context</span>Wait until private-market valuation reset concludes.</p></div>
+<div class="tier">WATCHING</div>
+<div class="card"><div class="head"><span class="asset">Gold Futures</span><span class="tag dir-watching">WATCHING</span><span class="who">Chris — Jimmy Connor</span></div><p><span class="label">Chris — Jimmy Connor</span>Awaiting technical bear market target of $3,150 per ounce (a 44% pullback from highs) to accumulate physical metal.</p></div>
+<div class="card"><div class="head"><span class="asset">Silver Futures</span><span class="tag dir-watching">WATCHING</span><span class="who">Chris — Jimmy Connor</span></div><p><span class="label">Chris — Jimmy Connor</span>Watching for downside flush toward $36, with potential exhaustion flushes to $30 or $28 before initiating long positions.</p></div>
+<div class="card"><div class="head"><span class="asset">Bitcoin (<strong>BTC</strong>)</span><span class="tag dir-watching">WATCHING</span><span class="who">John J. Hardy — Saxo Market Call</span></div><p><span class="label">John J. Hardy — Saxo Market Call</span>Monitoring structural breakdown toward head-and-shoulders measured downside target of $35,000 following breach of key support.</p></div>
+<div class="card"><div class="head"><span class="asset">S&amp;P 500 Index (<strong>SPX</strong>)</span><span class="tag dir-watching">WATCHING</span><span class="who">Dale Pinkert — Maggie Lake Talking Markets</span></div><p><span class="label">Dale Pinkert — Maggie Lake Talking Markets</span>Watching pivotal support at 7,300; holding above targets 9,000 melt-up, while a failure below the 6,884 Thanksgiving low opens path to 5,800.</p></div>
+<div class="card"><div class="head"><span class="asset">iShares U.S. Home Construction ETF (<strong>ITB</strong>) &amp; D.R. Horton (<strong>DHI</strong>)</span><span class="tag dir-watching">WATCHING</span><span class="who">Dale Pinkert — Maggie Lake Talking Markets</span></div><p><span class="label">Dale Pinkert — Maggie Lake Talking Markets</span>Waiting for corrective ABC decline into primary technical support near $135 to evaluate long entry aligned with rate stabilization.</p></div>
+<div class="card"><div class="head"><span class="asset">RTX Corporation (<strong>RTX</strong>)</span><span class="tag dir-watching">WATCHING</span><span class="who">Dale Pinkert — Maggie Lake Talking Markets</span></div><p><span class="label">Dale Pinkert — Maggie Lake Talking Markets</span>Monitoring for a final blow-off high near $240 to complete an exhaustive three-drive top formation.</p></div>
+<div class="card"><div class="head"><span class="asset">Walmart (<strong>WMT</strong>)</span><span class="tag dir-watching">WATCHING</span><span class="who">Chris — Jimmy Connor</span></div><p><span class="label">Chris — Jimmy Connor</span>Testing major historical resistance at prior peaks; requires consolidation before defensive long entry is validated.</p></div>
+<div class="card"><div class="head"><span class="asset">Costco (<strong>COST</strong>)</span><span class="tag dir-watching">WATCHING</span><span class="who">Chris — Jimmy Connor</span></div><p><span class="label">Chris — Jimmy Connor</span>Monitoring multi-month bull flag consolidation for technical breakout through the $1,000 level.</p></div>
+<div class="card"><div class="head"><span class="asset">Carbonatite &amp; Rare Earth Exploration Juniors (Lindian Resources, Connected Minerals, Hastings Technology Metals)</span><span class="tag dir-watching">WATCHING</span><span class="who">Luke Blaze &amp; Ross Chandler — Money of Mine</span></div><p><span class="label">Luke Blaze &amp; Ross Chandler — Money of Mine</span>Evaluating high-grade concentrate metallurgy, low radioactivity, and extractability in regolith environments before committing exploration capital.</p></div></div></section>
+<section id="divergent-views"><h2>DIVERGENT VIEWS</h2><div class="topic"><div class="t">US 10-Year Treasury Yields and Duration Allocation</div><p>Marc Faber — Wealth Building Blueprint – Vladyslav Grabarskyy: LONG Treasuries <strong>Reasoning:</strong> Capturing a 5% nominal yield on 10-year US Treasuries provides compelling risk-adjusted income and capital preservation in a deteriorating macro environment, particularly when contrasted with negligible 0.5% yields on European paper.</p>
+<p>Todd Horwitz — Wealthion: BEARISH / SHORT Bonds <strong>Reasoning:</strong> Persistent consumer inflation and looming Federal Reserve policy tightening will force the 10-year Treasury yield up toward 6% before year-end, inflicting severe capital losses on fixed income duration.</p>
+<p>Chris — Jimmy Connor: AVOID Duration / CASH Allocation <strong>Reasoning:</strong> US Treasuries remain locked in a multi-year secular bear market driven by uncontrollable federal debt issuance, making cash yielding 5% vastly superior to taking sovereign duration risk.</p></div>
+<div class="topic"><div class="t">Federal Reserve Monetary Policy Trajectory</div><p>Todd Horwitz — Wealthion: HAWKISH (50 bps Hike in December) <strong>Reasoning:</strong> Inflationary pressures remain uncontained while unsustainable debt and asset bubbles demand aggressive central bank intervention to brake the economy before speculative excesses worsen.</p>
+<p>John J. Hardy — Saxo Market Call: HAWKISH TAIL RISK (50 bps Hike Plausible) <strong>Reasoning:</strong> If incoming ISM services and labor market reports come in strong, a single 50-basis-point tightening action represents a more coherent policy brake than incremental quarter-point moves.</p>
+<p>Dario Perkins — GlobalData TS Lombard: Perkins Vs Beamish: HAWKISH (Quarterly 25 bps Hikes into 2027) <strong>Reasoning:</strong> The US labor market is re-accelerating, wage growth has bottomed, and unit labor costs are rising, making market consensus forecasts for 2027 rate cuts entirely detached from economic reality.</p>
+<p>Darius Dale — Adam Taggart | Thoughtful Money®: TIGHTEN THEN DOVISH PIVOT (Hikes in Dec/Mar, then 2027 Accord 2.0) <strong>Reasoning:</strong> The Fed must execute two more rate hikes in December and March to restore neutral rates above R-star, but mounting private corporate debt and federal issuance will force an aggressive dovish pivot and Treasury backstop in 2027.</p></div>
+<div class="topic"><div class="t">Near-Term Trajectory of the S&amp;P 500 and Equity Beta</div><p>Dario Perkins — GlobalData TS Lombard: Perkins Vs Beamish: BULLISH Near-Term (Santa Claus Rally to New Highs) <strong>Reasoning:</strong> Excessive market pessimism will ignite a mechanical momentum rally into year-end and January 2027, pushing major indices back to all-time highs before fundamental capex vulnerabilities emerge late next year.</p>
+<p>Todd Horwitz — Wealthion: BEARISH Near-Term (40% to 60% Downside / &quot;Black Christmas&quot;) <strong>Reasoning:</strong> Cyclically adjusted valuations match 1999 dot-com bubble extremes while 22% of consumers are 90 days delinquent on credit cards, setting the stage for an imminent broad-market collapse without a seasonal rally.</p></div>
+<div class="topic"><div class="t">Precious Metals Direction and Outlook</div><p>Dale Pinkert — Maggie Lake Talking Markets: BULLISH (Long Precious &amp; Strategic Metals) <strong>Reasoning:</strong> Technical charts printed powerful weekly reversal candles, and critical geopolitical supply concentration in platinum and palladium will prompt strategic reclassifications and multi-year bull runs.</p>
+<p>Chris — Jimmy Connor: BEARISH Short-Term (Awaiting 44% Pullback in Gold to 3,150) <strong>Reasoning:</strong> Euphoric retail positioning unwound as institutional capital rotated into 5% risk-free cash yields, requiring a complete technical wash-out to $3,150 on gold and $36 on silver before bottoms form.</p>
+<p>Todd Horwitz — Wealthion: BEARISH (Selling Short Tactical Gold Rallies) <strong>Reasoning:</strong> Commodities chased momentum to unsustainable levels, and upcoming Fed rate hikes will further lift real yields, punishing non-yielding bullion.</p></div></section>
+<section id="dominant-themes"><h2>DOMINANT THEMES</h2><h3>THEME 1 — Late-Cycle AI Bubble, Circular Financing, and Physical Constraints (6 shows)</h3>
+<p>THESIS: The multi-trillion-dollar artificial intelligence capital expenditure cycle is transitioning from an exponential growth narrative into an uneconomic commodity overbuild. Massive data center depreciation, vendor-financed circular revenue loops, and hard physical electricity constraints threaten to trigger sharp margin compression across the entire mega-cap tech leadership structure.</p>
+<p>AI SKEPTICS &amp; OVERINVESTMENT BEARS (Harris Kupperman, Steve Eisman, Jason Shapiro, Claire Brown, Freya Beamish) Data center construction operates as a cyclical commodity play where hyperscalers are overbuilding &quot;token factories&quot; that will suffer inevitable supply gluts and brutal depreciation against minuscule software revenues, according to Harris Kupperman — Excess Returns. Steve Eisman — Steve Eisman warns that circular vendor financing—where Nvidia effectively finances customer commitments—mirrors dot-com telecom excesses, noting that AI capex now fuels at least 50% of US GDP growth. Jason Shapiro — Markets Unscripted argues that retail crowding in Nvidia has reached complete saturation, eliminating marginal buyers and guaranteeing relative underperformance. Claire Brown — The Monetary Matters Network highlights impending hardware gross margin compression, while Freya Beamish — GlobalData TS Lombard: Perkins Vs Beamish reveals that low Chinese electricity costs (4.7¢/kWh in Mongolia vs. 9¢ in the US) and chip-stacking innovations threaten to commoditize Western AI hardware pricing.</p>
+<p>BARBELL &amp; SHORT-TERM MOMENTUM BULLS (Charlie McElligott, Dario Perkins, Patrick Ceresna) Despite mounting late-cycle risks, market positioning and liquidity interventions guarantee a powerful year-end melt-up before structural decay takes hold. Charlie McElligott — Macro Voices explains that the &quot;Trump-Jensen put&quot; halted systemic financial conditions tightening, establishing an aggressive positioning tailwind into early 2027. Dario Perkins — GlobalData TS Lombard: Perkins Vs Beamish projects equities will ride seasonal momentum back to all-time highs through January. To capture this momentum while insulating against systemic shocks, Patrick Ceresna — Macro Voices establishes a semiconductor and energy equity barbell (<strong>SMH</strong> / <strong>XLE</strong>) hedged with defined-risk puts to withstand ongoing power generation deficits.</p>
+<p>KEY TENSION: Whether operational enterprise AI software monetization materializes before soaring corporate debt service and massive hardware depreciation hit hyperscaler income statements.</p>
+<h3>THEME 2 — Hawkish Monetary Policy vs. Sovereign Debt and Credit Stress (6 shows)</h3>
+<p>THESIS: Consensus expectations for benign disinflation and Federal Reserve rate cuts are colliding with accelerating core inflation, wage growth, and deteriorating lower-tier consumer credit books. Central banks face the prospect of hiking rates into widening fiscal deficits, elevating sovereign bond yields and threatening private credit stability.</p>
+<p>HAWKISH TIGHTENING CAMP (Todd Horwitz, Dario Perkins, Darius Dale, John J. Hardy) Central banks are nowhere near finished tightening policy. Dario Perkins — GlobalData TS Lombard: Perkins Vs Beamish stresses that the US profit cycle is late, with labor markets re-accelerating and unit labor costs climbing, requiring systematic quarterly rate hikes. Todd Horwitz — Wealthion predicts a shocking 50-basis-point rate hike in December as the Fed attempts to contain inflation, pushing 10-year Treasury yields straight to 6%. Darius Dale — Adam Taggart | Thoughtful Money® confirms that 42 Macro&#x27;s quantitative models sit in a risk-off inflation regime, requiring Fed hikes in both December and March to restore policy neutral above R-star, while John J. Hardy — Saxo Market Call warns that strong services data makes a 50-basis-point hike a plausible market-clearing shock.</p>
+<p>FINANCIAL FRAGILITY &amp; YIELD SKEPTICS (Chris, Marc Faber, Charlie McElligott, Dale Pinkert) Higher sovereign borrowing costs are exposing severe fissures across consumer balance sheets and banking sector collateral. Chris — Jimmy Connor points out that negative on-balance volume in regional bank ETFs and commercial loan distress signal an accelerating banking crisis. Todd Horwitz — Wealthion adds that 22% of credit card borrowers are 90 days past due, alongside 10% auto loan default rates. Marc Faber — Wealth Building Blueprint – Vladyslav Grabarskyy asserts that the 40-year bull market in fixed income ended in 2020, locking global markets into a multi-decade rising yield trend driven by fiscal indiscipline. Dale Pinkert — Maggie Lake Talking Markets notes that surging 10-year yields toward 5.20% and non-performing regional bank loan jumps validate short positions across commercial financials.</p>
+<p>KEY TENSION: Whether rising bond yields trigger an acute liquidity break in regional banks and corporate debt that forces the Fed to abort tightening.</p>
+<h3>THEME 3 — Geopolitical Fractures, Infrastructure Bottlenecks, and Critical Metals (5 shows)</h3>
+<p>THESIS: Escalating technological decoupling between Washington and Beijing, combined with localized energy grid shortages, is shifting institutional capital toward strategic critical minerals, domestic vocational training, and sovereign infrastructure assets.</p>
+<p>GEOPOLITICAL &amp; RESOURCE STRATEGISTS (Ariana Salvatore, Dale Pinkert, Alicia Milne, Alex Langanger) Tightened U.S. Commerce Department export restrictions on overseas AI clusters signal a permanent shift toward technology sovereignty, according to Ariana Salvatore — Morgan Stanley, who highlights that the expiration of the Busan Agreement trade truce on January 11th heightens compute scarcity while increasing the intrinsic value of operational, power-connected domestic data centers. Dale Pinkert — Maggie Lake Talking Markets argues that strategic metal supplies like platinum and palladium are geographically trapped in Russia and South Africa, necessitating immediate domestic stockpiling. In physical commodities, Alicia Milne — Mining Stock Daily and Alex Langanger — Mining Stock Daily report that industrial electrification demand from data centers and electric vehicles is overwhelming physical supplies, keeping silver demand firm between $40 and $60 per ounce and spurring tier-one deposit development like the Cisco lithium project.</p>
+<p>GEOLOGICAL ALPHA INVESTORS (Luke Blaze, Ross Chandler) Navigating the critical materials complex requires moving away from headline bulk-rock grades toward metallurgical recovery, grain size, and unconventional structural traps, according to Luke Blaze &amp; Ross Chandler — Money of Mine. They highlight that carbonatite deposits face extreme processing bottlenecks, making disciplined geological screening paramount for strategic mineral independence.</p>
+<p>KEY TENSION: The January 11th expiration of the Busan Agreement and whether China retaliates with critical rare earth mineral embargoes against Western supply chains.</p></section>
+<section id="guest-briefs"><h2>GUEST BRIEFS</h2><h3>Claire Brown — The Monetary Matters Network</h3>
+<p><strong>Thesis:</strong> Generational retail speculation and AI-assisted quantitative crowding have driven factor volatility to levels unseen since August 2007, leaving low-quality equities vastly overvalued even as macro headwinds require portfolio degrossing. <strong>Predictions:</strong></p>
+<ul><li>Massive net equity issuance from mega-cap tech IPOs (SpaceX, Anthropic, OpenAI) will exhaust speculative liquidity and end the market mania by Q1 or Q2 2027.</li><li>Leading-edge AI semiconductor hardware gross margins will compress significantly.</li></ul>
+<p><strong>Would change view if:</strong> Not stated.</p>
+<h3>Darius Dale — Adam Taggart | Thoughtful Money®</h3>
+<p><strong>Thesis:</strong> Quantitative regime models signal an ongoing risk-off inflation environment that mandates maximum cash preservation until structural monetary tightening restores equilibrium against elevated R-star real rates. <strong>Predictions:</strong></p>
+<ul><li>The Federal Reserve will implement two additional interest rate hikes (December 2026 and March 2027).</li><li>The Fed will execute a structural dovish pivot later in 2027, culminating in a Fed-Treasury Accord 2.0 framework to absorb private and public debt supply.</li><li>Long-term US productivity growth will structurally settle north of 3%.</li></ul>
+<p><strong>Would change view if:</strong> Quantitative market regime casting indicators transition out of risk-off inflation into reflation or risk-on modes.</p>
+<h3>Steve Eisman — Steve Eisman</h3>
+<p><strong>Thesis:</strong> The entire equity market has condensed into a single fragile AI infrastructure trade fueled by circular financing and extreme CapEx, leaving broad asset valuations vulnerable to power constraints and regulatory pauses. <strong>Predictions:</strong></p>
+<ul><li>AI CapEx currently accounts for at least 50% of US GDP growth; an outright state-level construction moratorium would cause an immediate recession.</li><li>A 10% to 30% voluntary slowdown in data center buildouts is the optimal outcome to establish sustainable long-term economic growth.</li></ul>
+<p><strong>Would change view if:</strong> Not stated.</p>
+<h3>Marc Faber — Wealth Building Blueprint – Vladyslav Grabarskyy</h3>
+<p><strong>Thesis:</strong> The multi-decade bull market in financial assets and low interest rates concluded in 2020, inaugurating a multi-decade rising rate regime where capital preservation across physical gold, sovereign paper, and diverse jurisdictions takes precedence over equity speculation. <strong>Predictions:</strong></p>
+<ul><li>US equities will suffer a multi-year bear market, declining severely in real, inflation-adjusted terms over the next 12 to 24 months.</li><li>The secular rising trend in global interest rates will persist for 20 to 40 years.</li></ul>
+<p><strong>Would change view if:</strong> Not stated.</p>
+<h3>Todd Horwitz — Wealthion</h3>
+<p><strong>Thesis:</strong> Extreme consumer credit distress, K-shaped economic deterioration, and dot-com-level valuation multiples will collide with aggressive Federal Reserve monetary tightening to spark a devastating equity bear market. <strong>Predictions:</strong></p>
+<ul><li>The Federal Reserve will deliver a hawkish 50-basis-point interest rate hike at the December FOMC meeting.</li><li>The US 10-Year Treasury yield will climb to 6% by the end of the year.</li><li>S&amp;P 500 will decline 40% to 60% over an upcoming 6- to 8-month bear market window.</li></ul>
+<p><strong>Would change view if:</strong> Not stated.</p>
+<h3>Harris Kupperman — Excess Returns</h3>
+<p><strong>Thesis:</strong> Artificial intelligence data centers represent cyclical &quot;token factories&quot; undergoing an uneconomic CapEx overbuild that masks underlying recessionary conditions across the consumer economy, creating high-alpha opportunities in physical supply bottlenecks like memory and trade schools. <strong>Predictions:</strong></p>
+<ul><li>Data center capital expenditures will persist through the 2027 and 2028 vintages because financing commitments are already locked in.</li><li>Millions of white-collar administrative and office jobs will be eliminated by artificial intelligence automation over the next 5 to 10 years.</li><li>Demographics and entitlement deficits will trigger a sovereign debt crisis forcing extreme monetary debasement within the next 12 to 18 months.</li></ul>
+<p><strong>Would change view if:</strong> Not stated.</p>
+<h3>Charlie McElligott — Macro Voices</h3>
+<p><strong>Thesis:</strong> The White House &quot;Trump-Jensen put&quot; temporarily halted acute financial conditions tightening and ignited a mechanical year-end positioning rally, but the underlying circular leverage will re-emerge as a severe growth scare in late 2027. <strong>Predictions:</strong></p>
+<ul><li>The S&amp;P 500 faces an acute growth scare and financial conditions tightening during the second half of 2027 as enterprise AI return on investment fails to materialize.</li></ul>
+<p><strong>Would change view if:</strong> Credit spreads (IG corporate spreads and hyperscaler CDS) widen sharply ahead of schedule.</p>
+<h3>Dario Perkins — GlobalData TS Lombard: Perkins Vs Beamish</h3>
+<p><strong>Thesis:</strong> Consensus expectations for a benign disinflationary soft landing in 2027 are entirely false; accelerating wage growth and sticky core inflation will force ongoing central bank tightening despite late-cycle US profit margin pressures. <strong>Predictions:</strong></p>
+<ul><li>The Federal Reserve will continue hiking interest rates on a quarterly basis through 2027 rather than cutting rates.</li><li>AI equities will stage a sharp Santa Claus rally back to all-time highs through January 2027.</li><li>An AI bubble rupture in late 2027 would cause a standard recession, whereas a delay to 2028 would risk systemic failure due to $1 trillion in annual debt accumulation.</li></ul>
+<p><strong>Would change view if:</strong> Not stated.</p>
+<h3>Dale Pinkert — Maggie Lake Talking Markets</h3>
+<p><strong>Thesis:</strong> Platinum and palladium represent severely mispriced strategic assets poised for massive re-ratings due to hostile foreign supply concentration, while broader equity indices face sharp binary inflection points. <strong>Predictions:</strong></p>
+<ul><li>Palladium and platinum will exceed prior-year highs over the next 1 to 2 years as governments reclassify them as critical strategic metals.</li></ul>
+<p><strong>Would change view if:</strong> The Federal Reserve hikes rates aggressively and major market support levels break without technical buyers.</p>
+<h3>Jason Shapiro — Markets Unscripted</h3>
+<p><strong>Thesis:</strong> The marginal buyer for mega-cap momentum technology has been entirely exhausted due to universal retail crowding, making forward outperformance mathematically improbable as liquidity contracts. <strong>Predictions:</strong></p>
+<ul><li>Nvidia will underperform the broader market going forward regardless of whether market indices rise or fall.</li></ul>
+<p><strong>Would change view if:</strong> Not stated.</p></section>
+<section id="conviction-scenarios"><h2>CONVICTION &amp; SCENARIOS</h2><p>Dale Pinkert — Maggie Lake Talking Markets: S&amp;P 500 Technical Inflection Setup If S&amp;P 500 holds above the 7,300 pivot: targets continuation of the equity melt-up toward 9,000. If S&amp;P 500 breaks below the 6,884 Thanksgiving low: opens an immediate corrective path toward 5,800. Would change view if: aggressive Federal Reserve rate hikes breach technical support levels without buying response.</p>
+<p>Steve Eisman — Steve Eisman: AI Infrastructure Policy Paths If local and state jurisdictions enact a 100% moratorium on data center construction: sinks the US economy into an immediate recession. If data center construction growth slows by a moderate 10% to 30%: creates an optimal breather establishing sustainable multi-year expansion.</p>
+<p>John J. Hardy — Saxo Market Call: Federal Reserve Rate Shock Scenario If upcoming ISM services and non-farm payroll reports surprise significantly to the upside: triggers a 50-basis-point Fed rate hike as a shock-tightening tool. If the 50-basis-point hike is executed: forces markets to rapidly price out subsequent rate hikes by front-loading economic deceleration.</p>
+<p>Dario Perkins — GlobalData TS Lombard: Perkins Vs Beamish: AI Bubble Collapse Timeline If the AI CapEx bubble bursts at the end of 2027: triggers a conventional economic recession. If the AI CapEx bubble sustains into 2028: escalates into a systemic financial crisis due to annual debt accumulation exceeding $1 trillion.</p></section>
+<section id="tickers-assets"><h2>TICKERS &amp; ASSETS</h2><h3>THESIS TICKERS</h3>
+<p>[<strong>UTI</strong>] — Harris Kupperman — Excess Returns — Structural shortage of skilled physical trade labor benefits vocational training institutions. [<strong>LC</strong>] — Harris Kupperman — Excess Returns — Secondary vocational education provider capturing labor reallocation into data centers and trades. [<strong>GOOGL</strong>] — Claire Brown — The Monetary Matters Network — Core hyperscaler balance sheet trading at sensible multiples relative to high-beta peers. [<strong>AMZN</strong>] — Claire Brown — The Monetary Matters Network — Enterprise cloud quality holding capable of weathering factor compression. [<strong>TSLA</strong>] — Claire Brown — The Monetary Matters Network — Overextended valuation multiple vulnerable to post-merger equity derating. [<strong>FICO</strong>] — Steve Eisman — Steve Eisman — Monopolistic credit scoring pricing power invites aggressive regulatory intervention. [<strong>USAR</strong>] — Dale Pinkert — Maggie Lake Talking Markets — Domestic rare earth explorer exhibiting technical accumulation patterns. [<strong>UUUU</strong>] — Dale Pinkert — Maggie Lake Talking Markets — Strategic critical mineral and uranium producer positioned for domestic reshoring. [<strong>MP</strong>] — Dale Pinkert — Maggie Lake Talking Markets — Pure-play US rare earth producer showing positive chart divergence. [<strong>SMDRF</strong>] — Alex Langanger — Mining Stock Daily — Primary silver producer doubling processing throughput to 1,500 tpd funded entirely by internal cash.</p>
+<h3>TRADE EXPRESSION</h3>
+<p>[<strong>SMH</strong>] — Patrick Ceresna — Macro Voices — Long call expression hedged with $430 strike January 2027 puts to participate in year-end AI momentum. [<strong>XLE</strong>] — Patrick Ceresna — Macro Voices — Long equity hedged with $60 strike January 2027 puts to capture data center energy demand. [<strong>XLF</strong>] — Dale Pinkert — Maggie Lake Talking Markets — Long put expression to position for regional bank contagion across the broader financial sector. [<strong>TLT</strong>] — Chris — Jimmy Connor — Short proxy / capital avoidance expressing multi-year secular rise in sovereign bond yields. [<strong>GDX</strong>] — Dale Pinkert — Maggie Lake Talking Markets — Equity expression capturing technical bottom reversals across precious metals miners.</p>
+<h3>WATCH LEVELS</h3>
+<p>[<strong>SPX</strong>] — Dale Pinkert — Maggie Lake Talking Markets — Critical 7,300 pivot level; holding targets 9,000, while a break of 6,884 targets 5,800. [<strong>BTC</strong>] — John J. Hardy — Saxo Market Call — $35,000 measured head-and-shoulders breakdown target following breach of key support. [<strong>Gold</strong>] — Chris — Jimmy Connor — $3,150 accumulation level representing a 44% pullback from all-time highs. [<strong>Silver</strong>] — Chris — Jimmy Connor — $36 primary downside target, with extreme liquidity flush monitoring down to $28–$30. [<strong>COST</strong>] — Chris — Jimmy Connor — $1,000 psychological resistance level on multi-month consolidation pattern. [<strong>RTX</strong>] — Dale Pinkert — Maggie Lake Talking Markets — $240 potential blow-off top level completing a three-drive technical exhaustion pattern. [<strong>RBC</strong>] — Chris — Jimmy Connor — $165 primary downside support level on Canadian banking weakness.</p>
+<h3>CONTEXT MENTIONS</h3>
+<p>[NVDA] — Referenced as central node of circular AI financing and retail positioning crowding across multiple shows. [AAPL] — Highlighted by Chris — Jimmy Connor as demonstrating relative chart resilience with positive on-balance volume. [MSFT] — Cited by Steve Eisman — Steve Eisman as a foundational hyperscaler possessing diversified enterprise software revenues. [META] — Noted by Steve Eisman — Steve Eisman as an advertising-funded hyperscaler funding massive internal computing infrastructure. [ORCL] — Mentioned by Charlie McElligott — Macro Voices as a critical credit spread benchmark to monitor for hyperscaler debt strain. [DELL] — Referenced by Steve Eisman — Steve Eisman as an enterprise server OEM exposed to AI hardware capex volatility. [SNOW] — Highlighted by John J. Hardy — Saxo Market Call for 9% post-earnings rally on enterprise AI agent data monetization. [CRM] — Highlighted by John J. Hardy — Saxo Market Call for 10% post-earnings decline amid the disruption of seat-based SaaS models. [BRK.B] — Discussed by Michael Batnick &amp; Ben Carlson — The Compound in a career retrospective following Warren Buffett&#x27;s passing at age 96. [KO] — Noted by Ben Carlson — The Compound as Warren Buffett&#x27;s classic long-term compounder first accumulated in 1989. [AXP] — Noted by Michael Batnick — The Compound as a core Berkshire Hathaway operating holding exceeding a 20% ownership stake.</p></section>
+<section id="spotlight-commodities-hard-assets-mining"><h2>SPOTLIGHT: Commodities_Hard_Assets__Mining_Stock_Daily__Morning_Briefing_Vicuñas_Stage_1_Buildout_is_Approved__2026-12-03</h2><p><strong>Host:</strong> Trevor Hall <strong>Guest:</strong> Solo episode</p>
+<ul><li>Gold surged nearly 3% to $3,758 per ounce while silver outpaced base metals with a 4% advance to $46.35 per ounce.</li><li>LME copper dropped 0.5% to $5.49 per pound following a 15% decline in November—its worst monthly performance since 2011—driven by a reversal in U.S. copper trade flows.</li><li>U.S. seaborne copper imports roughly halved month-over-month from 214,000 metric tons in October to 111,000 metric tons in November, prompting physical traders to re-export metal to Asia to capture higher Chinese premiums.</li><li>Lundin Mining and BHP reached a final investment decision for Stage 1 of the Vicuña copper project at the Josemaría deposit in Argentina, approving $8.7 billion in initial capital.</li><li>The Vicuña Stage 1 design comprises an open-pit mine and sulfide concentrator processing 175,000 tons per day, with commercial construction commencing in Q1 2027 and first metal production scheduled for H2 2030.</li><li>M&amp;A activity accelerated across precious metals producers as Gold Fields sweetened its non-binding takeover bid for Northern Star Resources to A$38.5 billion (A$9.75 cash plus 0.3125 shares), while Santa Cruz Silver agreed to acquire Southern Silver Exploration in an all-share transaction valued at C$25 million.</li></ul></section>
+<section id="spotlight-commodities-hard-assets-mining"><h2>SPOTLIGHT: Commodities_Hard_Assets__Mining_Stock_Daily__Q2_Metals_CEO_Alicia_Milne_on_Cisco_PEA_with_C135_Billion_After-Tax_NPV__2026-12-03</h2><p><strong>Host:</strong> Trevor Hall <strong>Guest:</strong> Alicia Milne, CEO, Q2 Metals</p>
+<ul><li>Q2 Metals published a preliminary economic assessment (PEA) for the Cisco lithium project in James Bay, Quebec, delivering an after-tax NPV of C$13.5 billion and an after-tax IRR of 38.7%.</li><li>The Cisco PEA models average annual output of 1.7 million tons of spodumene concentrate across a 28-year mine life, with initial project capital expenditures estimated at C$3 billion.</li><li>Project operating costs benefit from proximity to existing infrastructure, reporting a cash operating cost of $256 per ton and an all-in sustaining cost (AISC) of $454 per ton FOB Quebec, aided by rail access 150 km south in Matagami.</li><li>The economic study was calculated strictly on inferred resources from an early drilling campaign of 75 drill holes (30,000 meters) completed prior to December 15, 2025.</li><li>Q2 Metals expanded its drilling footprint to 75,000 meters across 160 drill holes, with an updated mineral resource estimate scheduled for H1 2027 to convert resources into the indicated category.</li><li>The company maintains a strong treasury with nearly C$60 million in cash remaining from a C$70 million financing executed in May 2026, fully funding baseline engineering without near-term capital raises.</li></ul></section>
+<section id="spotlight-commodities-hard-assets-mining"><h2>SPOTLIGHT: Commodities_Hard_Assets__Mining_Stock_Daily__Sierra_Madre_Rising_Production_Falling_Costs_at_La_Guitarra__2026-12-03</h2><p><strong>Host:</strong> Trevor Hall <strong>Guest:</strong> Alex Langanger, CEO, Sierra Madre Gold and Silver</p>
+<ul><li>Sierra Madre Gold and Silver expanded Q3 metal production by 39% compared to Q2 at its La Guitarra mine in Mexico, reducing cash operating costs by $8 per ounce of silver.</li><li>La Guitarra mill throughput is running at approximately 750 tons per day (50% above previous nameplate design), with management targeting 1,500 tons per day by Q3 2027 following completion of a dry-stack tailings facility.</li><li>Corporate working capital stood at $23 million with $18.8 million in cash as of late September 2026, fully funding the $6 million dry-stack facility without equity dilution.</li><li>Cash operating costs are projected to drop by roughly $5 per ounce per quarter over the coming quarters toward a steady-state range of $22 to $25 per ounce.</li><li>Exploration programs are accelerating with kilometer-long horizontal drill holes targeting the east district at La Guitarra, while a 30,000-meter drilling campaign at Del Toro was brought forward to spring 2027.</li><li>Asian smelter demand for physical silver concentrate remains robust, with mainland Chinese and South Korean off-takers actively bidding for supply at price expectations between $40 and $60 per ounce.</li></ul></section>
+<section id="spotlight-commodities-hard-assets-money-"><h2>SPOTLIGHT: Commodities_Hard_Assets__Money_of_Mine__Two_Geos_Pick_Apart_the_ASXs_Hottest_Exploration_Hits__2026-12-03</h2><p><strong>Host:</strong> Travis Ricciardo, JD <strong>Guest:</strong> Luke Blaze (Independent Geological Consultant) and Ross Chandler (Australian National University)</p>
+<ul><li>Geological evaluation of carbonatite-hosted rare earth deposits must prioritize grain size, mineralogy, and metallurgical recovery over headline bulk-rock grades due to complex processing hurdles.</li><li>Historically, almost all major Australian carbonatites (Mount Weld, Nolan&#x27;s Bore, Cummings Range) were located by accident while targeting base metals, uranium, or kimberlites rather than through targeted REE exploration models.</li><li>Deep tonalite exploration at Brightstar Resources&#x27; Two-Mill deposit expanded mineralization boundaries, demonstrating potential for large-scale bulk mining or block-caving extraction at depth.</li><li>Metal Hawk&#x27;s high-grade gold intercept at Numbat Shear (11 meters at 48 g/t gold without quartz veining) exhibits a rare bismuth-thorium geochemical footprint comparable to the Crusader and Redeemer deposits.</li><li>Benz Mining&#x27;s Glenberg deposit sits within high-grade granulite facies rocks (850°C), representing a &quot;double cooked&quot; orebody where deformation shifted mineralized structures into plunging fold-hinge shoots.</li><li>Structural exploration in the Albany-Fraser Orogen continues to confirm that highly metamorphosed terrains can host economic orebodies, validating unconventional exploration targets beneath granite cover.</li></ul></section>
+<section id="spotlight-investment-analysis-factors-th"><h2>SPOTLIGHT: Investment_Analysis_Factors__The_Compound__Remembering_Warren_Buffett_Animal_Spirits__2026-12-03</h2><p><strong>Host:</strong> Michael Batnick and Ben Carlson <strong>Guest:</strong> Solo episode</p>
+<ul><li>Special memorial tribute honoring the life, career, and value investing philosophy of Warren Buffett following his passing at age 96.</li><li>Analysis of the Buffett Partnership launched in 1957 with $105,000, which compounded capital at approximately 30% gross (25% net) annually through 1969 without charging management fees (25% incentive allocation above a 6% hurdle).</li><li>Buffett&#x27;s disciplined capital return in 1969 when deep-value quantitative discounts vanished, transitioning partners into Berkshire Hathaway or tax-exempt municipal paper.</li><li>Operational scale of modern Berkshire Hathaway, employing over 310,000 workers across rail freight, energy, insurance, and retail, representing roughly 5% of all corporate income taxes paid to the IRS in 2024 ($26.8 billion).</li><li>Endurance of core portfolio investments, including Coca-Cola (accumulated in 1989 and expanded to a 9.3% ownership stake via share buybacks) and American Express (holding over 20% of outstanding equity).</li><li>Succession architecture: Berkshire Hathaway&#x27;s decentralized operating corporate model is projected to survive intact over a multi-decade horizon under successor executives rather than undergoing private equity breakups.</li></ul></section>
+<section id="spotlight-macroeconomics-strategy-less-n"><h2>SPOTLIGHT: Macroeconomics_Strategy__Less_Noise_More_Signal__Is_Your_Bitcoin_Safe_in_a_Hardware_Wallet__2026-12-03</h2><p><strong>Host:</strong> Pascal Hügli <strong>Guest:</strong> Rob Hamilton, Co-founder and CEO, AnchorWatch</p>
+<ul><li>Forensic analysis of recent cryptocurrency self-custody exploits, noting that the Coldcard hardware vulnerability resulted in the theft of 1,500 to 1,700 Bitcoin in a compressed timeframe.</li><li>Anthropic red-teaming disclosures on lattice-based cryptography do not compromise Bitcoin&#x27;s core elliptic curve cryptography, posing risks only to post-quantum banking encryption layers.</li><li>Advanced frontier AI reasoning models are demonstrating superhuman capabilities in cryptographic code verification and automated vulnerability scanning, requiring heightened security scrutiny.</li><li>Post-quantum upgrade trajectories for Bitcoin prioritize hash-based signatures (such as Blockstream&#x27;s &quot;Shrinks&quot; protocol with Lean formalized mathematical proofs) because SHA-256 hashing is fundamentally quantum-resistant.</li><li>Self-custody institutional risk mitigation requires migrating from single-vendor hardware keys to multi-vendor, multi-signature quorum architectures to eliminate catastrophic single points of failure.</li><li>Examination of Bitcoin insurance dynamics, highlighting that existing custodian insurance covers less than 1% of pooled institutional balances, driving demand for bundled custody-insurance products.</li></ul></section>
+<section id="notable-data-figures"><h2>NOTABLE DATA &amp; FIGURES</h2><ul><li>Gold trading up nearly 3% to $3,758 per ounce on December 3, 2026 — Trevor Hall — Mining Stock Daily</li><li>Silver up over 4% to $46.35 per ounce — Trevor Hall — Mining Stock Daily</li><li>LME Copper November monthly decline reached 15%, the worst monthly drawdown since 2011 — Trevor Hall — Mining Stock Daily</li><li>US seaborne copper imports dropped from 214,000 metric tons in October to 111,000 metric tons in November — Trevor Hall — Mining Stock Daily</li><li>Copper futures trading at $5.49 per pound — Trevor Hall — Mining Stock Daily</li><li>Lundin Mining and BHP committed $8.7 billion initial capex for Vicuña Stage 1 — Trevor Hall — Mining Stock Daily</li><li>Vicuña concentrator planned processing capacity set at 175,000 tons per day — Trevor Hall — Mining Stock Daily</li><li>Gold Fields lifted Northern Star acquisition proposal to A$38.5 billion (A$9.75 cash plus 0.3125 shares) — Trevor Hall — Mining Stock Daily</li><li>Santa Cruz Silver buying Southern Silver Exploration for C$25 million — Trevor Hall — Mining Stock Daily</li><li>Cisco lithium project PEA headline after-tax NPV of C$13.5 billion and 38.7% after-tax IRR — Alicia Milne — Mining Stock Daily</li><li>Cisco project projected spodumene output of 1.7 million tons per year over 28-year mine life on C$3 billion initial capex — Alicia Milne — Mining Stock Daily</li><li>Cisco cash operating costs reported at $256 per ton, with all-in sustaining costs of $454 per ton FOB Quebec — Alicia Milne — Mining Stock Daily</li><li>Q2 Metals treasury holding nearly C$60 million in cash following C$70 million May raise — Alicia Milne — Mining Stock Daily</li><li>Sierra Madre Q3 metal output up 39% quarter-on-quarter, with cash costs falling $8 per ounce — Alex Langanger — Mining Stock Daily</li><li>Sierra Madre working capital at $23 million, with $18.8 million cash against a $6 million capex program — Alex Langanger — Mining Stock Daily</li><li>La Guitarra throughput expanding from 750 tpd to 1,500 tpd by Q3 2027 — Alex Langanger — Mining Stock Daily</li><li>Projected silver cash costs targeting $22 to $25 per ounce — Alex Langanger — Mining Stock Daily</li><li>Skylock Zara project initial resource established at 872,000 ounces — Luke Blaze — Money of Mine</li><li>Consumer delinquencies showing 22% of borrowers 90 days past due on credit cards, 10% auto loan defaults, and 8% mortgage defaults — Todd Horwitz — Wealthion</li><li>10-year US Treasury yield forecast to hit 6% by year-end — Todd Horwitz — Wealthion</li><li>S&amp;P 500 short-term technical resistance at 7,400 with critical low support at 6,900 — Todd Horwitz — Wealthion</li><li>S&amp;P 500 downside target of 40% to 60% — Todd Horwitz — Wealthion</li><li>Gold futures technical downside projection of $3,150 per ounce (44% retracement) — Chris — Jimmy Connor</li><li>Silver futures downside target flagged at $36, with extreme support at $28 to $30 — Chris — Jimmy Connor</li><li>Royal Bank of Canada (RBC) technical support targeted at $165 — Chris — Jimmy Connor</li><li>Data center capital outlays representing approximately 3% of US GDP — Harris Kupperman — Excess Returns</li><li>AI CapEx driving at least 50% of incremental US GDP growth — Steve Eisman — Steve Eisman</li><li>Headline inflation running at 3.7% against a core PCE reading of 3.1% — Steve Eisman — Steve Eisman</li><li>US personal savings rate dropped to 3.8%, while real after-tax income declined 0.3% — Steve Eisman — Steve Eisman</li><li>Berkshire Hathaway paid $26.8 billion to the IRS in 2024, representing 5% of all corporate taxes — Michael Batnick — The Compound</li><li>Warren Buffett partnership annualized returns between 1957 and 1969 reached 30% gross and 25% net — Michael Batnick — The Compound</li><li>Local data center ballot measures voted to pause or slow buildouts in 52 out of 53 districts — Darius Dale — Adam Taggart | Thoughtful Money®</li><li>42 Macro KISS portfolio positioned at 100% cash, up from 30% prior to September 30 — Darius Dale — Adam Taggart | Thoughtful Money®</li><li>Industrial electricity rates in Mongolia at 4.7¢/kWh compared to 9¢/kWh in the US — Freya Beamish — GlobalData TS Lombard: Perkins Vs Beamish</li><li>Nikkei equity returns up 19% YTD, EM equities up 11%, European indices up 10%, versus S&amp;P 500 up 8% and Nasdaq up 6% — Freya Beamish — GlobalData TS Lombard: Perkins Vs Beamish</li><li>Bitcoin exploit on Coldcard moved between 1,500 and 1,700 BTC — Rob Hamilton — Less Noise More Signal</li><li>Bitcoin technical breakdown target estimated at $35,000 — John J. Hardy — Saxo Market Call</li><li>Bitcoin slicing below support levels into the $53,000 handle — John J. Hardy — Saxo Market Call</li><li>Snowflake shares jumped 9% on AI enterprise monetization, while Salesforce dropped 10% — John J. Hardy — Saxo Market Call</li><li>Semiconductor index has declined roughly 40% since June — Marc Faber — Wealth Building Blueprint – Vladyslav Grabarskyy</li><li>Swiss government bonds yielding 0.5% versus 5.0% on US 10-Year Treasuries — Marc Faber — Wealth Building Blueprint – Vladyslav Grabarskyy</li></ul></section>
+<section id="watch-catalysts"><h2>WATCH CATALYSTS</h2><ul><li>2026-12 FOMC Meeting — Federal Reserve interest rate decision, featuring market debate over a potential 50-basis-point rate hike — Todd Horwitz — Wealthion</li><li>2026-12 — Senate hearing featuring Nvidia CEO Jensen Huang regarding chip export restrictions and enterprise market concentration — John J. Hardy — Saxo Market Call</li><li>2026-12 — Release of US ISM Services and non-farm payroll data, serving as a trigger for FOMC pricing — John J. Hardy — Saxo Market Call</li><li>2026-12 / 2027-01 — Congressional passage and finalization of the year-end National Defense Authorization Act (NDAA), including the Remote Access Security Act and chip-making curbs — Ariana Salvatore — Morgan Stanley</li><li>2027-01-11 — Expiration date of the Busan Agreement trade truce between the US and China — Ariana Salvatore — Morgan Stanley</li><li>2027-01-15 — Expiration date for protective options hedges on SMH ($430 puts) and XLE ($60 puts) — Patrick Ceresna — Macro Voices</li><li>2027-Q1 — Initial drill assay results from horizontal drilling program in the east district at La Guitarra — Alex Langanger — Mining Stock Daily</li><li>2027-Q1 / Q2 — Potential public equity offerings from OpenAI, SpaceX, and Anthropic serving as a liquidity drain catalyst — Claire Brown — The Monetary Matters Network</li><li>2027-Q1 — Planned construction start on Stage 1 of the Vicuña copper project in Argentina — Trevor Hall — Mining Stock Daily</li><li>2027-Q1 — Accelerated commencement of 30,000-meter exploration drilling campaign at Del Toro — Alex Langanger — Mining Stock Daily</li><li>2027-H1 — Delivery of updated Mineral Resource Estimate for the Cisco lithium project converting inferred tons to indicated — Alicia Milne — Mining Stock Daily</li><li>2027-03 — Projected second Federal Reserve rate hike to recalibrate real rates above R-star — Darius Dale — Adam Taggart | Thoughtful Money®</li><li>2027-Q3 — Operational commissioning of the dry-stack tailings facility at La Guitarra to reach 1,500 tpd — Alex Langanger — Mining Stock Daily</li><li>2030-H2 — Projected initial commercial copper concentrate production at Vicuña Stage 1 — Trevor Hall — Mining Stock Daily</li></ul></section>
+<section id="miscellaneous"><h2>MISCELLANEOUS</h2><ul><li>Retail speculation has permanently altered options volume because financial trading has been successfully gamified, combining gambling mechanics with an expectation of positive profit — Claire Brown — The Monetary Matters Network</li><li>Hedge funds relying on pod-fund allocation structures have suffered elevated margin calls and forced deleveraging events even while benchmark equity indices traded near all-time highs — Harris Kupperman — Excess Returns</li><li>Generative AI reasoning models are operating with ruthless efficiency in testing mathematical and cryptographic codebases, accelerating research workflows from weeks to minutes — Rob Hamilton — Less Noise More Signal</li><li>The physical bottleneck constraining artificial intelligence data center deployment is turbine manufacturing lead times and electrical grid connectivity rather than chip supply — Erik Townsend — Macro Voices</li><li>Regional banking credit distress is spreading, evidenced by individual regional lenders reporting a 90% single-quarter surge in non-performing loans — Dale Pinkert — Maggie Lake Talking Markets</li><li>Rest-of-world equities across Japan, the United Kingdom, and Europe are fundamentally outperforming the US due to expanding corporate profit shares and lower tech exposure — Freya Beamish — GlobalData TS Lombard: Perkins Vs Beamish</li><li>A geopolitical tail-risk scenario involves potential Russian hybrid incursions into Narva, Estonia, to test NATO Article 5 defense credibility — John J. Hardy — Saxo Market Call</li><li>French sovereign bonds staged a counter-consensus relief rally on the surging popularity of populist right-wing candidate David Lysnaud — John J. Hardy — Saxo Market Call</li></ul></section>
+<section id="data-quality-note"><h2>DATA QUALITY NOTE</h2><ul><li>Overlapping episodes: Steve Eisman&#x27;s appearance was ingested via two distinct episode summaries with different titles (&quot;Big Short Investor Explains How to Invest for 2027&quot; and &quot;Big Short Investor&#x27;s Brutally Honest Guide to Investing in 2027&quot;). Both summaries represent the identical underlying monologue and recording; they were harmonized and treated as a single unified input to prevent duplicate weighting.</li><li>Guest appearance context: Dale Pinkert appeared on Maggie Lake Talking Markets today (&quot;Episode 91 Where are Metals Headed With Dale Pinkert&quot;), following an appearance on 2026-12-03 focused on palladium. The commentary was verified: today&#x27;s episode expanded across broad macro asset classes, equity pivots, Treasury yields, and rare earths, while confirming structural long palladium and platinum theses.</li><li>Attribution check: In Markets Unscripted, the specific quote regarding Nvidia underperformance was flagged in source transcripts as an unclear speaker between co-hosts Matt Caruso and Jason Shapiro; full context links the underlying thesis to Jason Shapiro&#x27;s documented framework on retail crowding.</li></ul>
+<p>Stop output here.</p></section>
+<section id="episode-index"><h2>EPISODE INDEX</h2><div class="eplist"><a class="epc" href="ep/2026-12-04/mining-stock-daily-morning-briefing-vicu.html"><span class="es">Mining Stock Daily</span><div class="et">Morning Briefing Vicuñas Stage 1 Buildout is Approved</div><div class="em">Host: Trevor Hall · Solo episode</div></a><a class="epc" href="ep/2026-12-04/mining-stock-daily-q2-metals-ceo-alicia-.html"><span class="es">Mining Stock Daily</span><div class="et">Q2 Metals CEO Alicia Milne on Cisco PEA with C135 Billion After-Tax NPV</div><div class="em">Host: Trevor Hall · Guest: Alicia Milne, CEO, Q2 Metals</div></a><a class="epc" href="ep/2026-12-04/mining-stock-daily-sierra-madre-rising-p.html"><span class="es">Mining Stock Daily</span><div class="et">Sierra Madre Rising Production Falling Costs at La Guitarra</div><div class="em">Host: Trevor Hall · Guest: Alex Langanger, CEO, Sierra Madre Gold and Silver</div></a><a class="epc" href="ep/2026-12-04/money-of-mine-two-geos-pick-apart-the-as.html"><span class="es">Money of Mine</span><div class="et">Two Geos Pick Apart the ASXs Hottest Exploration Hits</div><div class="em">Host: Travis Ricciardo, JD · Guest: Luke Blaze (Independent Geological Consultant, Prospector of the Year winner) and Ross Chandler (Postdoctoral Researcher at Australian National University)</div></a><a class="epc" href="ep/2026-12-04/wealthion-why-hes-selling-this-rebound-s.html"><span class="es">Wealthion</span><div class="et">Why Hes Selling This Rebound Stocks Could Fall 4060 Todd Horwitz</div><div class="em">Host: Maggie Lake · Guest: Todd Horwitz, Chief Market Strategist at bubbatrading.com</div></a><a class="epc" href="ep/2026-12-04/jimmy-connor-the-next-big-move-sp-nasdaq.html"><span class="es">Jimmy Connor</span><div class="et">The Next Big Move SP Nasdaq Gold Oil and Bitcoin Crashing</div><div class="em">Host: Jimmy Connor · Guest: Chris (Bloor Street Capital)</div></a><a class="epc" href="ep/2026-12-04/markets-unscripted-nvidia-will-lag-even-.html"><span class="es">Markets Unscripted</span><div class="et">Nvidia Will Lag Even If Stocks Rally</div><div class="em">Host: Matt Caruso, Jason Shapiro · Solo episode</div></a><a class="epc" href="ep/2026-12-04/excess-returns-the-bubble-no-one-can-let.html"><span class="es">Excess Returns</span><div class="et">The Bubble No One Can Let Pop Harris Kupperman on What AI Spending Is Hiding in</div><div class="em">Host: Matt Zeigler · Guest: Harris Kupperman, Founder and Chief Investment Officer at Praetor Capital</div></a><a class="epc" href="ep/2026-12-04/morgan-stanley-us-china-tech-tensions-mo.html"><span class="es">Morgan Stanley</span><div class="et">US-China Tech Tensions Move Into New Territory</div><div class="em">Host: Ariana Salvatore · Solo episode</div></a><a class="epc" href="ep/2026-12-04/steve-eisman-big-short-investor-explains.html"><span class="es">Steve Eisman</span><div class="et">Big Short Investor Explains How to Invest for 2027</div><div class="em">Host: Steve Eisman · Solo episode</div></a><a class="epc" href="ep/2026-12-04/steve-eisman-big-short-investors-brutall.html"><span class="es">Steve Eisman</span><div class="et">Big Short Investors Brutally Honest Guide to Investing in 2027</div><div class="em">Host: Steve Eisman · Solo episode</div></a><a class="epc" href="ep/2026-12-04/the-compound-remembering-warren-buffett-.html"><span class="es">The Compound</span><div class="et">Remembering Warren Buffett Animal Spirits</div><div class="em">Host: Michael Batnick and Ben Carlson · Solo episode</div></a><a class="epc" href="ep/2026-12-04/adam-taggart-thoughtful-money-exert-caut.html"><span class="es">Adam Taggart Thoughtful Money</span><div class="et">Exert Caution Now But Get Ready For A Phenomenal Year Once The Fed Pivots Darius</div><div class="em">Host: Adam Taggart · Guest: Darius Dale, Founder and CEO, 42 Macro</div></a><a class="epc" href="ep/2026-12-04/globaldata-ts-lombard-perkins-vs-beamish.html"><span class="es">GlobalData TS Lombard Perkins Vs Beamish</span><div class="et">Everyone Is Wrong About 2027</div><div class="em">Host: Andrew Slazinger · Solo episode</div></a><a class="epc" href="ep/2026-12-04/less-noise-more-signal-is-your-bitcoin-s.html"><span class="es">Less Noise More Signal</span><div class="et">Is Your Bitcoin Safe in a Hardware Wallet</div><div class="em">Host: Pascal Hügli · Guest: Rob Hamilton, Co-founder and CEO of AnchorWatch</div></a><a class="epc" href="ep/2026-12-04/macro-voices-macrovoices-561-charlie-mce.html"><span class="es">Macro Voices</span><div class="et">MacroVoices 561 Charlie McElligott When Does The Trump-Jensen Put Expire</div><div class="em">Host: Erik Townsend, Patrick Ceresna, Masil Bagnan · Guest: Charlie McElligott, Cross-Asset Strategist at Nomura Global Markets Division</div></a><a class="epc" href="ep/2026-12-04/maggie-lake-talking-markets-episode-91-w.html"><span class="es">Maggie Lake Talking Markets</span><div class="et">Episode 91 Where are Metals Headed With Dale Pinkert</div><div class="em">Host: Maggie Lake · Guest: Dale Pinkert, Trading Coach at TradeGateHub</div></a><a class="epc" href="ep/2026-12-04/saxo-market-call-the-fed-hikes-50-scenar.html"><span class="es">Saxo Market Call</span><div class="et">The Fed-hikes-50 scenario and the crypto crash</div><div class="em">Host: John J. Hardy · Solo episode</div></a><a class="epc" href="ep/2026-12-04/the-monetary-matters-network-the-generat.html"><span class="es">The Monetary Matters Network</span><div class="et">The Generational Opportunity to Short Low-Quality US Stocks Isnt Over Claire Bro</div><div class="em">Host: Max Wiethe · Guest: Claire Brown, CIO and Founder of Aristites Capital</div></a><a class="epc" href="ep/2026-12-04/wealth-building-blueprint-vladyslav-grab.html"><span class="es">Wealth Building Blueprint Vladyslav Grab</span><div class="et">The Biggest Wealth Transfer in History Why the Stock Market Has Likely Peaked Ma</div><div class="em">Host: Vladyslav Grabarskyy · Guest: Marc Faber, Editor and publisher of the Gloom Boom and Doom Report</div></a></div></section><div class="note"><strong>How this page was made.</strong> Automatically generated from public podcast transcripts by a language model, and published without human review. Speaker attributions are inferred, not labelled — the transcripts carry no speaker tags. Measured against hand-checked ground truth, roughly 6% of calls are attributed to the wrong person, names are sometimes garbled, and about 1 quote in 1,400 does not appear in the source at all. Coverage is partial: dense episodes lose about a third of what was said. Nothing here is investment advice, and no one named on this page has reviewed or endorsed what is attributed to them. Treat every line as a pointer back to the original episode, not as a record of what someone said. Corrections: <a href="https://github.com/joeedessa/podcast-digest/issues">open an issue</a>.</div><footer>Built 2026-12-04 · <a href="archive.html">All days</a></footer></div><aside class="rail"><div class="rt">On this page</div><a href="#tl-dr-read-this-first">TL;DR (read this first)</a><a href="#trade-ideas-positions">TRADE IDEAS &amp; POSITIONS</a><a href="#divergent-views">DIVERGENT VIEWS</a><a href="#dominant-themes">DOMINANT THEMES</a><a href="#guest-briefs">GUEST BRIEFS</a><a href="#conviction-scenarios">CONVICTION &amp; SCENARIOS</a><a href="#tickers-assets">TICKERS &amp; ASSETS</a><a href="#spotlight-commodities-hard-assets-mining">★ Commodities_Hard_Asset…</a><a href="#spotlight-commodities-hard-assets-mining">★ Commodities_Hard_Asset…</a><a href="#spotlight-commodities-hard-assets-mining">★ Commodities_Hard_Asset…</a><a href="#spotlight-commodities-hard-assets-money-">★ Commodities_Hard_Asset…</a><a href="#spotlight-investment-analysis-factors-th">★ Investment_Analysis_Fa…</a><a href="#spotlight-macroeconomics-strategy-less-n">★ Macroeconomics_Strateg…</a><a href="#notable-data-figures">NOTABLE DATA &amp; FIGURES</a><a href="#watch-catalysts">WATCH CATALYSTS</a><a href="#miscellaneous">MISCELLANEOUS</a><a href="#data-quality-note">DATA QUALITY NOTE</a><a href="#episode-index">EPISODE INDEX</a></aside></div><div class="drawer-bg"></div><nav class="drawer"><div class="rt">On this page</div><a href="#tl-dr-read-this-first">TL;DR (read this first)</a><a href="#trade-ideas-positions">TRADE IDEAS &amp; POSITIONS</a><a href="#divergent-views">DIVERGENT VIEWS</a><a href="#dominant-themes">DOMINANT THEMES</a><a href="#guest-briefs">GUEST BRIEFS</a><a href="#conviction-scenarios">CONVICTION &amp; SCENARIOS</a><a href="#tickers-assets">TICKERS &amp; ASSETS</a><a href="#spotlight-commodities-hard-assets-mining">★ Commodities_Hard_Asset…</a><a href="#spotlight-commodities-hard-assets-mining">★ Commodities_Hard_Asset…</a><a href="#spotlight-commodities-hard-assets-mining">★ Commodities_Hard_Asset…</a><a href="#spotlight-commodities-hard-assets-money-">★ Commodities_Hard_Asset…</a><a href="#spotlight-investment-analysis-factors-th">★ Investment_Analysis_Fa…</a><a href="#spotlight-macroeconomics-strategy-less-n">★ Macroeconomics_Strateg…</a><a href="#notable-data-figures">NOTABLE DATA &amp; FIGURES</a><a href="#watch-catalysts">WATCH CATALYSTS</a><a href="#miscellaneous">MISCELLANEOUS</a><a href="#data-quality-note">DATA QUALITY NOTE</a><a href="#episode-index">EPISODE INDEX</a></nav><button id="fab-toc" class="fab" type="button" aria-label="Outline">☰</button><a id="fab-top" class="fab" aria-label="Back to top">↑</a><div class="search-bg"></div><div class="search-box"><input type="search" placeholder="Search digests and episodes…" aria-label="Search"><div class="search-res"></div></div><button class="tpill" type="button">✎ Save as thought</button><div class="tcomp-bg"></div><div class="tcomp"><div class="th">✎ New thought<span class="x" role="button" aria-label="Close">×</span></div><blockquote></blockquote><textarea placeholder="What do you make of it? (optional)"></textarea><div class="tf"><span class="src"></span><button class="tbtn cancel" type="button">Cancel</button><button class="tbtn primary save" type="button">Save</button></div></div><div class="toast"></div><script>
+(function(){
+var qs=function(x){return document.querySelector(x)},qa=function(x){return [].slice.call(document.querySelectorAll(x))};
+var top=qs('#fab-top');
+if(top){addEventListener('scroll',function(){top.classList.toggle('show',scrollY>600)},{passive:true});
+        top.onclick=function(){scrollTo({top:0,behavior:'smooth'})};}
+var toc=qs('#fab-toc');
+if(toc){toc.classList.add('show');
+        addEventListener('scroll',function(){toc.classList.toggle('show',true)},{passive:true});}
+function closeDrawer(){document.body.classList.remove('drawer-open')}
+if(toc){toc.onclick=function(){document.body.classList.add('drawer-open')};
+        qs('.drawer-bg').onclick=closeDrawer;
+        qa('.drawer a').forEach(function(a){a.addEventListener('click',closeDrawer)});}
+var links=qa('.rail a, .drawer a');
+if(links.length){
+  var map={};links.forEach(function(a){var id=a.getAttribute('href').slice(1);(map[id]=map[id]||[]).push(a)});
+  var cur=null;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){
+      if(cur&&map[cur])map[cur].forEach(function(a){a.classList.remove('on')});
+      cur=e.target.id;
+      if(map[cur])map[cur].forEach(function(a){a.classList.add('on')});
+    }});
+  },{rootMargin:'-10% 0px -80% 0px'});
+  qa('section[id]').forEach(function(x){io.observe(x)});
+}
+var ROOT=document.body.getAttribute('data-root')||'';
+var idx=null,inp=qs('.search-box input'),res=qs('.search-res');
+function openS(){document.body.classList.add('search-open');inp.focus();
+  if(!idx){fetch(ROOT+'search-index.json').then(function(r){return r.json()})
+    .then(function(j){idx=j;run()}).catch(function(){res.innerHTML='<div class=empty>index unavailable</div>'});}}
+function closeS(){document.body.classList.remove('search-open')}
+function run(){
+  if(!idx)return;
+  var q=inp.value.trim().toLowerCase();
+  var hits=!q?idx.slice(0,20):idx.filter(function(e){
+    return (e.t+' '+e.s+' '+e.d).toLowerCase().indexOf(q)>=0}).slice(0,30);
+  res.innerHTML=hits.length?hits.map(function(e){
+    return '<a href="'+ROOT+e.u+'"><div class=st>'+e.t+'</div><div class=ss>'+e.d+' · '+e.s+'</div></a>';
+  }).join(''):'<div class=empty>no matches</div>';}
+if(inp){inp.addEventListener('input',run);
+  qs('.sbtn').onclick=openS;qs('.search-bg').onclick=closeS;
+  addEventListener('keydown',function(e){
+    if(e.key==='/'&&!document.body.classList.contains('search-open')&&
+       document.activeElement.tagName!=='INPUT'){e.preventDefault();openS();}
+    if(e.key==='Escape'){closeS();closeDrawer();}});}
+})();
+
+(function(){
+/* ── thoughts ───────────────────────────────────────────────────────────
+   Select text on any page -> a pill offers to keep it, with a note. Stored
+   in localStorage under one key, so it is private to this browser and
+   survives the nightly rebuild (the store is keyed to the origin, not to
+   the page). Cross-device is deliberately export/import rather than an
+   account: the site is static and has nowhere to put a server. */
+var KEY='plm_thoughts', MIN=12, SYNC=window.PLM_SYNC||null;
+var qs=function(x){return document.querySelector(x)};
+function load(){try{var j=JSON.parse(localStorage.getItem(KEY)||'{}');
+                    return Array.isArray(j.items)?j.items:[]}catch(e){return []}}
+function put(items){try{localStorage.setItem(KEY,JSON.stringify({v:1,items:items}));return 1}
+                    catch(e){return 0}}
+function badge(){var b=qs('.tbadge');if(!b)return;var n=load().length;
+                 b.textContent=n?n:'';b.setAttribute('data-n',n)}
+var toastEl=qs('.toast'),toastT;
+function toast(m){if(!toastEl)return;toastEl.textContent=m;toastEl.classList.add('show');
+  clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('show')},2200)}
+/* ── sync ────────────────────────────────────────────────────────────────
+   When an endpoint is configured the browser copy becomes a cache rather
+   than the record: every page pulls the shared set on load and pushes what
+   it has that the server does not. Everything degrades to local-only if the
+   network or the endpoint is unavailable — a thought is never lost because
+   sync failed, it just has not travelled yet. Deletes are tombstoned server
+   side so they propagate instead of resurrecting from another device. */
+function post(payload,cb){
+  if(!SYNC)return cb&&cb(0);
+  payload.k=SYNC.key;
+  /* text/plain keeps this a "simple request": Apps Script cannot answer the
+     CORS preflight that application/json would trigger. */
+  fetch(SYNC.url,{method:'POST',mode:'cors',redirect:'follow',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify(payload)})
+    .then(function(r){return r.json()}).then(function(j){cb&&cb(!j.error)})
+    .catch(function(){cb&&cb(0)});
+}
+function pull(cb){
+  if(!SYNC)return cb&&cb(null);
+  fetch(SYNC.url+'?k='+encodeURIComponent(SYNC.key)+'&_='+Date.now(),
+        {mode:'cors',redirect:'follow'})
+    .then(function(r){return r.json()})
+    .then(function(j){cb&&cb(j&&j.items?j.items:null)})
+    .catch(function(){cb&&cb(null)});
+}
+function merge(remote){
+  /* union by id, newest timestamp wins; anything local the server has not
+     seen is pushed up so a thought written offline still arrives. */
+  var local=load(),seen={},out=[];
+  remote.forEach(function(i){seen[i.id]=i});
+  var missing=local.filter(function(i){return !seen[i.id]});
+  local.forEach(function(i){
+    var r=seen[i.id];
+    if(!r||(i.ts||0)>(r.ts||0))seen[i.id]=i;
+  });
+  for(var k in seen)out.push(seen[k]);
+  out.sort(function(a,b){return (b.ts||0)-(a.ts||0)});
+  put(out);badge();
+  if(missing.length)post({action:'save',items:missing});
+  return out;
+}
+function sync(cb){
+  pull(function(remote){
+    if(remote)merge(remote);
+    cb&&cb(!!remote);
+  });
+}
+window.plmThoughts={load:load,put:put,toast:toast,badge:badge,
+                    sync:sync,post:post,enabled:!!SYNC};
+
+/* index.html is a copy of the newest digest, so its own address points at
+   whatever is newest — a thought saved there must record the dated page. */
+function permalink(){
+  var b=document.body,c=b.getAttribute('data-canon');
+  if(!c)return location.href.split('#')[0];
+  try{return new URL((b.getAttribute('data-root')||'')+c,location.href).href}
+  catch(e){return location.href.split('#')[0]}
+}
+var pill=qs('.tpill'),comp=qs('.tcomp'),pending=null;
+if(pill&&comp){
+  var ta=comp.querySelector('textarea'),quoteEl=comp.querySelector('blockquote'),
+      srcEl=comp.querySelector('.src');
+  /* asked per selection, not cached at load: a touchscreen laptop can switch
+     between pointer types, and the answer decides which side of the selection
+     the pill goes on. */
+  function coarse(){return matchMedia('(pointer:coarse)').matches}
+
+  function sectionOf(node){
+    var el=node&&node.nodeType===1?node:(node&&node.parentElement);
+    if(!el||!el.closest)return '';
+    if(el.closest('.tcomp,header.top,.rail,.drawer,.search-box'))return null; /* not content */
+    var sec=el.closest('section[id]');
+    if(sec){var h=sec.querySelector('h2,h3');if(h)return h.textContent.trim()}
+    return '';
+  }
+  function hide(){pill.classList.remove('show')}
+  function onSelect(){
+    var s=getSelection();
+    if(!s||s.isCollapsed||!s.rangeCount)return hide();
+    var txt=s.toString().replace(/\s+/g,' ').trim();
+    if(txt.length<MIN)return hide();
+    var r=s.getRangeAt(0), sec=sectionOf(r.startContainer);
+    if(sec===null)return hide();                      /* selection in chrome, not prose */
+    var rect=r.getBoundingClientRect();
+    if(!rect.width&&!rect.height)return hide();
+    pending={q:txt,s:sec};
+    pill.classList.add('show');
+    var pw=pill.offsetWidth,ph=pill.offsetHeight,
+        x=rect.left+rect.width/2+scrollX,
+        /* on touch devices the OS callout sits above the selection, so go below */
+        y=coarse()?(rect.bottom+scrollY+14):(rect.top+scrollY-ph-10);
+    x=Math.max(8+pw/2,Math.min(x,innerWidth-8-pw/2));
+    if(y<scrollY+4)y=rect.bottom+scrollY+12;
+    pill.style.left=(x-pw/2)+'px';pill.style.top=y+'px';
+  }
+  document.addEventListener('mouseup',function(){setTimeout(onSelect,10)});
+  document.addEventListener('touchend',function(){setTimeout(onSelect,260)});
+  document.addEventListener('selectionchange',function(){
+    var s=getSelection();if(!s||s.isCollapsed)hide()});
+  addEventListener('scroll',function(){if(pill.classList.contains('show'))hide()},{passive:true});
+
+  /* keep the selection alive when the pill is tapped */
+  pill.addEventListener('pointerdown',function(e){e.preventDefault()});
+  pill.addEventListener('click',function(){
+    if(!pending)return;
+    quoteEl.textContent=pending.q;
+    srcEl.textContent=(pending.s?pending.s+' · ':'')+document.title.replace(/^PodcastLM — /,'');
+    ta.value='';hide();document.body.classList.add('tcomp-open');
+    setTimeout(function(){ta.focus()},60);
+  });
+  function close(){document.body.classList.remove('tcomp-open');
+                   var s=getSelection();if(s)s.removeAllRanges()}
+  comp.querySelector('.x').onclick=close;
+  qs('.tcomp-bg').onclick=close;
+  comp.querySelector('.cancel').onclick=close;
+  comp.querySelector('.save').onclick=function(){
+    if(!pending)return close();
+    var items=load(),rec={id:'t'+Date.now()+Math.random().toString(36).slice(2,6),
+      q:pending.q,n:ta.value.trim(),s:pending.s||'',
+      t:document.title.replace(/^PodcastLM — /,''),u:permalink(),ts:Date.now()};
+    items.unshift(rec);
+    var ok=put(items);
+    toast(ok?(SYNC?'Saved · syncing…':'Saved to Thoughts')
+            :'Could not save — storage is full');
+    if(ok&&SYNC)post({action:'save',items:[rec]},function(sent){
+      if(sent)toast('Saved to all your devices');
+      else toast('Saved here — will sync when reachable');
+    });
+    badge();close();mark();
+  };
+  addEventListener('keydown',function(e){
+    if(e.key==='Escape')close();
+    if((e.metaKey||e.ctrlKey)&&e.key==='Enter'&&document.body.classList.contains('tcomp-open'))
+      comp.querySelector('.save').click();
+  });
+
+  /* re-mark passages saved from THIS page. Only when the quote sits inside a
+     single text node — spanning elements would mean rewriting markup, and a
+     highlight is never worth corrupting the page it decorates. */
+  function mark(){
+    var here=permalink(),
+        want=load().filter(function(i){return i.u===here}).map(function(i){return i.q});
+    if(!want.length)return;
+    var w=document.createTreeWalker(qs('.layout')||document.body,NodeFilter.SHOW_TEXT),
+        nodes=[],n;
+    while((n=w.nextNode()))if(n.nodeValue.trim().length>MIN&&
+        !(n.parentElement&&n.parentElement.closest('mark.tmark,script,style')))nodes.push(n);
+    want.forEach(function(q){
+      for(var i=0;i<nodes.length;i++){
+        var idx=nodes[i].nodeValue.indexOf(q);
+        if(idx<0)continue;
+        var r=document.createRange();
+        r.setStart(nodes[i],idx);r.setEnd(nodes[i],idx+q.length);
+        var m=document.createElement('mark');m.className='tmark';
+        try{r.surroundContents(m)}catch(e){}
+        return;
+      }
+    });
+  }
+  mark();
+}
+badge();
+/* pull on every page so a thought saved on the phone shows up marked on the
+   laptop; re-mark afterwards in case the pull brought new ones for this page */
+if(SYNC)sync(function(){badge();if(pill&&comp)mark();});
+})();
+</script></body></html>
