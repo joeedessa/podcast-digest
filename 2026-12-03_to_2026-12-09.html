@@ -1,0 +1,566 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#14150f"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="apple-touch-icon.png"><title>PodcastLM — Week of 3 Dec – 9 Dec 2026</title><style>
+:root{
+  --bg:#fbfbfa; --panel:#fff; --ink:#1a1a18; --muted:#6b6b66; --line:#e6e4df;
+  --accent:#b4552d; --accent-soft:#fdf3ee;
+  --long:#1a7340; --short:#c0392b; --watch:#2563a8; --reduce:#b8730f;
+  --radius:10px;
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#14150f; --panel:#1c1d16; --ink:#eceade; --muted:#a3a094;
+         --line:#2f3126; --accent:#e08a5f; --accent-soft:#241a13;
+         --long:#5cc98a; --short:#ef7d6e; --watch:#7db3e8; --reduce:#e0a44a; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+     line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px 96px}
+
+/* masthead */
+header.top{border-bottom:1px solid var(--line);background:var(--panel);
+           position:sticky;top:0;z-index:20;backdrop-filter:saturate(1.4) blur(6px)}
+header.top .wrap{padding-top:14px;padding-bottom:14px;display:flex;
+                 align-items:baseline;gap:14px;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-.01em}
+.brand a{color:inherit}
+.crumb{color:var(--muted);font-size:13px}
+.crumb a{color:var(--muted)}
+/* header action — sits right, stays a 44px tap target on a phone */
+.btn{display:inline-flex;align-items:center;gap:2px;
+     padding:9px 15px;min-height:38px;border:1px solid var(--line);
+     border-radius:99px;background:var(--bg);color:var(--ink);
+     font-size:13.5px;font-weight:550;white-space:nowrap;line-height:1}
+.btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.btn:active{transform:translateY(1px)}
+
+/* hero */
+.hero{padding:44px 0 26px}
+.hero h1{font-family:var(--serif);font-size:clamp(30px,5vw,42px);line-height:1.12;
+         margin:0 0 10px;letter-spacing:-.02em;font-weight:600}
+.hero .meta{color:var(--muted);font-size:14px}
+.pill{display:inline-block;padding:2px 9px;border:1px solid var(--line);
+      border-radius:99px;font-size:12px;color:var(--muted);margin-right:6px}
+
+/* sections */
+section{padding:28px 0 4px;border-top:1px solid var(--line)}
+section:first-of-type{border-top:none}
+h2{font-family:var(--serif);font-size:13px;font-weight:700;text-transform:uppercase;
+   letter-spacing:.14em;color:var(--accent);margin:0 0 16px}
+h3{font-family:var(--serif);font-size:21px;font-weight:600;margin:28px 0 8px;
+   letter-spacing:-.01em}
+p{margin:0 0 13px}
+ul{margin:0 0 14px;padding-left:20px}
+li{margin:5px 0}
+strong{font-weight:650}
+.tag{font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+
+/* TL;DR */
+.tldr{background:var(--accent-soft);border:1px solid var(--line);
+      border-left:3px solid var(--accent);border-radius:var(--radius);
+      padding:18px 20px;margin-bottom:6px}
+.tldr p:last-child,.tldr ul:last-child{margin-bottom:0}
+.tldr ul{list-style:none;padding-left:0}
+.tldr li{padding-left:15px;position:relative}
+.tldr li::before{content:'—';position:absolute;left:0;color:var(--accent)}
+
+/* trade cards */
+.cards{display:grid;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+      padding:15px 17px}
+.card .head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:7px}
+.card .asset{font-family:var(--serif);font-size:18px;font-weight:600}
+.card .who{color:var(--muted);font-size:13px}
+.card p{margin:6px 0 0;font-size:14.5px}
+.card .label{color:var(--muted);font-size:11px;text-transform:uppercase;
+             letter-spacing:.08em;margin-right:5px}
+.dir-long{color:var(--long)} .dir-short{color:var(--short)}
+.dir-avoid{color:var(--short)} .dir-reduce{color:var(--reduce)}
+.dir-watching{color:var(--watch)} .dir-other{color:var(--muted)}
+.tier{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);
+      margin:22px 0 10px;padding-bottom:5px;border-bottom:1px dashed var(--line)}
+
+/* topics */
+.topic{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--muted);
+       border-radius:var(--radius);padding:15px 17px;margin:12px 0}
+.topic .t{font-weight:650;margin-bottom:9px}
+
+/* index */
+.days{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:9px}
+.days a{display:flex;justify-content:space-between;align-items:center;gap:14px;
+        background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+        padding:14px 17px;color:inherit}
+.days a:hover{border-color:var(--accent);text-decoration:none}
+.days .d{font-family:var(--serif);font-size:17px;font-weight:600}
+.days .s{color:var(--muted);font-size:13px;text-align:right}
+
+
+/* right-side outline rail (desktop) */
+.layout{display:block}
+@media(min-width:1150px){
+  .layout{display:grid;grid-template-columns:minmax(0,820px) 220px;gap:44px;
+          max-width:1120px;margin:0 auto;padding:0 20px}
+  .layout>.wrap{max-width:none;padding:0}
+  .layout .rail{display:block}
+}
+.rail{display:none;position:sticky;top:76px;align-self:start;max-height:calc(100vh - 100px);
+      overflow-y:auto;padding:8px 0 24px;font-size:12.5px}
+.rail .rt{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);
+          margin-bottom:10px}
+.rail a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--line);
+        line-height:1.4}
+.rail a:hover{color:var(--accent);text-decoration:none}
+.rail a.on{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+
+/* floating buttons */
+.fab{position:fixed;right:16px;z-index:40;display:flex;align-items:center;justify-content:center;
+     width:44px;height:44px;border-radius:50%;background:var(--panel);color:var(--ink);
+     border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:18px;
+     cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.fab.show{opacity:1;pointer-events:auto}
+.fab:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+#fab-top{bottom:18px}
+#fab-toc{bottom:72px}
+@media(min-width:1150px){#fab-toc{display:none}}
+
+/* outline drawer (mobile) */
+.drawer-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;opacity:0;
+           pointer-events:none;transition:opacity .2s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(320px,85vw);background:var(--panel);
+        z-index:61;transform:translateX(105%);transition:transform .22s ease;
+        padding:20px 18px;overflow-y:auto;border-left:1px solid var(--line)}
+body.drawer-open .drawer{transform:none}
+body.drawer-open .drawer-bg{opacity:1;pointer-events:auto}
+.drawer .rt{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);
+            margin:2px 0 12px}
+.drawer a{display:block;padding:9px 10px;border-radius:8px;color:var(--ink);font-size:14.5px}
+.drawer a:hover{background:var(--accent-soft);text-decoration:none}
+.drawer a.on{color:var(--accent);font-weight:600}
+
+/* search */
+.sbtn{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;min-height:36px;
+      border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--muted);
+      font-size:13px;cursor:pointer;white-space:nowrap}
+.sbtn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.search-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:70;opacity:0;
+           pointer-events:none;transition:opacity .15s}
+.search-box{position:fixed;top:min(12vh,110px);left:50%;transform:translateX(-50%) scale(.98);
+            width:min(620px,92vw);background:var(--panel);border:1px solid var(--line);
+            border-radius:14px;z-index:71;opacity:0;pointer-events:none;transition:all .15s;
+            box-shadow:0 18px 60px rgba(0,0,0,.35);overflow:hidden}
+body.search-open .search-bg{opacity:1;pointer-events:auto}
+body.search-open .search-box{opacity:1;pointer-events:auto;transform:translateX(-50%) scale(1)}
+.search-box input{width:100%;border:0;outline:0;background:transparent;color:var(--ink);
+                  font-size:17px;padding:17px 19px;border-bottom:1px solid var(--line);
+                  font-family:var(--sans)}
+.search-res{max-height:52vh;overflow-y:auto;padding:8px}
+.search-res a{display:block;padding:10px 12px;border-radius:9px;color:var(--ink)}
+.search-res a:hover,.search-res a.sel{background:var(--accent-soft);text-decoration:none}
+.search-res .st{font-weight:600;font-size:14.5px}
+.search-res .ss{color:var(--muted);font-size:12.5px;margin-top:1px}
+.search-res .empty{padding:16px;color:var(--muted);font-size:14px;text-align:center}
+
+/* episode cards inside a digest's episode index */
+.eplist{display:grid;gap:10px}
+.eplist a.epc{display:block;background:var(--panel);border:1px solid var(--line);
+              border-radius:var(--radius);padding:13px 16px;color:inherit}
+.eplist a.epc:hover{border-color:var(--accent);text-decoration:none}
+.eplist .epc .es{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.eplist .epc .et{font-family:var(--serif);font-size:16.5px;font-weight:600;margin:2px 0 3px}
+.eplist .epc .em{color:var(--muted);font-size:13px}
+.eplist div.epc{background:var(--panel);border:1px solid var(--line);opacity:.75;
+                border-radius:var(--radius);padding:13px 16px}
+
+/* episode page */
+blockquote.q{margin:14px 0;padding:13px 17px;background:var(--panel);border-left:3px solid var(--accent);
+             border-radius:var(--radius);font-family:var(--serif);font-size:16px;font-style:italic}
+blockquote.q .qw{display:block;margin-top:7px;font-family:var(--sans);font-size:12.5px;
+                 font-style:normal;color:var(--muted)}
+.verdict{background:var(--accent-soft);border:1px solid var(--line);border-left:3px solid var(--accent);
+         border-radius:var(--radius);padding:15px 18px;font-family:var(--serif);font-size:16.5px}
+.ivrow{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);
+       font-size:14.5px;flex-wrap:wrap}
+.ivrow:last-child{border-bottom:0}
+.ivrow .who{font-weight:600;min-width:130px}
+.ivrow .what{color:var(--ink)}
+
+footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);
+       color:var(--muted);font-size:12.5px}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+      padding:12px 15px;font-size:12.5px;color:var(--muted);margin-top:20px}
+@media(max-width:600px){
+  .hero{padding:30px 0 20px}
+  nav.toc{position:static}
+  .card .head{gap:6px}
+}
+
+/* ── thoughts: highlight-to-save journaling ─────────────────────────────
+   Everything here is device-local (localStorage). No account, no backend,
+   nothing leaves the browser — which is also why the Thoughts page carries
+   an export: localStorage does not sync between a phone and a laptop. */
+.tpill{position:absolute;z-index:90;display:none;align-items:center;gap:6px;
+       padding:9px 14px;min-height:40px;border-radius:99px;border:1px solid var(--line);
+       background:var(--panel);color:var(--ink);font:550 13.5px/1 var(--sans);
+       box-shadow:0 6px 22px rgba(0,0,0,.18);cursor:pointer;white-space:nowrap}
+.tpill.show{display:inline-flex}
+.tpill:active{transform:translateY(1px)}
+.tcomp-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;opacity:0;
+          pointer-events:none;transition:opacity .16s}
+.tcomp{position:fixed;z-index:101;left:50%;transform:translateX(-50%) scale(.98);
+       top:min(9vh,80px);width:min(640px,94vw);background:var(--panel);
+       border:1px solid var(--line);border-radius:14px;opacity:0;pointer-events:none;
+       box-shadow:0 20px 60px rgba(0,0,0,.34);transition:opacity .16s,transform .16s;
+       overflow:hidden}
+body.tcomp-open .tcomp-bg{opacity:1;pointer-events:auto}
+body.tcomp-open .tcomp{opacity:1;pointer-events:auto;transform:translateX(-50%) scale(1)}
+.tcomp .th{padding:14px 18px;border-bottom:1px solid var(--line);
+           font:600 14px/1.3 var(--sans);display:flex;align-items:center;gap:8px}
+.tcomp .th .x{margin-left:auto;cursor:pointer;color:var(--muted);font-size:20px;
+              line-height:1;padding:2px 6px}
+.tcomp blockquote{margin:0;padding:14px 18px;border-left:3px solid var(--accent);
+       background:var(--accent-soft);font-family:var(--serif);font-size:15.5px;
+       line-height:1.55;max-height:31vh;overflow-y:auto}
+.tcomp textarea{width:100%;border:0;outline:0;background:transparent;color:var(--ink);
+       font:15px/1.6 var(--sans);padding:14px 18px;min-height:104px;resize:vertical}
+.tcomp .tf{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--line);
+           align-items:center;flex-wrap:wrap}
+.tcomp .src{color:var(--muted);font-size:12.5px;margin-right:auto;
+            overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:52%}
+.tbtn{padding:9px 16px;min-height:38px;border-radius:99px;border:1px solid var(--line);
+      background:var(--bg);color:var(--ink);font:550 13.5px/1 var(--sans);cursor:pointer}
+.tbtn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.tbtn:active{transform:translateY(1px)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(12px);
+       background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:99px;
+       font:550 13.5px/1 var(--sans);z-index:120;opacity:0;pointer-events:none;
+       transition:opacity .2s,transform .2s;box-shadow:0 8px 26px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.tbadge{display:inline-block;min-width:17px;padding:0 5px;margin-left:5px;
+        border-radius:99px;background:var(--accent);color:#fff;
+        font:600 11px/17px var(--sans);text-align:center;vertical-align:middle}
+.tbadge:empty,.tbadge[data-n="0"]{display:none}
+/* saved passages keep a mark on the page they came from */
+mark.tmark{background:var(--accent-soft);color:inherit;
+           box-shadow:inset 0 -2px 0 var(--accent);border-radius:2px}
+
+/* thoughts page */
+.th-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+         padding:16px 18px;margin:0 0 14px}
+.th-card blockquote{margin:0 0 10px;padding-left:13px;border-left:3px solid var(--accent);
+         font-family:var(--serif);font-size:15.5px;line-height:1.55;color:var(--ink)}
+.th-card .note{white-space:pre-wrap;font-size:15px;line-height:1.6;margin:0 0 10px}
+.th-card .note:empty{display:none}
+.th-card .m{display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+            color:var(--muted);font-size:12.5px}
+.th-card .m .del{margin-left:auto;cursor:pointer;border:0;background:none;
+                 color:var(--muted);font-size:12.5px;padding:4px}
+.th-card .m .del:hover{color:var(--short)}
+.th-tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px;align-items:center}
+.th-tools input[type=search]{flex:1;min-width:180px;padding:10px 14px;border-radius:99px;
+      border:1px solid var(--line);background:var(--panel);color:var(--ink);font:14px var(--sans)}
+.th-empty{text-align:center;padding:56px 20px;color:var(--muted)}
+.th-empty .big{font-size:34px;margin-bottom:10px}
+/* header actions wrap instead of overflowing once there are four of them */
+.hbtns{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:560px){
+  header.top .wrap{gap:8px}
+  .hbtns{gap:6px;width:100%;justify-content:flex-start}
+  .btn{padding:8px 12px;font-size:13px}
+}
+
+/* calls table */
+.c-chips{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px}
+.c-chips button{padding:7px 13px;min-height:36px;border-radius:99px;cursor:pointer;
+  border:1px solid var(--line);background:var(--panel);color:var(--muted);
+  font:550 13px/1 var(--sans);display:inline-flex;align-items:center;gap:6px}
+.c-chips button.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.c-chips .n{font-size:11px;opacity:.75}
+.c-tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.c-tools input,.c-tools select{padding:9px 13px;border-radius:99px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);font:13.5px var(--sans);min-height:38px}
+.c-tools input{flex:1;min-width:180px}
+.c-count{color:var(--muted);font-size:12.5px;margin:0 0 10px}
+.c-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--panel)}
+.ctab{width:100%;border-collapse:collapse;font-size:14px}
+.ctab th{text-align:left;font:600 11px/1 var(--sans);text-transform:uppercase;
+  letter-spacing:.1em;color:var(--muted);padding:12px 14px;border-bottom:1px solid var(--line);
+  position:sticky;top:0;background:var(--panel);z-index:1}
+.ctab td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.ctab tr:last-child td{border-bottom:0}
+.ctab .cd{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.ctab .cw{font-weight:600;min-width:130px}
+.ctab .cs{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+.ctab .ca{min-width:220px}
+.ctab .ca a{font-weight:600}
+.ctab .cr{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.ctab .cempty{text-align:center;color:var(--muted);padding:34px}
+@media(max-width:640px){
+  .ctab thead{display:none}
+  .ctab,.ctab tbody,.ctab tr,.ctab td{display:block;width:100%}
+  .ctab tr{border-bottom:1px solid var(--line);padding:12px 14px}
+  .ctab tr:last-child{border-bottom:0}
+  .ctab td{border:0;padding:2px 0}
+  .ctab .cd{font-size:12px}
+}
+#th-import{display:none;width:100%;margin:14px 0 0;padding:12px;border-radius:10px;
+      border:1px solid var(--line);background:var(--panel);color:var(--ink);
+      font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;min-height:120px}
+</style><script>window.PLM_SYNC={"url": "https://script.google.com/macros/s/AKfycbx2ObwbqlptbkCgTLSFxxhli-fkEfYknFLGTx3hVSaVK1tsHUgzzV1q_yXkHrfXFyq1zg/exec", "key": "1FbfvC8B6hV8n1eTfvQ5I9khFoWjtiqj"};</script></head><body data-root="" data-canon="2026-12-03_to_2026-12-09.html"><header class="top"><div class="wrap"><span class="brand"><a href="index.html">PodcastLM</a></span><span class="crumb">3 Dec – 9 Dec 2026</span><span class="hbtns"><button class="sbtn" type="button">⌕ Search</button><a class="btn" href="weekly.html">◷&nbsp; Weekly</a><a class="btn" href="calls.html">◈&nbsp; Calls</a><a class="btn" href="thoughts.html">✎&nbsp; Thoughts<span class="tbadge" data-n="0"></span></a><a class="btn" href="archive.html">☰&nbsp; Archive</a></span></div></header><div class="layout"><div class="wrap"><div class="hero"><h1>Week of 3 Dec – 9 Dec 2026</h1><div class="meta">7 days covered</div></div><section id="what-changed"><h2>WHAT CHANGED</h2><p><strong>Bitcoin &amp; Crypto Market Structure</strong> — BROKEN <strong>Was:</strong> Cryptocurrencies sat quietly in the background as gold absorbed the primary sovereign debasement and solvency bid. <strong>Now:</strong> Bitcoin suffered a violent liquidation from above $60,000 to an intraday low of $43,000, triggered by quantum computing decryption advisories (NSA, Alphabet, Anthropic, OpenAI) and the Coldcard self-custody exploit (1,500–1,700 BTC stolen). Technical desks flipped aggressively short. Jeff deGraaf broke multi-month topping patterns to target 25,000, Kevin Muir initiated an outright short BTC / long gold pair trade, and Francis Hunt flagged an ultimate measured breakdown target of $33,000–$34,820. Only Pascal Hügli argued for an oversold relief bounce toward 80,000–90,000 contingent on January post-quantum BIP proposals.</p>
+<p><strong>NVIDIA &amp; Mega-Cap AI Positioning</strong> — REVERSED <strong>Was:</strong> Tactical desks bought the post-hearing dip at the 200-week moving average, viewing Jensen Huang&#x27;s Capitol Hill appearance as a regulatory clearing event. <strong>Now:</strong> The tactical dip-buying consensus cracked. Jason Shapiro, Chris (Bloor Street), and Claire Brown established high-conviction avoid/short stances, citing exhausted marginal retail buying power, semiconductor distribution, and delayed 10-Q filings amid PwC internal audit reviews. Fundamental analysts (Craig Moffett, Michael Nathanson, Steve Eisman, John J. Hardy) revealed that OpenAI&#x27;s run-rate revenue plateaued at $50 billion due to aggressive model price-cutting, leaving Oracle&#x27;s debt yielding near 9% with 45% of its backlog tied to OpenAI compute commitments.</p>
+<p><strong>Federal Reserve Policy Consensus</strong> — BROKEN &amp; DIVIDED <strong>Was:</strong> Neil Dutta established a December rate hike as a &quot;sealed deal&quot; with potential for a 50 bps move to curb inflation. <strong>Now:</strong> A shockingly weak headline non-farm payrolls print (6,000 jobs created vs. 78,000 expected) fractured the rate outlook days before the FOMC decision. Dominique Dwor-Frecaut and John J. Hardy moved to expect a 25 bps rate cut or policy pause, while Michael Lebowitz predicted an emergency Treasury bill-buying Reserve Management Purchases (RMP) program to ease repo spread pressure. Conversely, hawks (Jeff Sherman, Neil Dutta, Todd Horwitz, Martin Pelletier) still demand 25 to 50 bps hikes, pointing to 4.0% unemployment, 3%+ GDP tracking, and true interest expense consuming 108% of federal tax receipts.</p>
+<p><strong>Institutional Equity Dip-Buying</strong> — FRACTURED <strong>Was:</strong> Strategists (Mike Wilson, Tony Greer, Michael Batnick) agreed an intermediate bottom was in, initiating a coordinated long stance. <strong>Now:</strong> Mike Wilson reiterated his bull stance (projecting 14% earnings growth in 2027 and advising buying post-FOMC dips), but wide institutional dissent emerged. Chris Vermeulen and Luke Gromen moved to 30%+ cash allocations, citing heavy institutional on-balance-volume distribution and valuations 25% above 2000 bubble peaks. Ben Hunt executed a full exit from tech equities and Bitcoin, while Brent Kachuba warned that VIX trading 15 points below realized volatility leaves post-Thanksgiving relief longs exposed to sharp air pockets.</p>
+<p>The structural thesis on hyperscaler capex crowding out equity liquidity did not change; it deepened as Alphabet issued debt at 7% and Meta operating expenses surged 60%.</p></section>
+<section id="the-big-thesis"><h2>THE BIG THESIS</h2><p>The artificial intelligence investment cycle is transitioning from speculative multiple expansion into an acute credit and balance-sheet stress phase, colliding with sovereign fiscal dominance at the December FOMC meeting. Mega-cap tech can no longer mask deteriorating hardware unit economics, circular neo-cloud vendor financing, and stalled foundation model revenue (OpenAI flatlining at $50B). Macro allocators (Luke Gromen, Chris Whalen, Jeff Sherman, Jeffrey Gundlach) are rotating aggressively out of cap-weighted index beta and private credit into sovereign real-asset hedges—primarily cash, short-term paper, and physical gold. This defensive rotation will accelerate if the December FOMC refuses to deliver an immediate liquidity backstop or if hyperscalers begin rationalizing 2027 hardware purchase commitments.</p></section>
+<section id="major-calls-events"><h2>MAJOR CALLS &amp; EVENTS</h2><p><strong>Quantum Threat and Custody Breach Spark Bitcoin Liquidation</strong> A joint cybersecurity advisory by the NSA, Alphabet, Anthropic, OpenAI, and Cloudflare regarding lattice-based cryptography, alongside a 1,700 BTC theft via Coldcard hardware, triggered a cascade of forced deleveraging that sent Bitcoin down 40% over 30 days to $43,000. Trend desks (Jeff deGraaf, Francis Hunt) declared multi-year market tops and initiated shorts targeting 25,000–34,000, while Tether&#x27;s balance sheet faced scrutiny. Contrarian crypto analysts (Pascal Hügli) insist the reaction is an overblown perception disequilibrium that will self-correct once developers release post-quantum Bitcoin Improvement Proposals (BIPs) in January. The weight of institutional opinion has decisively de-risked out of digital assets into physical bullion.</p>
+<p><strong>OpenAI Revenue Stalls as AI Credit Cracks Emerge</strong> Disclosures that OpenAI&#x27;s annualized revenue run-rate plateaued at $50 billion—pressured by Anthropic cutting model pricing by 50% and open-weight alternatives—sent shockwaves through the AI hardware ecosystem. Steve Eisman, John J. Hardy, and Ben Hunt warned that $2 trillion in aggregate compute commitments are at risk of cascading cancellations. Immediate fallout surfaced in corporate credit: Oracle’s 2036 bonds traded down to a 9% yield and credit default swaps spiked, driven by 45% of its backlog being tied to OpenAI, while Alphabet was forced to issue corporate debt at a 7% coupon.</p>
+<p><strong>Labor Print Shock Fractures Pre-FOMC Positioning</strong> A severe divergence between the household and establishment surveys landed ahead of the December FOMC meeting: headline non-farm payrolls printed at just 6,000 against 78,000 expected (with 75,000 in net downward revisions), while the headline unemployment rate fell to 4.0%. The print shattered the consensus expectation of a coordinated rate hike. Doves (Dominique Dwor-Frecaut, John J. Hardy) argued the data gives Chair Kevin Warsh cover to cut rates by 25 bps or pause, whereas fixed-income hawks (Jeff Sherman, Martin Pelletier, Neil Dutta) insisted the sub-4% labor market and sticky 3%+ GDP require higher rates or emergency balance-sheet liquidity tools.</p>
+<p><strong>Paper Commodity Positioning Flushes to Multi-Year Lows</strong> Commodity futures suffered an intense margin liquidation, driving managed-money positioning to extreme bearish levels. Gold pulled back to $3,400–$3,750, silver hit $45, and copper dropped 15% in November. Macro contrarians (Paolo Macro, Trey Reik, Jeffrey Gundlach, Pierre Lassonde) identified this as a generational sentiment bottom, noting that Bernstein Daily Sentiment Index for gold reached 10%, COT short positioning reached records, and NYMEX platinum lease rates spiked to 7% in physical backwardation. Institutional allocators began deploying systematic scale-in bids across bullion, royalties, and base metals.</p></section>
+<section id="trades-buy-sell-size"><h2>TRADES — BUY / SELL / SIZE</h2><p><strong>Cash / Short-Term U.S. Treasuries</strong> — LONG / ADD <strong>Who:</strong> Luke Gromen, Chris Vermeulen (2 shows) <strong>Case:</strong> Valuation multiples sit 25% above 2000 bubble peaks while sovereign true interest expense consumes 108% of tax receipts; earning 5% in risk-free liquidity protects capital against an impending 35%–50% equity distribution drawdown. <strong>Level:</strong> Luke Gromen holds &gt;30% cash allocation and routes all marginal income to cash; Vermeulen fully sidelined in cash. <strong>Wrong if:</strong> Fed executes aggressive balance sheet expansion (QE) that reignites broad equity momentum above moving average resistance. <strong>Crowding:</strong> Contrarian</p>
+<p><strong>Physical Gold &amp; Senior Miners (GDX, AEM)</strong> — LONG / SCALE IN <strong>Who:</strong> Jeffrey Gundlach, Trey Reik, Chris Whalen, Paolo Macro, Tommy Thornton (5 shows) <strong>Case:</strong> Sentiment washout (Bernstein DSI at 10%) and COT positioning scores resetting to zero meet unrelenting central bank reserve accumulation (321 tons in Q3; China $209B YTD) to form a durable sovereign floor. <strong>Level:</strong> Accumulate an additional 1% portfolio weight for every $100 gold declines below $4,000, up to a 15% maximum allocation (Gundlach, Whalen); firm sovereign floor at $3,400–$3,500 (Paolo Macro); target $4,500 by late 2027 (Lassonde); GDX support at 68 targeting 163 (Vermeulen). <strong>Wrong if:</strong> Sustained Fed rate hikes lift real 3-month Treasury yields to 3.00% while headline CPI drops durably to 2% (Jeffrey Christian), or gold closes below $3,150 (Vermeulen). <strong>Crowding:</strong> Contested</p>
+<p><strong>Bitcoin (BTC)</strong> — SHORT <strong>Who:</strong> Jeff deGraaf, Kevin Muir, Francis Hunt (3 shows) <strong>Case:</strong> Non-yielding duration asset breaking down through a massive multi-month topping pattern, compounded by systemic quantum-decryption fears and balance-sheet liquidation pressure. <strong>Level:</strong> Target 25,000 (deGraaf) and $33,000–$34,820 (Hunt); paired as short leg against long gold (Muir). <strong>Wrong if:</strong> Closes back above 40,000 (deGraaf) or reclaims 55,000 (Hardy). <strong>Crowding:</strong> Contested</p>
+<p><strong>Palo Alto Networks (PANW)</strong> — LONG <strong>Who:</strong> Michael Lebowitz, Jim Iuorio (2 shows) <strong>Case:</strong> Enterprise cybersecurity represents non-discretionary corporate capex insulated from AI hardware digestion cycles, benefiting from rising quantum decryption threats. <strong>Level:</strong> Core holding accumulated over the past 45 days; trim on extended valuation spikes. <strong>Wrong if:</strong> Corporate IT budgets execute broad-based, across-the-board software spending freezes. <strong>Crowding:</strong> Consensus</p>
+<p><strong>NVIDIA (NVDA)</strong> — AVOID / REDUCE <strong>Who:</strong> Jason Shapiro, Chris (Bloor Street), Claire Brown (3 shows) <strong>Case:</strong> Complete saturation of marginal retail buyers, delayed 10-Q SEC filings under PwC audit review, and severe counterparty credit risk via circular neo-cloud financing loops. <strong>Level:</strong> Not stated. <strong>Wrong if:</strong> Hyperscalers confirm organic, non-vendor-financed expansion of Blackwell order books in Q1 2027 earnings guidance. <strong>Crowding:</strong> Contrarian</p>
+<p><strong>Energy Select Sector SPDR (XLE)</strong> — LONG (HEDGED BARBELL) <strong>Who:</strong> Patrick Ceresna (2 shows) <strong>Case:</strong> Captures asymmetric upside off structural energy power demand and $80 crude support, insulated against macro roll-over via options overlay. <strong>Level:</strong> Buy equity near $63.75, simultaneously purchase January 15, 2027 $60 puts for ~$0.75 (caps downside at 7% over a 6-week horizon). <strong>Wrong if:</strong> WTI crude breaks decisively below $70/bbl on expanding non-OPEC supply. <strong>Crowding:</strong> Contested</p>
+<p><strong>Japanese Yen Crosses (Short EUR/JPY, CAD/JPY, GBP/JPY, AUD/JPY)</strong> — SHORT <strong>Who:</strong> Mark Farrington <strong>Case:</strong> Bank of Japan balance sheet normalization (20% QT completed) and JGB curve steepening drive structural capital repatriation by domestic life insurers and pension funds (GPIF) out of peripheral foreign currencies. <strong>Level:</strong> Expressed via cross-currency pairs rather than USD/JPY. <strong>Wrong if:</strong> Japanese benchmark interest rates reach real positive neutral levels and global central banks definitively halt policy moves. <strong>Crowding:</strong> Contrarian</p>
+<p><strong>Physical Copper</strong> — LONG <strong>Who:</strong> Paolo Macro <strong>Case:</strong> COMEX/LME speculative short positioning has collapsed below COVID-19 and 2022–2023 recessionary lows, completely diverging from secular grid electrification demand. <strong>Level:</strong> Entry around current spot ($5.00–$5.50/lb); 5-year structural floor at $4.00–$5.00/lb; target $7.00–$9.00/lb. <strong>Wrong if:</strong> Sustained global commercial inventory accumulation across LME and Asian bonded warehouses. <strong>Crowding:</strong> Contrarian</p></section>
+<section id="divergent-views"><h2>DIVERGENT VIEWS</h2><p><strong>The December FOMC Policy Path: Hawkish Hike vs. Dovish Pivot / Liquidity Backstop</strong> <strong>Camp A (Hawks) — Jeff Sherman, Neil Dutta, Todd Horwitz, Martin Pelletier:</strong> The U.S. economy remains overheated by trillions in AI capex, unemployment is at 4.0%, and broad money growth is reigniting inflation. True interest expense exceeds 108% of tax receipts; the Fed must deliver a 25 to 50 bps hike to preserve sovereign credibility, driving 10-year yields toward 5.50%. <strong>Camp B (Doves &amp; Easing Proponents) — Dominique Dwor-Frecaut, John J. Hardy, Michael Lebowitz, Trey Reik:</strong> The establishment survey collapsed to 6,000 jobs and repo markets are under acute strain (SOFR trading 10 bps over Fed Funds). The Fed will cut rates by 25 bps or announce an emergency Reserve Management Purchases (RMP) Treasury bill-buying program to avert a corporate credit accident. <strong>Settles when:</strong> The December FOMC statement, rate decision, and dot plot release.</p>
+<p><strong>U.S. Equity Market Direction: Post-Capitulation Melt-Up vs. Institutional Distribution</strong> <strong>Camp A (Bulls) — Mike Wilson, Jim Iuorio, Dario Perkins:</strong> Mid-November technical capitulation washed out leverage and priced in an unrealistic earnings contraction. With 14% EPS growth projected for 2027 and double bottoms confirmed across tech indices, any post-FOMC weakness is a fat pitch buy heading into a year-end Santa rally. <strong>Camp B (Bears) — Jason Shapiro, Chris Vermeulen, Ben Hunt, Brent Kachuba:</strong> Relief bounces are low-volume bear market rallies being sold aggressively by institutional smart money on negative on-balance volume. Extreme equity concentration, depleted dealer volatility buffers, and $1T+ in upcoming private IPO issuance will trigger a 35% to 50% bear market liquidation. <strong>Settles when:</strong> The S&amp;P 500 either breaks and closes above 7,500–7,600 with volume expansion, or decisively breaches the 7,000–7,200 threshold (which turns aggregate household wealth-effect fund flows negative).</p>
+<p><strong>Crude Oil Medium-Term Trajectory: Non-OPEC Supply Glut vs. Physical Scarcity Floor</strong> <strong>Camp A (Bears) — Doomberg, Jim Iuorio, Andrew Sheets:</strong> Western Hemisphere production (U.S., Guyana, Brazil, Argentina) is flooding the market. Refining crack spreads have plunged from $100 to $60 on their way to $20, and absent an infrastructural destruction of Persian Gulf assets, WTI will fall to $55–$60/bbl by early Q2 2027. <strong>Camp B (Bulls) — Paolo Macro, Luke Gromen, Daniel Yergin, Helima Croft:</strong> Geopolitical duration risk in the Middle East is severely mispriced into late 2027, non-OPEC spare capacity is exhausted, and prompt physical crude markets offer lucrative positive roll yields that paper derivatives have detached from. <strong>Settles when:</strong> Physical prompt spreads either slip into sustained quarterly contango with commercial inventory builds, or Middle Eastern transit disruptions trigger physical delivery defaults.</p></section>
+<section id="worth-researching"><h2>WORTH RESEARCHING</h2><p>* If OpenAI&#x27;s enterprise software run-rate revenue has stalled at $50 billion, what is the precise debt and purchase commitment exposure across its primary compute conduits (Oracle, CoreWeave, Microsoft), and at what point do vendor covenants trip? * Can the Federal Reserve introduce an emergency Treasury bill-buying Reserve Management Purchases (RMP) program to stabilize repo markets without the move being interpreted by bond markets as premature quantitative easing that steepens the long end of the yield curve toward 6.0%? * What proportion of global corporate crypto reserves and stablecoin backing is exposed to single-signature or vulnerable elliptic-curve wallets following the NSA and tech industry quantum advisory warnings? * Will the bipartisan Baja Bill&#x27;s statutory permitting limits (45-day EIS to ROD, 150-day litigation limits) successfully accelerate domestic critical mineral and nuclear supply before Western Hemisphere inventories exhaust in 2027?</p></section>
+<section id="days-covered"><h2>DAYS COVERED</h2><ul class="days"><li><a href="2026-12-03.html"><span class="d">Thu 3 Dec</span><span class="s">14 episodes</span></a></li><li><a href="2026-12-04.html"><span class="d">Fri 4 Dec</span><span class="s">19 episodes (20 files — 1 arrived twice from two sources)</span></a></li><li><a href="2026-12-05.html"><span class="d">Sat 5 Dec</span><span class="s">23 episodes</span></a></li><li><a href="2026-12-06.html"><span class="d">Sun 6 Dec</span><span class="s">10 episodes</span></a></li><li><a href="2026-12-07.html"><span class="d">Mon 7 Dec</span><span class="s">5 episodes (6 files — 1 arrived twice from two sources)</span></a></li><li><a href="2026-12-08.html"><span class="d">Tue 8 Dec</span><span class="s">10 episodes</span></a></li><li><a href="2026-12-09.html"><span class="d">Wed 9 Dec</span><span class="s">17 episodes</span></a></li></ul></section><div class="note"><strong>Machine-generated, unreviewed.</strong> Synthesised from the week's daily digests, which are themselves produced automatically from public podcast transcripts. Attributions are inferred and roughly 6% are wrong. Not investment advice; not endorsed by anyone named.</div><footer><a href="weekly.html">All weeks</a> · <a href="archive.html">Daily archive</a></footer></div><aside class="rail"><div class="rt">On this page</div><a href="#what-changed">What Changed</a><a href="#the-big-thesis">The Big Thesis</a><a href="#major-calls-events">Major Calls &amp; Events</a><a href="#trades-buy-sell-size">Trades — Buy / Sell / Size</a><a href="#divergent-views">Divergent Views</a><a href="#worth-researching">Worth Researching</a><a href="#days-covered">Days covered</a></aside></div><div class="drawer-bg"></div><nav class="drawer"><div class="rt">On this page</div><a href="#what-changed">What Changed</a><a href="#the-big-thesis">The Big Thesis</a><a href="#major-calls-events">Major Calls &amp; Events</a><a href="#trades-buy-sell-size">Trades — Buy / Sell / Size</a><a href="#divergent-views">Divergent Views</a><a href="#worth-researching">Worth Researching</a><a href="#days-covered">Days covered</a></nav><button id="fab-toc" class="fab" type="button" aria-label="Outline">☰</button><a id="fab-top" class="fab" aria-label="Back to top">↑</a><div class="search-bg"></div><div class="search-box"><input type="search" placeholder="Search digests and episodes…" aria-label="Search"><div class="search-res"></div></div><button class="tpill" type="button">✎ Save as thought</button><div class="tcomp-bg"></div><div class="tcomp"><div class="th">✎ New thought<span class="x" role="button" aria-label="Close">×</span></div><blockquote></blockquote><textarea placeholder="What do you make of it? (optional)"></textarea><div class="tf"><span class="src"></span><button class="tbtn cancel" type="button">Cancel</button><button class="tbtn primary save" type="button">Save</button></div></div><div class="toast"></div><script>
+(function(){
+var qs=function(x){return document.querySelector(x)},qa=function(x){return [].slice.call(document.querySelectorAll(x))};
+var top=qs('#fab-top');
+if(top){addEventListener('scroll',function(){top.classList.toggle('show',scrollY>600)},{passive:true});
+        top.onclick=function(){scrollTo({top:0,behavior:'smooth'})};}
+var toc=qs('#fab-toc');
+if(toc){toc.classList.add('show');
+        addEventListener('scroll',function(){toc.classList.toggle('show',true)},{passive:true});}
+function closeDrawer(){document.body.classList.remove('drawer-open')}
+if(toc){toc.onclick=function(){document.body.classList.add('drawer-open')};
+        qs('.drawer-bg').onclick=closeDrawer;
+        qa('.drawer a').forEach(function(a){a.addEventListener('click',closeDrawer)});}
+var links=qa('.rail a, .drawer a');
+if(links.length){
+  var map={};links.forEach(function(a){var id=a.getAttribute('href').slice(1);(map[id]=map[id]||[]).push(a)});
+  var cur=null;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){
+      if(cur&&map[cur])map[cur].forEach(function(a){a.classList.remove('on')});
+      cur=e.target.id;
+      if(map[cur])map[cur].forEach(function(a){a.classList.add('on')});
+    }});
+  },{rootMargin:'-10% 0px -80% 0px'});
+  qa('section[id]').forEach(function(x){io.observe(x)});
+}
+var ROOT=document.body.getAttribute('data-root')||'';
+var idx=null,inp=qs('.search-box input'),res=qs('.search-res');
+function openS(){document.body.classList.add('search-open');inp.focus();
+  if(!idx){fetch(ROOT+'search-index.json').then(function(r){return r.json()})
+    .then(function(j){idx=j;run()}).catch(function(){res.innerHTML='<div class=empty>index unavailable</div>'});}}
+function closeS(){document.body.classList.remove('search-open')}
+function run(){
+  if(!idx)return;
+  var q=inp.value.trim().toLowerCase();
+  var hits=!q?idx.slice(0,20):idx.filter(function(e){
+    return (e.t+' '+e.s+' '+e.d).toLowerCase().indexOf(q)>=0}).slice(0,30);
+  res.innerHTML=hits.length?hits.map(function(e){
+    return '<a href="'+ROOT+e.u+'"><div class=st>'+e.t+'</div><div class=ss>'+e.d+' · '+e.s+'</div></a>';
+  }).join(''):'<div class=empty>no matches</div>';}
+if(inp){inp.addEventListener('input',run);
+  qs('.sbtn').onclick=openS;qs('.search-bg').onclick=closeS;
+  addEventListener('keydown',function(e){
+    if(e.key==='/'&&!document.body.classList.contains('search-open')&&
+       document.activeElement.tagName!=='INPUT'){e.preventDefault();openS();}
+    if(e.key==='Escape'){closeS();closeDrawer();}});}
+})();
+
+(function(){
+/* ── thoughts ───────────────────────────────────────────────────────────
+   Select text on any page -> a pill offers to keep it, with a note. Stored
+   in localStorage under one key, so it is private to this browser and
+   survives the nightly rebuild (the store is keyed to the origin, not to
+   the page). Cross-device is deliberately export/import rather than an
+   account: the site is static and has nowhere to put a server. */
+var KEY='plm_thoughts', MIN=12, SYNC=window.PLM_SYNC||null;
+var qs=function(x){return document.querySelector(x)};
+function load(){try{var j=JSON.parse(localStorage.getItem(KEY)||'{}');
+                    return Array.isArray(j.items)?j.items:[]}catch(e){return []}}
+function put(items){try{localStorage.setItem(KEY,JSON.stringify({v:1,items:items}));return 1}
+                    catch(e){return 0}}
+function badge(){var b=qs('.tbadge');if(!b)return;var n=load().length;
+                 b.textContent=n?n:'';b.setAttribute('data-n',n)}
+var toastEl=qs('.toast'),toastT;
+function toast(m){if(!toastEl)return;toastEl.textContent=m;toastEl.classList.add('show');
+  clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('show')},2200)}
+/* ── sync ────────────────────────────────────────────────────────────────
+   When an endpoint is configured the browser copy becomes a cache rather
+   than the record: every page pulls the shared set on load and pushes what
+   it has that the server does not. Everything degrades to local-only if the
+   network or the endpoint is unavailable — a thought is never lost because
+   sync failed, it just has not travelled yet. Deletes are tombstoned server
+   side so they propagate instead of resurrecting from another device. */
+function post(payload,cb){
+  if(!SYNC)return cb&&cb(0);
+  payload.k=SYNC.key;
+  /* text/plain keeps this a "simple request": Apps Script cannot answer the
+     CORS preflight that application/json would trigger. */
+  fetch(SYNC.url,{method:'POST',mode:'cors',redirect:'follow',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify(payload)})
+    .then(function(r){return r.json()}).then(function(j){cb&&cb(!j.error)})
+    .catch(function(){cb&&cb(0)});
+}
+function pull(cb){
+  if(!SYNC)return cb&&cb(null);
+  fetch(SYNC.url+'?k='+encodeURIComponent(SYNC.key)+'&_='+Date.now(),
+        {mode:'cors',redirect:'follow'})
+    .then(function(r){return r.json()})
+    .then(function(j){cb&&cb(j&&j.items?j.items:null)})
+    .catch(function(){cb&&cb(null)});
+}
+function merge(remote){
+  /* union by id, newest timestamp wins; anything local the server has not
+     seen is pushed up so a thought written offline still arrives. */
+  var local=load(),seen={},out=[];
+  remote.forEach(function(i){seen[i.id]=i});
+  var missing=local.filter(function(i){return !seen[i.id]});
+  local.forEach(function(i){
+    var r=seen[i.id];
+    if(!r||(i.ts||0)>(r.ts||0))seen[i.id]=i;
+  });
+  for(var k in seen)out.push(seen[k]);
+  out.sort(function(a,b){return (b.ts||0)-(a.ts||0)});
+  put(out);badge();
+  if(missing.length)post({action:'save',items:missing});
+  return out;
+}
+function sync(cb){
+  pull(function(remote){
+    if(remote)merge(remote);
+    cb&&cb(!!remote);
+  });
+}
+window.plmThoughts={load:load,put:put,toast:toast,badge:badge,
+                    sync:sync,post:post,enabled:!!SYNC};
+
+/* index.html is a copy of the newest digest, so its own address points at
+   whatever is newest — a thought saved there must record the dated page. */
+function permalink(){
+  var b=document.body,c=b.getAttribute('data-canon');
+  if(!c)return location.href.split('#')[0];
+  try{return new URL((b.getAttribute('data-root')||'')+c,location.href).href}
+  catch(e){return location.href.split('#')[0]}
+}
+var pill=qs('.tpill'),comp=qs('.tcomp'),pending=null;
+if(pill&&comp){
+  var ta=comp.querySelector('textarea'),quoteEl=comp.querySelector('blockquote'),
+      srcEl=comp.querySelector('.src');
+  /* asked per selection, not cached at load: a touchscreen laptop can switch
+     between pointer types, and the answer decides which side of the selection
+     the pill goes on. */
+  function coarse(){return matchMedia('(pointer:coarse)').matches}
+
+  function sectionOf(node){
+    var el=node&&node.nodeType===1?node:(node&&node.parentElement);
+    if(!el||!el.closest)return '';
+    if(el.closest('.tcomp,header.top,.rail,.drawer,.search-box'))return null; /* not content */
+    var sec=el.closest('section[id]');
+    if(sec){var h=sec.querySelector('h2,h3');if(h)return h.textContent.trim()}
+    return '';
+  }
+  function hide(){pill.classList.remove('show')}
+  function onSelect(){
+    var s=getSelection();
+    if(!s||s.isCollapsed||!s.rangeCount)return hide();
+    var txt=s.toString().replace(/\s+/g,' ').trim();
+    if(txt.length<MIN)return hide();
+    var r=s.getRangeAt(0), sec=sectionOf(r.startContainer);
+    if(sec===null)return hide();                      /* selection in chrome, not prose */
+    var rect=r.getBoundingClientRect();
+    if(!rect.width&&!rect.height)return hide();
+    pending={q:txt,s:sec};
+    pill.classList.add('show');
+    var pw=pill.offsetWidth,ph=pill.offsetHeight,
+        x=rect.left+rect.width/2+scrollX,
+        /* on touch devices the OS callout sits above the selection, so go below */
+        y=coarse()?(rect.bottom+scrollY+14):(rect.top+scrollY-ph-10);
+    x=Math.max(8+pw/2,Math.min(x,innerWidth-8-pw/2));
+    if(y<scrollY+4)y=rect.bottom+scrollY+12;
+    pill.style.left=(x-pw/2)+'px';pill.style.top=y+'px';
+  }
+  document.addEventListener('mouseup',function(){setTimeout(onSelect,10)});
+  document.addEventListener('touchend',function(){setTimeout(onSelect,260)});
+  document.addEventListener('selectionchange',function(){
+    var s=getSelection();if(!s||s.isCollapsed)hide()});
+  addEventListener('scroll',function(){if(pill.classList.contains('show'))hide()},{passive:true});
+
+  /* keep the selection alive when the pill is tapped */
+  pill.addEventListener('pointerdown',function(e){e.preventDefault()});
+  pill.addEventListener('click',function(){
+    if(!pending)return;
+    quoteEl.textContent=pending.q;
+    srcEl.textContent=(pending.s?pending.s+' · ':'')+document.title.replace(/^PodcastLM — /,'');
+    ta.value='';hide();document.body.classList.add('tcomp-open');
+    setTimeout(function(){ta.focus()},60);
+  });
+  function close(){document.body.classList.remove('tcomp-open');
+                   var s=getSelection();if(s)s.removeAllRanges()}
+  comp.querySelector('.x').onclick=close;
+  qs('.tcomp-bg').onclick=close;
+  comp.querySelector('.cancel').onclick=close;
+  comp.querySelector('.save').onclick=function(){
+    if(!pending)return close();
+    var items=load(),rec={id:'t'+Date.now()+Math.random().toString(36).slice(2,6),
+      q:pending.q,n:ta.value.trim(),s:pending.s||'',
+      t:document.title.replace(/^PodcastLM — /,''),u:permalink(),ts:Date.now()};
+    items.unshift(rec);
+    var ok=put(items);
+    toast(ok?(SYNC?'Saved · syncing…':'Saved to Thoughts')
+            :'Could not save — storage is full');
+    if(ok&&SYNC)post({action:'save',items:[rec]},function(sent){
+      if(sent)toast('Saved to all your devices');
+      else toast('Saved here — will sync when reachable');
+    });
+    badge();close();mark();
+  };
+  addEventListener('keydown',function(e){
+    if(e.key==='Escape')close();
+    if((e.metaKey||e.ctrlKey)&&e.key==='Enter'&&document.body.classList.contains('tcomp-open'))
+      comp.querySelector('.save').click();
+  });
+
+  /* re-mark passages saved from THIS page. Only when the quote sits inside a
+     single text node — spanning elements would mean rewriting markup, and a
+     highlight is never worth corrupting the page it decorates. */
+  function mark(){
+    var here=permalink(),
+        want=load().filter(function(i){return i.u===here}).map(function(i){return i.q});
+    if(!want.length)return;
+    var w=document.createTreeWalker(qs('.layout')||document.body,NodeFilter.SHOW_TEXT),
+        nodes=[],n;
+    while((n=w.nextNode()))if(n.nodeValue.trim().length>MIN&&
+        !(n.parentElement&&n.parentElement.closest('mark.tmark,script,style')))nodes.push(n);
+    want.forEach(function(q){
+      for(var i=0;i<nodes.length;i++){
+        var idx=nodes[i].nodeValue.indexOf(q);
+        if(idx<0)continue;
+        var r=document.createRange();
+        r.setStart(nodes[i],idx);r.setEnd(nodes[i],idx+q.length);
+        var m=document.createElement('mark');m.className='tmark';
+        try{r.surroundContents(m)}catch(e){}
+        return;
+      }
+    });
+  }
+  mark();
+}
+badge();
+/* pull on every page so a thought saved on the phone shows up marked on the
+   laptop; re-mark afterwards in case the pull brought new ones for this page */
+if(SYNC)sync(function(){badge();if(pill&&comp)mark();});
+})();
+</script></body></html>
