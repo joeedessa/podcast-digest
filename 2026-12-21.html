@@ -1,0 +1,628 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#14150f"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="apple-touch-icon.png"><title>PodcastLM — Monday, 21 December 2026</title><style>
+:root{
+  --bg:#fbfbfa; --panel:#fff; --ink:#1a1a18; --muted:#6b6b66; --line:#e6e4df;
+  --accent:#b4552d; --accent-soft:#fdf3ee;
+  --long:#1a7340; --short:#c0392b; --watch:#2563a8; --reduce:#b8730f;
+  --radius:10px;
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#14150f; --panel:#1c1d16; --ink:#eceade; --muted:#a3a094;
+         --line:#2f3126; --accent:#e08a5f; --accent-soft:#241a13;
+         --long:#5cc98a; --short:#ef7d6e; --watch:#7db3e8; --reduce:#e0a44a; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+     line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px 96px}
+
+/* masthead */
+header.top{border-bottom:1px solid var(--line);background:var(--panel);
+           position:sticky;top:0;z-index:20;backdrop-filter:saturate(1.4) blur(6px)}
+header.top .wrap{padding-top:14px;padding-bottom:14px;display:flex;
+                 align-items:baseline;gap:14px;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-.01em}
+.brand a{color:inherit}
+.crumb{color:var(--muted);font-size:13px}
+.crumb a{color:var(--muted)}
+/* header action — sits right, stays a 44px tap target on a phone */
+.btn{display:inline-flex;align-items:center;gap:2px;
+     padding:9px 15px;min-height:38px;border:1px solid var(--line);
+     border-radius:99px;background:var(--bg);color:var(--ink);
+     font-size:13.5px;font-weight:550;white-space:nowrap;line-height:1}
+.btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.btn:active{transform:translateY(1px)}
+
+/* hero */
+.hero{padding:44px 0 26px}
+.hero h1{font-family:var(--serif);font-size:clamp(30px,5vw,42px);line-height:1.12;
+         margin:0 0 10px;letter-spacing:-.02em;font-weight:600}
+.hero .meta{color:var(--muted);font-size:14px}
+.pill{display:inline-block;padding:2px 9px;border:1px solid var(--line);
+      border-radius:99px;font-size:12px;color:var(--muted);margin-right:6px}
+
+/* sections */
+section{padding:28px 0 4px;border-top:1px solid var(--line)}
+section:first-of-type{border-top:none}
+h2{font-family:var(--serif);font-size:13px;font-weight:700;text-transform:uppercase;
+   letter-spacing:.14em;color:var(--accent);margin:0 0 16px}
+h3{font-family:var(--serif);font-size:21px;font-weight:600;margin:28px 0 8px;
+   letter-spacing:-.01em}
+p{margin:0 0 13px}
+ul{margin:0 0 14px;padding-left:20px}
+li{margin:5px 0}
+strong{font-weight:650}
+.tag{font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+
+/* TL;DR */
+.tldr{background:var(--accent-soft);border:1px solid var(--line);
+      border-left:3px solid var(--accent);border-radius:var(--radius);
+      padding:18px 20px;margin-bottom:6px}
+.tldr p:last-child,.tldr ul:last-child{margin-bottom:0}
+.tldr ul{list-style:none;padding-left:0}
+.tldr li{padding-left:15px;position:relative}
+.tldr li::before{content:'—';position:absolute;left:0;color:var(--accent)}
+
+/* trade cards */
+.cards{display:grid;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+      padding:15px 17px}
+.card .head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:7px}
+.card .asset{font-family:var(--serif);font-size:18px;font-weight:600}
+.card .who{color:var(--muted);font-size:13px}
+.card p{margin:6px 0 0;font-size:14.5px}
+.card .label{color:var(--muted);font-size:11px;text-transform:uppercase;
+             letter-spacing:.08em;margin-right:5px}
+.dir-long{color:var(--long)} .dir-short{color:var(--short)}
+.dir-avoid{color:var(--short)} .dir-reduce{color:var(--reduce)}
+.dir-watching{color:var(--watch)} .dir-other{color:var(--muted)}
+.tier{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);
+      margin:22px 0 10px;padding-bottom:5px;border-bottom:1px dashed var(--line)}
+
+/* topics */
+.topic{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--muted);
+       border-radius:var(--radius);padding:15px 17px;margin:12px 0}
+.topic .t{font-weight:650;margin-bottom:9px}
+
+/* index */
+.days{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:9px}
+.days a{display:flex;justify-content:space-between;align-items:center;gap:14px;
+        background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+        padding:14px 17px;color:inherit}
+.days a:hover{border-color:var(--accent);text-decoration:none}
+.days .d{font-family:var(--serif);font-size:17px;font-weight:600}
+.days .s{color:var(--muted);font-size:13px;text-align:right}
+
+
+/* right-side outline rail (desktop) */
+.layout{display:block}
+@media(min-width:1150px){
+  .layout{display:grid;grid-template-columns:minmax(0,820px) 220px;gap:44px;
+          max-width:1120px;margin:0 auto;padding:0 20px}
+  .layout>.wrap{max-width:none;padding:0}
+  .layout .rail{display:block}
+}
+.rail{display:none;position:sticky;top:76px;align-self:start;max-height:calc(100vh - 100px);
+      overflow-y:auto;padding:8px 0 24px;font-size:12.5px}
+.rail .rt{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);
+          margin-bottom:10px}
+.rail a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--line);
+        line-height:1.4}
+.rail a:hover{color:var(--accent);text-decoration:none}
+.rail a.on{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+
+/* floating buttons */
+.fab{position:fixed;right:16px;z-index:40;display:flex;align-items:center;justify-content:center;
+     width:44px;height:44px;border-radius:50%;background:var(--panel);color:var(--ink);
+     border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:18px;
+     cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.fab.show{opacity:1;pointer-events:auto}
+.fab:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+#fab-top{bottom:18px}
+#fab-toc{bottom:72px}
+@media(min-width:1150px){#fab-toc{display:none}}
+
+/* outline drawer (mobile) */
+.drawer-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;opacity:0;
+           pointer-events:none;transition:opacity .2s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(320px,85vw);background:var(--panel);
+        z-index:61;transform:translateX(105%);transition:transform .22s ease;
+        padding:20px 18px;overflow-y:auto;border-left:1px solid var(--line)}
+body.drawer-open .drawer{transform:none}
+body.drawer-open .drawer-bg{opacity:1;pointer-events:auto}
+.drawer .rt{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);
+            margin:2px 0 12px}
+.drawer a{display:block;padding:9px 10px;border-radius:8px;color:var(--ink);font-size:14.5px}
+.drawer a:hover{background:var(--accent-soft);text-decoration:none}
+.drawer a.on{color:var(--accent);font-weight:600}
+
+/* search */
+.sbtn{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;min-height:36px;
+      border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--muted);
+      font-size:13px;cursor:pointer;white-space:nowrap}
+.sbtn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.search-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:70;opacity:0;
+           pointer-events:none;transition:opacity .15s}
+.search-box{position:fixed;top:min(12vh,110px);left:50%;transform:translateX(-50%) scale(.98);
+            width:min(620px,92vw);background:var(--panel);border:1px solid var(--line);
+            border-radius:14px;z-index:71;opacity:0;pointer-events:none;transition:all .15s;
+            box-shadow:0 18px 60px rgba(0,0,0,.35);overflow:hidden}
+body.search-open .search-bg{opacity:1;pointer-events:auto}
+body.search-open .search-box{opacity:1;pointer-events:auto;transform:translateX(-50%) scale(1)}
+.search-box input{width:100%;border:0;outline:0;background:transparent;color:var(--ink);
+                  font-size:17px;padding:17px 19px;border-bottom:1px solid var(--line);
+                  font-family:var(--sans)}
+.search-res{max-height:52vh;overflow-y:auto;padding:8px}
+.search-res a{display:block;padding:10px 12px;border-radius:9px;color:var(--ink)}
+.search-res a:hover,.search-res a.sel{background:var(--accent-soft);text-decoration:none}
+.search-res .st{font-weight:600;font-size:14.5px}
+.search-res .ss{color:var(--muted);font-size:12.5px;margin-top:1px}
+.search-res .empty{padding:16px;color:var(--muted);font-size:14px;text-align:center}
+
+/* episode cards inside a digest's episode index */
+.eplist{display:grid;gap:10px}
+.eplist a.epc{display:block;background:var(--panel);border:1px solid var(--line);
+              border-radius:var(--radius);padding:13px 16px;color:inherit}
+.eplist a.epc:hover{border-color:var(--accent);text-decoration:none}
+.eplist .epc .es{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.eplist .epc .et{font-family:var(--serif);font-size:16.5px;font-weight:600;margin:2px 0 3px}
+.eplist .epc .em{color:var(--muted);font-size:13px}
+.eplist div.epc{background:var(--panel);border:1px solid var(--line);opacity:.75;
+                border-radius:var(--radius);padding:13px 16px}
+
+/* episode page */
+blockquote.q{margin:14px 0;padding:13px 17px;background:var(--panel);border-left:3px solid var(--accent);
+             border-radius:var(--radius);font-family:var(--serif);font-size:16px;font-style:italic}
+blockquote.q .qw{display:block;margin-top:7px;font-family:var(--sans);font-size:12.5px;
+                 font-style:normal;color:var(--muted)}
+.verdict{background:var(--accent-soft);border:1px solid var(--line);border-left:3px solid var(--accent);
+         border-radius:var(--radius);padding:15px 18px;font-family:var(--serif);font-size:16.5px}
+.ivrow{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);
+       font-size:14.5px;flex-wrap:wrap}
+.ivrow:last-child{border-bottom:0}
+.ivrow .who{font-weight:600;min-width:130px}
+.ivrow .what{color:var(--ink)}
+
+footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);
+       color:var(--muted);font-size:12.5px}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+      padding:12px 15px;font-size:12.5px;color:var(--muted);margin-top:20px}
+@media(max-width:600px){
+  .hero{padding:30px 0 20px}
+  nav.toc{position:static}
+  .card .head{gap:6px}
+}
+
+/* ── thoughts: highlight-to-save journaling ─────────────────────────────
+   Everything here is device-local (localStorage). No account, no backend,
+   nothing leaves the browser — which is also why the Thoughts page carries
+   an export: localStorage does not sync between a phone and a laptop. */
+.tpill{position:absolute;z-index:90;display:none;align-items:center;gap:6px;
+       padding:9px 14px;min-height:40px;border-radius:99px;border:1px solid var(--line);
+       background:var(--panel);color:var(--ink);font:550 13.5px/1 var(--sans);
+       box-shadow:0 6px 22px rgba(0,0,0,.18);cursor:pointer;white-space:nowrap}
+.tpill.show{display:inline-flex}
+.tpill:active{transform:translateY(1px)}
+.tcomp-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;opacity:0;
+          pointer-events:none;transition:opacity .16s}
+.tcomp{position:fixed;z-index:101;left:50%;transform:translateX(-50%) scale(.98);
+       top:min(9vh,80px);width:min(640px,94vw);background:var(--panel);
+       border:1px solid var(--line);border-radius:14px;opacity:0;pointer-events:none;
+       box-shadow:0 20px 60px rgba(0,0,0,.34);transition:opacity .16s,transform .16s;
+       overflow:hidden}
+body.tcomp-open .tcomp-bg{opacity:1;pointer-events:auto}
+body.tcomp-open .tcomp{opacity:1;pointer-events:auto;transform:translateX(-50%) scale(1)}
+.tcomp .th{padding:14px 18px;border-bottom:1px solid var(--line);
+           font:600 14px/1.3 var(--sans);display:flex;align-items:center;gap:8px}
+.tcomp .th .x{margin-left:auto;cursor:pointer;color:var(--muted);font-size:20px;
+              line-height:1;padding:2px 6px}
+.tcomp blockquote{margin:0;padding:14px 18px;border-left:3px solid var(--accent);
+       background:var(--accent-soft);font-family:var(--serif);font-size:15.5px;
+       line-height:1.55;max-height:31vh;overflow-y:auto}
+.tcomp textarea{width:100%;border:0;outline:0;background:transparent;color:var(--ink);
+       font:15px/1.6 var(--sans);padding:14px 18px;min-height:104px;resize:vertical}
+.tcomp .tf{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--line);
+           align-items:center;flex-wrap:wrap}
+.tcomp .src{color:var(--muted);font-size:12.5px;margin-right:auto;
+            overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:52%}
+.tbtn{padding:9px 16px;min-height:38px;border-radius:99px;border:1px solid var(--line);
+      background:var(--bg);color:var(--ink);font:550 13.5px/1 var(--sans);cursor:pointer}
+.tbtn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.tbtn:active{transform:translateY(1px)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(12px);
+       background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:99px;
+       font:550 13.5px/1 var(--sans);z-index:120;opacity:0;pointer-events:none;
+       transition:opacity .2s,transform .2s;box-shadow:0 8px 26px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.tbadge{display:inline-block;min-width:17px;padding:0 5px;margin-left:5px;
+        border-radius:99px;background:var(--accent);color:#fff;
+        font:600 11px/17px var(--sans);text-align:center;vertical-align:middle}
+.tbadge:empty,.tbadge[data-n="0"]{display:none}
+/* saved passages keep a mark on the page they came from */
+mark.tmark{background:var(--accent-soft);color:inherit;
+           box-shadow:inset 0 -2px 0 var(--accent);border-radius:2px}
+
+/* thoughts page */
+.th-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+         padding:16px 18px;margin:0 0 14px}
+.th-card blockquote{margin:0 0 10px;padding-left:13px;border-left:3px solid var(--accent);
+         font-family:var(--serif);font-size:15.5px;line-height:1.55;color:var(--ink)}
+.th-card .note{white-space:pre-wrap;font-size:15px;line-height:1.6;margin:0 0 10px}
+.th-card .note:empty{display:none}
+.th-card .m{display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+            color:var(--muted);font-size:12.5px}
+.th-card .m .del{margin-left:auto;cursor:pointer;border:0;background:none;
+                 color:var(--muted);font-size:12.5px;padding:4px}
+.th-card .m .del:hover{color:var(--short)}
+.th-tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px;align-items:center}
+.th-tools input[type=search]{flex:1;min-width:180px;padding:10px 14px;border-radius:99px;
+      border:1px solid var(--line);background:var(--panel);color:var(--ink);font:14px var(--sans)}
+.th-empty{text-align:center;padding:56px 20px;color:var(--muted)}
+.th-empty .big{font-size:34px;margin-bottom:10px}
+/* header actions wrap instead of overflowing once there are four of them */
+.hbtns{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:560px){
+  header.top .wrap{gap:8px}
+  .hbtns{gap:6px;width:100%;justify-content:flex-start}
+  .btn{padding:8px 12px;font-size:13px}
+}
+
+/* calls table */
+.c-chips{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px}
+.c-chips button{padding:7px 13px;min-height:36px;border-radius:99px;cursor:pointer;
+  border:1px solid var(--line);background:var(--panel);color:var(--muted);
+  font:550 13px/1 var(--sans);display:inline-flex;align-items:center;gap:6px}
+.c-chips button.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.c-chips .n{font-size:11px;opacity:.75}
+.c-tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.c-tools input,.c-tools select{padding:9px 13px;border-radius:99px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);font:13.5px var(--sans);min-height:38px}
+.c-tools input{flex:1;min-width:180px}
+.c-count{color:var(--muted);font-size:12.5px;margin:0 0 10px}
+.c-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--panel)}
+.ctab{width:100%;border-collapse:collapse;font-size:14px}
+.ctab th{text-align:left;font:600 11px/1 var(--sans);text-transform:uppercase;
+  letter-spacing:.1em;color:var(--muted);padding:12px 14px;border-bottom:1px solid var(--line);
+  position:sticky;top:0;background:var(--panel);z-index:1}
+.ctab td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.ctab tr:last-child td{border-bottom:0}
+.ctab .cd{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.ctab .cw{font-weight:600;min-width:130px}
+.ctab .cs{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+.ctab .ca{min-width:220px}
+.ctab .ca a{font-weight:600}
+.ctab .cr{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.ctab .cempty{text-align:center;color:var(--muted);padding:34px}
+@media(max-width:640px){
+  .ctab thead{display:none}
+  .ctab,.ctab tbody,.ctab tr,.ctab td{display:block;width:100%}
+  .ctab tr{border-bottom:1px solid var(--line);padding:12px 14px}
+  .ctab tr:last-child{border-bottom:0}
+  .ctab td{border:0;padding:2px 0}
+  .ctab .cd{font-size:12px}
+}
+#th-import{display:none;width:100%;margin:14px 0 0;padding:12px;border-radius:10px;
+      border:1px solid var(--line);background:var(--panel);color:var(--ink);
+      font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;min-height:120px}
+</style><script>window.PLM_SYNC={"url": "https://script.google.com/macros/s/AKfycbx2ObwbqlptbkCgTLSFxxhli-fkEfYknFLGTx3hVSaVK1tsHUgzzV1q_yXkHrfXFyq1zg/exec", "key": "1FbfvC8B6hV8n1eTfvQ5I9khFoWjtiqj"};</script></head><body data-root="" data-canon="2026-12-21.html"><header class="top"><div class="wrap"><span class="brand"><a href="index.html">PodcastLM</a></span><span class="crumb">Monday, 21 December 2026</span><span class="hbtns"><button class="sbtn" type="button">⌕ Search</button><a class="btn" href="weekly.html">◷&nbsp; Weekly</a><a class="btn" href="calls.html">◈&nbsp; Calls</a><a class="btn" href="thoughts.html">✎&nbsp; Thoughts<span class="tbadge" data-n="0"></span></a><a class="btn" href="archive.html">☰&nbsp; Archive</a></span></div></header><div class="layout"><div class="wrap"><div class="hero"><h1>Monday, 21 December 2026</h1><div class="meta"><span class="pill">5 episodes</span>Equities &amp; Trading, Investment Analysis &amp; Factors, Macroeconomics &amp; Strategy</div></div><section id="tl-dr-read-this-first"><h2>TL;DR (read this first)</h2><div class="tldr"><p>Structural sovereign debt deficits running into trillions of dollars are forcing an inevitable clash between protracted central bank tightening and long-term monetary debasement. Natural resource authorities Pierre Lassonde and Rick Rule project that unmanageable U.S. debt loads will eventually break monetary resolve and re-rate gold into an aggressive multi-year bull market, but market strategists Scott Freeman and Professor Campbell Harvey warn that current liquidity contraction and elevated real valuations will punish front-running investors before any easing cycle materialises. Resolution requires either a credit-market fracture that forces premature policy capitulation or prolonged nominal rate discipline that clears excess asset valuations.</p>
+<ul><li>CENTRAL TENSION: Severe sovereign debt-service pressures demanding future monetary easing versus active liquidity contraction and high nominal rates depressing near-term asset pricing.</li><li>TOP THEME: Structural Monetary Debasement vs. Near-Term Policy Restraint — the timing and macro fallout of the eventual Federal Reserve easing pivot.</li><li>DIVERGENT: Long-Term Real Gold Trajectory: Pierre Lassonde and Rick Rule forecast a multi-fold nominal and real surge, while Professor Campbell Harvey projects low or negative real returns over 10 to 20 years due to mean reversion from elevated baseline levels.</li><li>HIGH-CONVICTION TRADE: Physical Gold &amp; Senior Gold Miners — LONG (Pierre Lassonde — Jimmy Connor, Rick Rule — Thoughtful Money).</li><li>CALENDAR: Late-2027 anticipated Federal Reserve policy pivot forced by sovereign debt service costs and political strain.</li></ul></div></section>
+<section id="trade-ideas-positions"><h2>TRADE IDEAS &amp; POSITIONS</h2><div class="cards"><div class="tier">HIGH CONVICTION</div>
+<div class="card"><div class="head"><span class="asset">Physical Gold &amp; Senior Royalty/Mining Producers</span><span class="tag dir-long">LONG</span><span class="who">Pierre Lassonde — Jimmy Connor · Rick Rule — Thoughtful Money</span></div><p><span class="label">why</span>Unprecedented U.S. structural budget deficits running at $2 trillion to $3 trillion per year will erode fiat purchasing power, while established mining equities trade at multi-decade valuation discounts despite strong operating margins.</p><p><span class="label">context</span>Multi-year horizon through 2027; Lassonde focuses on royalty models and heap-leach operators; Rule concentrates core exposure in senior producers (Wheaton Precious Metals, Agnico Eagle, Franco-Nevada).</p><p><span class="label">voices</span>Pierre Lassonde — Jimmy Connor: Targets gold recovering toward $4,000/oz by January and $4,500/oz within one year as structural deficits devalue the dollar. · Rick Rule — Thoughtful Money: Accumulating physical gold and large, high-margin producers discounting $3,500 gold ahead of an eventual policy pivot.</p></div>
+<div class="tier">OPPORTUNISTIC</div>
+<div class="card"><div class="head"><span class="asset">Small-Cap Value Equities (relative to Large Growth)</span><span class="tag dir-long">LONG / OVERWEIGHT</span><span class="who">Larry Swedroe — Excess Returns</span></div><p><span class="label">Larry Swedroe — Excess Returns</span>Systematic factor premiums in small-cap value remain persistent, pervasive, and historically cheap relative to large-cap growth, providing superior risk-adjusted return over market beta.</p><p><span class="label">context</span>Core long-term strategic factor tilt adopted in 1998; held in personal and family portfolios.</p></div>
+<div class="card"><div class="head"><span class="asset">Sparklines Intangible-Factor Funds</span><span class="tag dir-long">LONG / ALLOCATE</span><span class="who">Larry Swedroe — Excess Returns</span></div><p><span class="label">Larry Swedroe — Excess Returns</span>Traditional book-to-market metrics fail to capitalise R&amp;D, human capital, and brand equity, creating value traps; textual analysis and large language models allow capture of an independent intangible-capital factor.</p><p><span class="label">context</span>Added to personal and children&#x27;s investment allocations alongside traditional factor tilts.</p></div>
+<div class="card"><div class="head"><span class="asset">Emerging Market Equities</span><span class="tag dir-long">LONG / OVERWEIGHT</span><span class="who">Larry Swedroe — Excess Returns</span></div><p><span class="label">Larry Swedroe — Excess Returns</span>Relative valuation spreads widened to three standard deviations, offering substantial systematic re-rating potential over the coming cycle.</p><p><span class="label">context</span>Adopted two years ago; long-term allocation.</p></div>
+<div class="card"><div class="head"><span class="asset">Broad Equities</span><span class="tag dir-reduce">REDUCE / UNDERWEIGHT</span><span class="who">Scott Freeman — The Monetary Matters Network</span></div><p><span class="label">Scott Freeman — The Monetary Matters Network</span>The macroeconomic regime flipped decisively risk-off in November due to shrinking G3 liquidity buffers, deteriorating policy leading indicators, and the Federal Reserve hiking into a slowing economy.</p><p><span class="label">context</span>Tactical underweight position across portfolios.</p><p><span class="label">changes if</span>Fed funds less two-year yield spread normalises and turns positive, confirming policy error is fully priced.</p></div>
+<div class="card"><div class="head"><span class="asset">Broad Cryptocurrency Exposure</span><span class="tag dir-reduce">REDUCE</span><span class="who">Scott Freeman — The Monetary Matters Network</span></div><p><span class="label">Scott Freeman — The Monetary Matters Network</span>Tightening macro liquidity drain and central bank balance sheet contraction severely impair speculative, non-yielding risk assets.</p><p><span class="label">context</span>Recommended crypto allocation reduced to zero in early November 2026.</p></div>
+<div class="card"><div class="head"><span class="asset">Long-Term U.S. Treasuries (10-Year and 30-Year UST)</span><span class="tag dir-long">LONG / BUY</span><span class="who">Will Clemente — The Monetary Matters Network</span></div><p><span class="label">Will Clemente — The Monetary Matters Network</span>A significant rollover in real economic growth indicators will create cyclical disinflation, driving yields lower despite the longer-term structural inflation regime.</p><p><span class="label">context</span>Medium-term trade expression.</p></div>
+<div class="card"><div class="head"><span class="asset">Energy, Industrials, Materials, Critical Minerals, and Latin American Equities (Brazil)</span><span class="tag dir-long">LONG</span><span class="who">Will Clemente — The Monetary Matters Network</span></div><p><span class="label">Will Clemente — The Monetary Matters Network</span>Structural unanchored inflation driven by deglobalisation, nearshoring, America First policy dynamics, and persistent capital underinvestment will favour real-economy sectors and resource exporters.</p><p><span class="label">context</span>Long-term structural position.</p></div>
+<div class="card"><div class="head"><span class="asset">Quantum Computing Stocks</span><span class="tag dir-short">SHORT</span><span class="who">Unclear Speaker — The Monetary Matters Network</span></div><p><span class="label">Unclear Speaker — The Monetary Matters Network</span>Excessive speculative premium decoupled from near-term enterprise cash flow generation.</p><p><span class="label">context</span>Held short in personal account and model portfolio.</p></div>
+<div class="tier">WATCHING</div>
+<div class="card"><div class="head"><span class="asset">Uranium Equities</span><span class="tag dir-watching">WATCHING</span><span class="who">Rick Rule — Thoughtful Money</span></div><p><span class="label">Rick Rule — Thoughtful Money</span>Self-inflicted company execution delays, technical restart hurdles at Cameco, and management defections at Kazatomprom have stalled performance; waiting for demonstrated production growth from idled capacity and lower all-in sustaining costs before adding.</p></div>
+<div class="card"><div class="head"><span class="asset">Bitcoin (<strong>BTC</strong>)</span><span class="tag dir-watching">WATCHING</span><span class="who">Ceteris — The Monetary Matters Network</span></div><p><span class="label">Ceteris — The Monetary Matters Network</span>Expecting a drop to the low $40,000s or $30,000s due to macro liquidity drainage and an unresolved cryptographic overhang on roughly 13% of supply containing exposed public keys vulnerable to AI-assisted cracking.</p></div></div></section>
+<section id="divergent-views"><h2>DIVERGENT VIEWS</h2><div class="topic"><div class="t">Long-Term Real Gold Returns and Purchasing Power Protection</div><p>Pierre Lassonde — Jimmy Connor &amp; Rick Rule — Thoughtful Money: Explosive Multi-Year Bull Market Driven by Sovereign Fiat Debasement <strong>Reasoning:</strong> Pierre Lassonde argues that with U.S. federal budget deficits running at $2 trillion and heading toward $3 trillion, the currency will steadily lose purchasing power, driving gold to $4,000/oz by January and $4,500/oz by late 2027. Rick Rule asserts that the dollar will lose 75% of its purchasing power between 2024 and 2034, which will be directly mirrored by a two- to four-fold nominal and real surge in gold prices once the Federal Reserve is politically forced to slash rates by late 2027.</p>
+<p>Professor Campbell Harvey — The MOST Important Thing Podcast: Elevated Starting Real Price Indicates Low or Negative 10- to 20-Year Real Returns <strong>Reasoning:</strong> Campbell Harvey demonstrates that while gold preserves purchasing power over thousands of years, its 15% annualised volatility makes it an unreliable short-term hedge. Because the real, inflation-adjusted price of gold is currently far above its multi-century historical average, classical mean reversion dictates that real returns over the next decade or two will likely be flat to negative, unless structural shifts like central bank reserve diversification and ETF adoption have permanently lifted the equilibrium price baseline.</p></div>
+<div class="topic"><div class="t">Silver Investment Attractiveness within Precious Metals</div><p>Rick Rule — Thoughtful Money: Highly Leveraged High-Beta Asset Poised for an Explosive Romp <strong>Reasoning:</strong> Rick Rule views silver as a deeply undervalued, cyclical vehicle that will dramatically outperform once monetary capitulation triggers a broader resource sector bull market, despite punishing retail investors who mistime its extreme cyclical swings.</p>
+<p>Pierre Lassonde — Jimmy Connor: Unfavourable Long-Term Fundamentals Due to Industrial Substitution <strong>Reasoning:</strong> Pierre Lassonde prefers gold and copper over silver, citing technological shifts in solar panel manufacturing that are aggressively engineering silver out of production processes, structurally capping industrial demand growth.</p></div>
+<div class="topic"><div class="t">Fixed Income Portfolio Allocation in a Deficit Regime</div><p>Will Clemente — The Monetary Matters Network: Long-Term Treasuries Offer Cyclical Upside <strong>Reasoning:</strong> Will Clemente identifies 10-year and 30-year U.S. Treasuries as an attractive long position because real economic growth is slowing rapidly, which will compress nominal yields regardless of longer-term inflation realities.</p>
+<p>Rick Rule — Thoughtful Money: Long-Term Debt Imposes Severe Real Wealth Destruction <strong>Reasoning:</strong> Rick Rule warns that a projected 75% decline in the dollar&#x27;s purchasing power makes holding long-dated fixed income a guaranteed vehicle for capital confiscation, requiring investors to avoid nominal yield instruments in favour of physical commodities, liquidity options, and productive resource equities.</p></div></section>
+<section id="dominant-themes"><h2>DOMINANT THEMES</h2><h3>THEME 1 — Structural Sovereign Solvency vs. Near-Term Liquidity Drain (4 shows)</h3>
+<p>THESIS: Western economies are trapped in a fiscal dominance cycle where unchecked sovereign deficits and escalating debt service require negative real interest rates to avoid systemic insolvency. However, central banks remain constrained by sticky inflation, forcing an interim period of tight monetary policy and balance sheet drainage that threatens speculative assets before inevitable reflation occurs.</p>
+<p>CAMP STRUCTURAL DEBASEMENT (Pierre Lassonde, Rick Rule, Will Clemente) Pierre Lassonde notes that 80% of gold&#x27;s long-term valuation is tied to the dollar, and running $2 trillion to $3 trillion deficits will inevitably force gold past $4,500/oz. Rick Rule projects a 75% loss in U.S. dollar purchasing power over the 2024–2034 decade, stating that political realities will force the Federal Reserve to artificially lower interest rates toward late 2027, igniting an explosive resource bull market. Will Clemente aligns with this secular view, arguing that the long-term regime requires negative real rates to service mountain-sized national debt amid deglobalisation and nearshoring.</p>
+<p>CAMP LIQUIDITY DISCIPLINE (Scott Freeman, Professor Campbell Harvey) Scott Freeman emphasizes that the immediate regime since November is strictly risk-off, marked by a shrinking G3 liquidity buffer and a Federal Reserve tightening policy into deceleration, which mandates zero crypto exposure and reduced equity risk. Professor Campbell Harvey points out that asset valuations across both equities and commodities are stretched, arguing that high real gold prices leave limited room for non-cyclical upside without broad macroeconomic mean reversion.</p>
+<p>KEY TENSION: Whether a breakdown in equity and credit markets forces the Federal Reserve to ease policy before high nominal interest rates cause widespread asset liquidations.</p>
+<h3>THEME 2 — Rethinking Asset Valuation in the Age of Intangibles and AI Disruption (3 shows)</h3>
+<p>THESIS: Technological acceleration—spanning generative AI, quantum computing, and cryptographic validation—is invalidating standard balance-sheet metrics, corporate moats, and traditional safe-haven architectures, requiring investors to systematically price intangible capital and model asymmetric disruption risks.</p>
+<p>CAMP FACTOR MODERNISATION (Larry Swedroe) Larry Swedroe argues that traditional value frameworks reliant on unadjusted book-to-market metrics expose allocators to value traps—companies unable to invest in or adapt to transformative technologies like AI. Swedroe demonstrates that deploying natural language processing and machine learning to quantify intangible capital (patents, R&amp;D, human capital) restores the robustness of the value factor and captures modern corporate moats.</p>
+<p>CAMP STRUCTURAL DISRUPTION (Professor Campbell Harvey, Ceteris) Professor Campbell Harvey highlights four concurrent disruptions—AI, quantum computing, decentralized finance, and biomedical research—that will restructure commerce, predicting AI-driven domestic robotics will permanently erode traditional global supply chains and outsourced trade. Ceteris details an existential technological overhang facing digital assets, demonstrating that advancements in classical computing and AI algorithms place roughly 13% of Bitcoin&#x27;s supply with exposed public keys at risk of theft, requiring painful network hard forks that challenge the immutable store-of-value narrative.</p>
+<p>KEY TENSION: Whether technological advances create durable corporate moats that reward intangible factor allocators or trigger rapid obsolescence that destroys legacy digital and tangible business models.</p></section>
+<section id="guest-briefs"><h2>GUEST BRIEFS</h2><h3>Will Clemente — The Monetary Matters Network</h3>
+<p><strong>Thesis:</strong> The global economy is transitioning into an unanchored inflationary regime driven by fiscal dominance, deglobalisation, and the imperative for negative real interest rates to service U.S. sovereign debt, though a near-term growth slowdown creates tactical bond opportunities.</p>
+<p><strong>Predictions:</strong></p>
+<ul><li>Long-term U.S. Treasuries (10-year and 30-year) will deliver strong cyclical returns as real growth decelerates.</li><li>Energy, industrial commodities, and Latin American equities (specifically Brazil) will outperform over the secular cycle.</li></ul>
+<p><strong>Would change view if:</strong> Not stated.</p>
+<h3>Scott Freeman — The Monetary Matters Network</h3>
+<p><strong>Thesis:</strong> Macroeconomic liquidity conditions turned negative in November 2026 as G3 balance sheets contracted and policy leading indicators rolled over, creating an environment where central banks hike into economic weakness and punish high-beta risk assets.</p>
+<p><strong>Predictions:</strong></p>
+<ul><li>The Federal Reserve will be forced by severe pressure in credit and equity markets to cut interest rates in 2027.</li><li>Risk assets and Bitcoin will not find a durable bottom until the Fed funds less two-year Treasury spread turns positive.</li></ul>
+<p><strong>Would change view if:</strong> The Fed funds minus two-year yield spread normalises and turns decisively positive.</p>
+<h3>Professor Campbell Harvey — The MOST Important Thing Podcast</h3>
+<p><strong>Thesis:</strong> Elevated real asset valuations and simplistic risk metrics misguide investors, as gold is an unreliable short-term inflation hedge that faces mean-reverting headwinds, while transformative technologies fundamentally reshape international trade.</p>
+<p><strong>Predictions:</strong></p>
+<ul><li>Gold will produce low or negative real returns over the next 10 to 20 years due to its historically elevated real starting price.</li><li>Artificial intelligence and low-cost automated robotics will substantially contract global trade by rendering low-wage offshore manufacturing obsolete.</li></ul>
+<p><strong>Would change view if:</strong> Central bank reserve de-dollarisation and structural retail ETF demand permanently establish a higher real price floor for gold.</p>
+<h3>Pierre Lassonde — Jimmy Connor</h3>
+<p><strong>Thesis:</strong> Structural U.S. federal budget deficits running toward $3 trillion will debase the dollar and trigger a substantial upward re-pricing of precious and industrial metals, particularly benefiting low-capital-expenditure, high-optionality mining and royalty companies.</p>
+<p><strong>Predictions:</strong></p>
+<ul><li>The gold price will return closer to $4,000/oz by January 2027.</li><li>The gold price will reach approximately $4,500/oz by December 2027.</li><li>Copper will outperform silver over the next five years due to industrial substitution away from silver in solar manufacturing.</li></ul>
+<p><strong>Would change view if:</strong> Not stated.</p>
+<h3>Rick Rule — Thoughtful Money</h3>
+<p><strong>Thesis:</strong> The U.S. dollar will suffer a 75% loss in purchasing power over the 2024–2034 decade, creating an historic bull market in natural resources once high nominal interest rates give way to a politically forced central bank easing pivot in late 2027.</p>
+<p><strong>Predictions:</strong></p>
+<ul><li>Gold prices will rise two-, three-, or four-fold in nominal terms over the decade ending 2034.</li><li>The Federal Reserve will artificially suppress interest rates toward late 2027 under political and debt-service pressure.</li><li>Crude oil will stage a major, multi-year supply-driven bull market across 2029, 2030, and 2031 due to sustained global underinvestment of $2 billion per day.</li></ul>
+<p><strong>Would change view if:</strong> Not stated.</p>
+<h3>Larry Swedroe — Excess Returns</h3>
+<p><strong>Thesis:</strong> Financial markets are sufficiently efficient that active stock selection fails, requiring investors to capture systematic, academic factor premiums augmented with intangible-capital metrics to avoid technological obsolescence.</p>
+<p><strong>Predictions:</strong></p>
+<ul><li>A diversified multi-factor portfolio (incorporating value, size, momentum, profitability, and intangibles) will continue to deliver higher Sharpe ratios and lower tail risk than a 60/40 market-beta portfolio.</li><li>Unadjusted traditional book-value metrics will increasingly trap capital in melting-ice-cube companies vulnerable to AI and automation.</li></ul>
+<p><strong>Would change view if:</strong> Academic peer-reviewed evidence demonstrates that factor premiums fail to persist across global sectors after accounting for transaction costs.</p>
+<h3>Ceteris — The Monetary Matters Network</h3>
+<p><strong>Thesis:</strong> Digital asset markets face a dual headwind of macro liquidity drainage and existential cryptographic vulnerability, driving market share away from speculative non-cash-flow tokens toward revenue-generating network protocols.</p>
+<p><strong>Predictions:</strong></p>
+<ul><li>Bitcoin will trade down into the low $40,000s and potentially the $30,000 range as the market prices cryptographic risks and macro tightness.</li><li>Approximately 13% of Bitcoin supply with exposed public keys will eventually force a contentious hard fork to freeze coins or face persistent theft via classical computing and AI algorithms.</li></ul>
+<p><strong>Would change view if:</strong> Not stated.</p></section>
+<section id="conviction-scenarios"><h2>CONVICTION &amp; SCENARIOS</h2><p>Scott Freeman — The Monetary Matters Network: Bottoming in Equities and Crypto If the Fed funds rate less the two-year Treasury yield spread returns to zero and turns positive: The market has fully discounted the Federal Reserve policy error, establishing a macro entry point for risk assets and crypto. If the yield spread remains inverted or compressed: Financial conditions remain overly restrictive; maintain zero crypto allocation and equity underweights. Would change view if: The two-year yield moves decisively below the policy rate.</p>
+<p>Rick Rule — Thoughtful Money: Liquidity and Black Swan Shocks If severe U.S. debt-to-GDP levels trigger a 2008-style crisis of confidence: High cash and liquidity balances serve as an option premium to purchase liquidated resource equities at fire-sale valuations. If the Federal Reserve and government yield to political pressure in late 2027: Artificially suppressed interest rates trigger an aggressive sector-wide romp across precious metals and natural resources. Would change view if: Sovereign deficits are balanced through genuine fiscal austerity without currency debasement.</p>
+<p>Professor Campbell Harvey — The MOST Important Thing Podcast: Real Returns on Gold If central bank reserve diversification and retail ETF adoption represent a permanent structural regime shift: The baseline equilibrium real price of gold has moved permanently higher, negating historic mean-reversion models. If historic baseline reversion holds: Gold will deliver low or negative real returns over the next 10 to 20 years. Would change view if: Empirical econometric data proves the real pricing mean has shifted upward.</p></section>
+<section id="tickers-assets"><h2>TICKERS &amp; ASSETS</h2><h3>THESIS TICKERS</h3>
+<ul><li><strong>FNV</strong> (Franco-Nevada) — Pierre Lassonde — Jimmy Connor — Premier royalty business model benefiting from zero-cost price and exploration optionality.</li><li><strong>WPM</strong> (Wheaton Precious Metals) — Rick Rule — Thoughtful Money — High-margin, low-operating-risk royalty structure to express macro resource beta.</li><li><strong>AEM</strong> (Agnico Eagle Mines) — Rick Rule — Thoughtful Money — High-quality senior producer trading at historic valuation discounts relative to gold prices.</li><li><strong>HYPE</strong> (Hyperliquid) — Ceteris — The Monetary Matters Network — Premier revenue-generating decentralized cash-flow protocol outperforming non-yielding tokens.</li><li><strong>OLA</strong> (Orla Mining) — Pierre Lassonde — Jimmy Connor — Capital-efficient heap-leach operator in low-cost jurisdictions.</li><li><strong>EQX</strong> (Equinox Gold) — Rick Rule — Thoughtful Money — Undervalued mid-tier gold producer leveraged to the late-2027 monetary pivot.</li><li><strong>ELD</strong> (Eldorado Gold) — Pierre Lassonde — Jimmy Connor — Producer demonstrating multi-jurisdictional scale and exploration optionality.</li><li><strong>HBM</strong> (Hudbay Minerals) — Pierre Lassonde — Jimmy Connor — Base and precious metals producer with significant copper district leverage.</li><li><strong>GMIN</strong> (G Mining Ventures) — Pierre Lassonde — Jimmy Connor — Execution-focused developer scaling mining assets in tier-1 jurisdictions.</li><li><strong>RGLD</strong> (Royal Gold) — Pierre Lassonde — Jimmy Connor — Established royalty generator providing leveraged exposure to higher nominal metal prices.</li><li><strong>NEM</strong> (Newmont) — Pierre Lassonde — Jimmy Connor — Tier-1 senior producer with massive district-scale land packages.</li></ul>
+<h3>TRADE EXPRESSION</h3>
+<ul><li><strong>GLD</strong> — Macro proxy for gold bullion exposure and safe-haven portfolio hedging — Professor Campbell Harvey — The MOST Important Thing Podcast</li><li><strong>LENS</strong> — Sarmaya Thematics ETF referenced in crypto and technology discussions — Jack Farley — The Monetary Matters Network</li></ul>
+<h3>WATCH LEVELS</h3>
+<ul><li><strong>BTC</strong> (Bitcoin) — Watching for low $40,000s and potential $30,000s entry point — Ceteris — The Monetary Matters Network</li></ul>
+<h3>CONTEXT MENTIONS</h3>
+<ul><li><strong>SP500</strong> — S&amp;P 500 index referenced regarding volatility comparison and factor portfolio performance.</li><li><strong>ETH</strong> (Ethereum) — Smart-contract platform referenced in comparative token performance.</li><li><strong>SOL</strong> (Solana) — High-throughput blockchain referenced in decentralized trading context.</li><li><strong>ZEC</strong> (Zcash) — Privacy asset referenced in cryptographic discussions.</li><li><strong>PUMP</strong> (PumpFun) — Fee-generating protocol referenced regarding crypto revenue capture.</li><li><strong>USD</strong> — U.S. Dollar currency index evaluated against structural fiscal debasement.</li></ul></section>
+<section id="spotlight-pierre-lassonde-how-i-find-bil"><h2>SPOTLIGHT: Pierre Lassonde: How I Find Billion-Dollar Mining Investments</h2><p><strong>Host:</strong> Jimmy Connor <strong>Guest:</strong> Pierre Lassonde, Co-Founder, Franco-Nevada</p>
+<ul><li>Pierre Lassonde outlines the origin of Franco-Nevada&#x27;s royalty business model, detailing the 1986 acquisition of the Goldstrike royalty in Nevada&#x27;s Carlin Trend for $2 million—which consumed the company&#x27;s entire treasury but established a multi-billion-dollar royalty powerhouse.</li><li>Lassonde identifies the two foundational pillars of royalty companies: price optionality, which delivers margin expansion at zero incremental operating cost during commodity rallies, and land optionality, where mine operators conduct unfunded exploration on extensive land packages.</li><li>A proven corporate development framework requires starting with low-capital-expenditure heap-leach operations in Nevada or Mexico, scaling into multi-jurisdictional production, and strictly targeting properties with 5- to 10-million-ounce resource potential.</li><li>Critical evaluation criteria for junior developers include tier-1 geopolitical jurisdictions, access to established infrastructure, and disciplined capital efficiency to avoid fatal equity dilution before reaching commercial production.</li><li>Lassonde maintains that 80% of gold&#x27;s long-term price action tracks the purchasing power of the U.S. dollar, projecting that runaway fiscal deficits will push bullion toward $4,500/oz by late 2027.</li></ul></section>
+<section id="notable-data-figures"><h2>NOTABLE DATA &amp; FIGURES</h2><ul><li>$2 million: Initial purchase price of the Goldstrike royalty acquired by Franco-Nevada in 1986 using its entire corporate treasury — Pierre Lassonde — Jimmy Connor</li><li>80%: Proportion of gold&#x27;s long-term valuation driven directly by the U.S. dollar — Pierre Lassonde — Jimmy Connor</li><li>$2 trillion to $3 trillion: Current and projected annual U.S. federal budget deficits — Pierre Lassonde — Jimmy Connor</li><li>$4,000/oz: Target gold price projection for January 2027 — Pierre Lassonde — Jimmy Connor</li><li>$4,500/oz: Target gold price projection for December 2027 — Pierre Lassonde — Jimmy Connor</li><li>75%: Projected loss of U.S. dollar purchasing power over the 10-year period from 2024 to 2034 — Rick Rule — Thoughtful Money</li><li>$3,500/oz: Gold price currently discounted by publicly traded precious metals equities — Rick Rule — Thoughtful Money</li><li>$2 billion/day: Sustaining capital deferred globally by upstream oil and gas producers, driving a projected 2029–2031 supply deficit — Rick Rule — Thoughtful Money</li><li>500% run-up and 50% drawdown: Typical cyclical pattern in silver that traps emotional retail investors — Rick Rule — Thoughtful Money</li><li>15%: Annualised historical volatility of gold, comparable to the S&amp;P 500 — Professor Campbell Harvey — The MOST Important Thing Podcast</li><li>Negative 700 basis points: Approximate annual drag of rolling put options for portfolio crisis protection — Professor Campbell Harvey — The MOST Important Thing Podcast</li><li>6 out of 9: Equity market drawdowns in which gold delivered positive non-correlated returns — Professor Campbell Harvey — The MOST Important Thing Podcast</li><li>13%: Share of total Bitcoin supply residing in vulnerable legacy UTXOs with exposed public keys — Ceteris — The Monetary Matters Network</li><li>3 standard deviations: Widening of relative valuation spreads for emerging market equities when initiated two years ago — Larry Swedroe — Excess Returns</li><li>50% to 99%: Drawdown magnitude experienced by non-fundamental store-of-value crypto tokens during liquidity contraction — Ceteris — The Monetary Matters Network</li></ul></section>
+<section id="watch-catalysts"><h2>WATCH CATALYSTS</h2><ul><li>January 2027 — Projected short-term target window for gold to approach $4,000/oz — Pierre Lassonde — Jimmy Connor</li><li>Late 2027 — Expected inflection point where the Federal Reserve is politically and economically forced to lower interest rates — Rick Rule — Thoughtful Money</li><li>December 2027 — Target date for gold to reach $4,500/oz — Pierre Lassonde — Jimmy Connor</li><li>2027 Fed Policy Inflection — Credit market distress forcing interest rate cuts — Scott Freeman — The Monetary Matters Network</li><li>Fed funds less two-year Treasury spread crossing zero — Confirmation trigger that Fed policy error has been priced and risk assets can bottom — Scott Freeman — The Monetary Matters Network</li><li>Bitcoin protocol deadline / potential hard fork — Potential community-enforced deadline to freeze or migrate vulnerable exposed public keys — Ceteris — The Monetary Matters Network</li><li>2029–2031 — Structural supply deficit window for crude oil and natural gas driven by sustained capex deferral — Rick Rule — Thoughtful Money</li></ul></section>
+<section id="miscellaneous"><h2>MISCELLANEOUS</h2><ul><li>Traditional GAAP accounting systematically penalises modern companies by expensing intangible investments (R&amp;D, marketing, software, human capital) rather than capitalising them on balance sheets — Larry Swedroe — Excess Returns</li><li>Historical technological waves (railroads, electricity, internet, generative AI) routinely trigger speculative overinvestment that benefits broader society through lower costs while wiping out early equity investors — Larry Swedroe — Excess Returns</li><li>Trend-following and systematic low-volatility equity strategies provide downside crisis protection comparable to put options without incurring negative roll carry, but remain susceptible to policy whipsaws like abrupt tariff shifts — Professor Campbell Harvey — The MOST Important Thing Podcast</li><li>Mathematical risk models that rely purely on squared variance fail because they penalise upside skewness identically to downside drawdown shocks — Professor Campbell Harvey — The MOST Important Thing Podcast</li><li>Advances in artificial intelligence and classical computing architectures can exploit vulnerabilities in elliptic curve cryptography without requiring commercial-grade quantum computers — Ceteris — The Monetary Matters Network</li><li>Uranium mining equity underperformance is fundamentally self-inflicted by corporate execution failures and management turnover rather than structural demand destruction — Rick Rule — Thoughtful Money</li></ul></section>
+<section id="data-quality-note"><h2>DATA QUALITY NOTE</h2><ul><li>Overlapping Guest / Same-Show Repeat: Professor Campbell Harvey appeared on The MOST Important Thing Podcast in today&#x27;s material (&quot;Is Gold Really a Safe HavenRisk AI Investing with Prof Campbell HarveyThe MOST I&quot;, 2026-12-21) and on 2026-12-20 (&quot;Gold Risk the Greatest Technological Revolution in History&quot;). The discussion topics (real gold pricing models, four technological disruptions, options hedging drag) are closely related; synthesis reflects the explicit claims presented in today&#x27;s release.</li><li>Attribution Gaps: The host for The MOST Important Thing Podcast was not identified by name in the summary transcript and is cited as `(speaker unclear)`. Similarly, the short quantum computing equity trade on The Monetary Matters Network was contributed by an unidentified speaker on the Delphi Digital panel and is attributed as `Unclear Speaker — The Monetary Matters Network`.</li><li>Ticker Verifications: <strong>FNV</strong> (Franco-Nevada), <strong>WPM</strong> (Wheaton Precious Metals), <strong>AEM</strong> (Agnico Eagle Mines), and <strong>GLD</strong> (SPDR Gold Shares) match their corporate and asset references. The Sarmaya Thematics ETF was referenced by ticker <strong>LENS</strong>. All digital asset identifiers (<strong>BTC</strong>, <strong>ETH</strong>, <strong>SOL</strong>, <strong>HYPE</strong>, <strong>ZEC</strong>, <strong>PUMP</strong>) correspond directly to their respective blockchain protocols.</li></ul></section>
+<section id="episode-index"><h2>EPISODE INDEX</h2><div class="eplist"><a class="epc" href="ep/2026-12-21/jimmy-connor-pierre-lassonde-how-i-find-.html"><span class="es">Jimmy Connor</span><div class="et">Pierre Lassonde How I Find Billion-Dollar Mining Investments</div><div class="em">Host: Jimmy Connor · Guest: Pierre Lassonde, Co-Founder of Franco-Nevada</div></a><a class="epc" href="ep/2026-12-21/excess-returns-he-wrote-the-test-every-i.html"><span class="es">Excess Returns</span><div class="et">He Wrote the Test Every Investing Edge Must Pass The Newest Drives Todays Great</div><div class="em">Host: Kai Wu, Matt Zeigler, Jack Forehand, Justin Carbonneau, Brett Kachuba · Guest: Larry Swedroe, investor, researcher, educator, former head of research at Buckingham (until 2024), author (Larry&#x27;s Substack, Morningstar, Financial Advisor, Alpha Architect, and 18 books including &#x27;Your Complete Guide to Factor-Based Investing&#x27; and &#x27;Think, Act, and Invest Like Buffett&#x27;)</div></a><a class="epc" href="ep/2026-12-21/adam-taggart-thoughtful-money-the-dollar.html"><span class="es">Adam Taggart Thoughtful Money</span><div class="et">The Dollar Will Lose 75 Of Its Purchasing Power By 2034 Rick Rule</div><div class="em">Host: Adam Taggart · Guest: Rick Rule, Natural Resources Investor</div></a><a class="epc" href="ep/2026-12-21/the-most-important-thing-podcast-is-gold.html"><span class="es">The MOST Important Thing Podcast</span><div class="et">Is Gold Really a Safe HavenRisk AI Investing with Prof Campbell HarveyThe MOST I</div><div class="em">Host: (speaker unclear) · Guest: Professor Campbell Harvey, Professor of Finance at Fuqua School of Business at Duke University, research associate at the National Bureau of Economic Research, and investment strategy advisor to Man Group</div></a><a class="epc" href="ep/2026-12-21/the-monetary-matters-network-bitcoins-fi.html"><span class="es">The Monetary Matters Network</span><div class="et">Bitcoins Final Boss AI Quantum and the Freeze Debate Delphi Digital Team on Cryp</div><div class="em">Host: Jack Farley · Guest: Scott Freeman (Co-Founder, Delphi Digital), Will Clemente (Market Strategist, Delphi Digital), and Ceteris (Head of Research, Delphi Digital)</div></a></div></section><div class="note"><strong>How this page was made.</strong> Automatically generated from public podcast transcripts by a language model, and published without human review. Speaker attributions are inferred, not labelled — the transcripts carry no speaker tags. Measured against hand-checked ground truth, roughly 6% of calls are attributed to the wrong person, names are sometimes garbled, and about 1 quote in 1,400 does not appear in the source at all. Coverage is partial: dense episodes lose about a third of what was said. Nothing here is investment advice, and no one named on this page has reviewed or endorsed what is attributed to them. Treat every line as a pointer back to the original episode, not as a record of what someone said. Corrections: <a href="https://github.com/joeedessa/podcast-digest/issues">open an issue</a>.</div><footer>Built 2026-12-21 · <a href="archive.html">All days</a></footer></div><aside class="rail"><div class="rt">On this page</div><a href="#tl-dr-read-this-first">TL;DR (read this first)</a><a href="#trade-ideas-positions">TRADE IDEAS &amp; POSITIONS</a><a href="#divergent-views">DIVERGENT VIEWS</a><a href="#dominant-themes">DOMINANT THEMES</a><a href="#guest-briefs">GUEST BRIEFS</a><a href="#conviction-scenarios">CONVICTION &amp; SCENARIOS</a><a href="#tickers-assets">TICKERS &amp; ASSETS</a><a href="#spotlight-pierre-lassonde-how-i-find-bil">★ Pierre Lassonde: How I…</a><a href="#notable-data-figures">NOTABLE DATA &amp; FIGURES</a><a href="#watch-catalysts">WATCH CATALYSTS</a><a href="#miscellaneous">MISCELLANEOUS</a><a href="#data-quality-note">DATA QUALITY NOTE</a><a href="#episode-index">EPISODE INDEX</a></aside></div><div class="drawer-bg"></div><nav class="drawer"><div class="rt">On this page</div><a href="#tl-dr-read-this-first">TL;DR (read this first)</a><a href="#trade-ideas-positions">TRADE IDEAS &amp; POSITIONS</a><a href="#divergent-views">DIVERGENT VIEWS</a><a href="#dominant-themes">DOMINANT THEMES</a><a href="#guest-briefs">GUEST BRIEFS</a><a href="#conviction-scenarios">CONVICTION &amp; SCENARIOS</a><a href="#tickers-assets">TICKERS &amp; ASSETS</a><a href="#spotlight-pierre-lassonde-how-i-find-bil">★ Pierre Lassonde: How I…</a><a href="#notable-data-figures">NOTABLE DATA &amp; FIGURES</a><a href="#watch-catalysts">WATCH CATALYSTS</a><a href="#miscellaneous">MISCELLANEOUS</a><a href="#data-quality-note">DATA QUALITY NOTE</a><a href="#episode-index">EPISODE INDEX</a></nav><button id="fab-toc" class="fab" type="button" aria-label="Outline">☰</button><a id="fab-top" class="fab" aria-label="Back to top">↑</a><div class="search-bg"></div><div class="search-box"><input type="search" placeholder="Search digests and episodes…" aria-label="Search"><div class="search-res"></div></div><button class="tpill" type="button">✎ Save as thought</button><div class="tcomp-bg"></div><div class="tcomp"><div class="th">✎ New thought<span class="x" role="button" aria-label="Close">×</span></div><blockquote></blockquote><textarea placeholder="What do you make of it? (optional)"></textarea><div class="tf"><span class="src"></span><button class="tbtn cancel" type="button">Cancel</button><button class="tbtn primary save" type="button">Save</button></div></div><div class="toast"></div><script>
+(function(){
+var qs=function(x){return document.querySelector(x)},qa=function(x){return [].slice.call(document.querySelectorAll(x))};
+var top=qs('#fab-top');
+if(top){addEventListener('scroll',function(){top.classList.toggle('show',scrollY>600)},{passive:true});
+        top.onclick=function(){scrollTo({top:0,behavior:'smooth'})};}
+var toc=qs('#fab-toc');
+if(toc){toc.classList.add('show');
+        addEventListener('scroll',function(){toc.classList.toggle('show',true)},{passive:true});}
+function closeDrawer(){document.body.classList.remove('drawer-open')}
+if(toc){toc.onclick=function(){document.body.classList.add('drawer-open')};
+        qs('.drawer-bg').onclick=closeDrawer;
+        qa('.drawer a').forEach(function(a){a.addEventListener('click',closeDrawer)});}
+var links=qa('.rail a, .drawer a');
+if(links.length){
+  var map={};links.forEach(function(a){var id=a.getAttribute('href').slice(1);(map[id]=map[id]||[]).push(a)});
+  var cur=null;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){
+      if(cur&&map[cur])map[cur].forEach(function(a){a.classList.remove('on')});
+      cur=e.target.id;
+      if(map[cur])map[cur].forEach(function(a){a.classList.add('on')});
+    }});
+  },{rootMargin:'-10% 0px -80% 0px'});
+  qa('section[id]').forEach(function(x){io.observe(x)});
+}
+var ROOT=document.body.getAttribute('data-root')||'';
+var idx=null,inp=qs('.search-box input'),res=qs('.search-res');
+function openS(){document.body.classList.add('search-open');inp.focus();
+  if(!idx){fetch(ROOT+'search-index.json').then(function(r){return r.json()})
+    .then(function(j){idx=j;run()}).catch(function(){res.innerHTML='<div class=empty>index unavailable</div>'});}}
+function closeS(){document.body.classList.remove('search-open')}
+function run(){
+  if(!idx)return;
+  var q=inp.value.trim().toLowerCase();
+  var hits=!q?idx.slice(0,20):idx.filter(function(e){
+    return (e.t+' '+e.s+' '+e.d).toLowerCase().indexOf(q)>=0}).slice(0,30);
+  res.innerHTML=hits.length?hits.map(function(e){
+    return '<a href="'+ROOT+e.u+'"><div class=st>'+e.t+'</div><div class=ss>'+e.d+' · '+e.s+'</div></a>';
+  }).join(''):'<div class=empty>no matches</div>';}
+if(inp){inp.addEventListener('input',run);
+  qs('.sbtn').onclick=openS;qs('.search-bg').onclick=closeS;
+  addEventListener('keydown',function(e){
+    if(e.key==='/'&&!document.body.classList.contains('search-open')&&
+       document.activeElement.tagName!=='INPUT'){e.preventDefault();openS();}
+    if(e.key==='Escape'){closeS();closeDrawer();}});}
+})();
+
+(function(){
+/* ── thoughts ───────────────────────────────────────────────────────────
+   Select text on any page -> a pill offers to keep it, with a note. Stored
+   in localStorage under one key, so it is private to this browser and
+   survives the nightly rebuild (the store is keyed to the origin, not to
+   the page). Cross-device is deliberately export/import rather than an
+   account: the site is static and has nowhere to put a server. */
+var KEY='plm_thoughts', MIN=12, SYNC=window.PLM_SYNC||null;
+var qs=function(x){return document.querySelector(x)};
+function load(){try{var j=JSON.parse(localStorage.getItem(KEY)||'{}');
+                    return Array.isArray(j.items)?j.items:[]}catch(e){return []}}
+function put(items){try{localStorage.setItem(KEY,JSON.stringify({v:1,items:items}));return 1}
+                    catch(e){return 0}}
+function badge(){var b=qs('.tbadge');if(!b)return;var n=load().length;
+                 b.textContent=n?n:'';b.setAttribute('data-n',n)}
+var toastEl=qs('.toast'),toastT;
+function toast(m){if(!toastEl)return;toastEl.textContent=m;toastEl.classList.add('show');
+  clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('show')},2200)}
+/* ── sync ────────────────────────────────────────────────────────────────
+   When an endpoint is configured the browser copy becomes a cache rather
+   than the record: every page pulls the shared set on load and pushes what
+   it has that the server does not. Everything degrades to local-only if the
+   network or the endpoint is unavailable — a thought is never lost because
+   sync failed, it just has not travelled yet. Deletes are tombstoned server
+   side so they propagate instead of resurrecting from another device. */
+function post(payload,cb){
+  if(!SYNC)return cb&&cb(0);
+  payload.k=SYNC.key;
+  /* text/plain keeps this a "simple request": Apps Script cannot answer the
+     CORS preflight that application/json would trigger. */
+  fetch(SYNC.url,{method:'POST',mode:'cors',redirect:'follow',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify(payload)})
+    .then(function(r){return r.json()}).then(function(j){cb&&cb(!j.error)})
+    .catch(function(){cb&&cb(0)});
+}
+function pull(cb){
+  if(!SYNC)return cb&&cb(null);
+  fetch(SYNC.url+'?k='+encodeURIComponent(SYNC.key)+'&_='+Date.now(),
+        {mode:'cors',redirect:'follow'})
+    .then(function(r){return r.json()})
+    .then(function(j){cb&&cb(j&&j.items?j.items:null)})
+    .catch(function(){cb&&cb(null)});
+}
+function merge(remote){
+  /* union by id, newest timestamp wins; anything local the server has not
+     seen is pushed up so a thought written offline still arrives. */
+  var local=load(),seen={},out=[];
+  remote.forEach(function(i){seen[i.id]=i});
+  var missing=local.filter(function(i){return !seen[i.id]});
+  local.forEach(function(i){
+    var r=seen[i.id];
+    if(!r||(i.ts||0)>(r.ts||0))seen[i.id]=i;
+  });
+  for(var k in seen)out.push(seen[k]);
+  out.sort(function(a,b){return (b.ts||0)-(a.ts||0)});
+  put(out);badge();
+  if(missing.length)post({action:'save',items:missing});
+  return out;
+}
+function sync(cb){
+  pull(function(remote){
+    if(remote)merge(remote);
+    cb&&cb(!!remote);
+  });
+}
+window.plmThoughts={load:load,put:put,toast:toast,badge:badge,
+                    sync:sync,post:post,enabled:!!SYNC};
+
+/* index.html is a copy of the newest digest, so its own address points at
+   whatever is newest — a thought saved there must record the dated page. */
+function permalink(){
+  var b=document.body,c=b.getAttribute('data-canon');
+  if(!c)return location.href.split('#')[0];
+  try{return new URL((b.getAttribute('data-root')||'')+c,location.href).href}
+  catch(e){return location.href.split('#')[0]}
+}
+var pill=qs('.tpill'),comp=qs('.tcomp'),pending=null;
+if(pill&&comp){
+  var ta=comp.querySelector('textarea'),quoteEl=comp.querySelector('blockquote'),
+      srcEl=comp.querySelector('.src');
+  /* asked per selection, not cached at load: a touchscreen laptop can switch
+     between pointer types, and the answer decides which side of the selection
+     the pill goes on. */
+  function coarse(){return matchMedia('(pointer:coarse)').matches}
+
+  function sectionOf(node){
+    var el=node&&node.nodeType===1?node:(node&&node.parentElement);
+    if(!el||!el.closest)return '';
+    if(el.closest('.tcomp,header.top,.rail,.drawer,.search-box'))return null; /* not content */
+    var sec=el.closest('section[id]');
+    if(sec){var h=sec.querySelector('h2,h3');if(h)return h.textContent.trim()}
+    return '';
+  }
+  function hide(){pill.classList.remove('show')}
+  function onSelect(){
+    var s=getSelection();
+    if(!s||s.isCollapsed||!s.rangeCount)return hide();
+    var txt=s.toString().replace(/\s+/g,' ').trim();
+    if(txt.length<MIN)return hide();
+    var r=s.getRangeAt(0), sec=sectionOf(r.startContainer);
+    if(sec===null)return hide();                      /* selection in chrome, not prose */
+    var rect=r.getBoundingClientRect();
+    if(!rect.width&&!rect.height)return hide();
+    pending={q:txt,s:sec};
+    pill.classList.add('show');
+    var pw=pill.offsetWidth,ph=pill.offsetHeight,
+        x=rect.left+rect.width/2+scrollX,
+        /* on touch devices the OS callout sits above the selection, so go below */
+        y=coarse()?(rect.bottom+scrollY+14):(rect.top+scrollY-ph-10);
+    x=Math.max(8+pw/2,Math.min(x,innerWidth-8-pw/2));
+    if(y<scrollY+4)y=rect.bottom+scrollY+12;
+    pill.style.left=(x-pw/2)+'px';pill.style.top=y+'px';
+  }
+  document.addEventListener('mouseup',function(){setTimeout(onSelect,10)});
+  document.addEventListener('touchend',function(){setTimeout(onSelect,260)});
+  document.addEventListener('selectionchange',function(){
+    var s=getSelection();if(!s||s.isCollapsed)hide()});
+  addEventListener('scroll',function(){if(pill.classList.contains('show'))hide()},{passive:true});
+
+  /* keep the selection alive when the pill is tapped */
+  pill.addEventListener('pointerdown',function(e){e.preventDefault()});
+  pill.addEventListener('click',function(){
+    if(!pending)return;
+    quoteEl.textContent=pending.q;
+    srcEl.textContent=(pending.s?pending.s+' · ':'')+document.title.replace(/^PodcastLM — /,'');
+    ta.value='';hide();document.body.classList.add('tcomp-open');
+    setTimeout(function(){ta.focus()},60);
+  });
+  function close(){document.body.classList.remove('tcomp-open');
+                   var s=getSelection();if(s)s.removeAllRanges()}
+  comp.querySelector('.x').onclick=close;
+  qs('.tcomp-bg').onclick=close;
+  comp.querySelector('.cancel').onclick=close;
+  comp.querySelector('.save').onclick=function(){
+    if(!pending)return close();
+    var items=load(),rec={id:'t'+Date.now()+Math.random().toString(36).slice(2,6),
+      q:pending.q,n:ta.value.trim(),s:pending.s||'',
+      t:document.title.replace(/^PodcastLM — /,''),u:permalink(),ts:Date.now()};
+    items.unshift(rec);
+    var ok=put(items);
+    toast(ok?(SYNC?'Saved · syncing…':'Saved to Thoughts')
+            :'Could not save — storage is full');
+    if(ok&&SYNC)post({action:'save',items:[rec]},function(sent){
+      if(sent)toast('Saved to all your devices');
+      else toast('Saved here — will sync when reachable');
+    });
+    badge();close();mark();
+  };
+  addEventListener('keydown',function(e){
+    if(e.key==='Escape')close();
+    if((e.metaKey||e.ctrlKey)&&e.key==='Enter'&&document.body.classList.contains('tcomp-open'))
+      comp.querySelector('.save').click();
+  });
+
+  /* re-mark passages saved from THIS page. Only when the quote sits inside a
+     single text node — spanning elements would mean rewriting markup, and a
+     highlight is never worth corrupting the page it decorates. */
+  function mark(){
+    var here=permalink(),
+        want=load().filter(function(i){return i.u===here}).map(function(i){return i.q});
+    if(!want.length)return;
+    var w=document.createTreeWalker(qs('.layout')||document.body,NodeFilter.SHOW_TEXT),
+        nodes=[],n;
+    while((n=w.nextNode()))if(n.nodeValue.trim().length>MIN&&
+        !(n.parentElement&&n.parentElement.closest('mark.tmark,script,style')))nodes.push(n);
+    want.forEach(function(q){
+      for(var i=0;i<nodes.length;i++){
+        var idx=nodes[i].nodeValue.indexOf(q);
+        if(idx<0)continue;
+        var r=document.createRange();
+        r.setStart(nodes[i],idx);r.setEnd(nodes[i],idx+q.length);
+        var m=document.createElement('mark');m.className='tmark';
+        try{r.surroundContents(m)}catch(e){}
+        return;
+      }
+    });
+  }
+  mark();
+}
+badge();
+/* pull on every page so a thought saved on the phone shows up marked on the
+   laptop; re-mark afterwards in case the pull brought new ones for this page */
+if(SYNC)sync(function(){badge();if(pill&&comp)mark();});
+})();
+</script></body></html>
