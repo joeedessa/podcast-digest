@@ -1,0 +1,656 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#14150f"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="apple-touch-icon" href="apple-touch-icon.png"><title>PodcastLM — Friday, 1 January 2027</title><style>
+:root{
+  --bg:#fbfbfa; --panel:#fff; --ink:#1a1a18; --muted:#6b6b66; --line:#e6e4df;
+  --accent:#b4552d; --accent-soft:#fdf3ee;
+  --long:#1a7340; --short:#c0392b; --watch:#2563a8; --reduce:#b8730f;
+  --radius:10px;
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#14150f; --panel:#1c1d16; --ink:#eceade; --muted:#a3a094;
+         --line:#2f3126; --accent:#e08a5f; --accent-soft:#241a13;
+         --long:#5cc98a; --short:#ef7d6e; --watch:#7db3e8; --reduce:#e0a44a; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+     line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px 96px}
+
+/* masthead */
+header.top{border-bottom:1px solid var(--line);background:var(--panel);
+           position:sticky;top:0;z-index:20;backdrop-filter:saturate(1.4) blur(6px)}
+header.top .wrap{padding-top:14px;padding-bottom:14px;display:flex;
+                 align-items:baseline;gap:14px;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-.01em}
+.brand a{color:inherit}
+.crumb{color:var(--muted);font-size:13px}
+.crumb a{color:var(--muted)}
+/* header action — sits right, stays a 44px tap target on a phone */
+.btn{display:inline-flex;align-items:center;gap:2px;
+     padding:9px 15px;min-height:38px;border:1px solid var(--line);
+     border-radius:99px;background:var(--bg);color:var(--ink);
+     font-size:13.5px;font-weight:550;white-space:nowrap;line-height:1}
+.btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.btn:active{transform:translateY(1px)}
+
+/* hero */
+.hero{padding:44px 0 26px}
+.hero h1{font-family:var(--serif);font-size:clamp(30px,5vw,42px);line-height:1.12;
+         margin:0 0 10px;letter-spacing:-.02em;font-weight:600}
+.hero .meta{color:var(--muted);font-size:14px}
+.pill{display:inline-block;padding:2px 9px;border:1px solid var(--line);
+      border-radius:99px;font-size:12px;color:var(--muted);margin-right:6px}
+
+/* sections */
+section{padding:28px 0 4px;border-top:1px solid var(--line)}
+section:first-of-type{border-top:none}
+h2{font-family:var(--serif);font-size:13px;font-weight:700;text-transform:uppercase;
+   letter-spacing:.14em;color:var(--accent);margin:0 0 16px}
+h3{font-family:var(--serif);font-size:21px;font-weight:600;margin:28px 0 8px;
+   letter-spacing:-.01em}
+p{margin:0 0 13px}
+ul{margin:0 0 14px;padding-left:20px}
+li{margin:5px 0}
+strong{font-weight:650}
+.tag{font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+
+/* TL;DR */
+.tldr{background:var(--accent-soft);border:1px solid var(--line);
+      border-left:3px solid var(--accent);border-radius:var(--radius);
+      padding:18px 20px;margin-bottom:6px}
+.tldr p:last-child,.tldr ul:last-child{margin-bottom:0}
+.tldr ul{list-style:none;padding-left:0}
+.tldr li{padding-left:15px;position:relative}
+.tldr li::before{content:'—';position:absolute;left:0;color:var(--accent)}
+
+/* trade cards */
+.cards{display:grid;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+      padding:15px 17px}
+.card .head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:7px}
+.card .asset{font-family:var(--serif);font-size:18px;font-weight:600}
+.card .who{color:var(--muted);font-size:13px}
+.card p{margin:6px 0 0;font-size:14.5px}
+.card .label{color:var(--muted);font-size:11px;text-transform:uppercase;
+             letter-spacing:.08em;margin-right:5px}
+.dir-long{color:var(--long)} .dir-short{color:var(--short)}
+.dir-avoid{color:var(--short)} .dir-reduce{color:var(--reduce)}
+.dir-watching{color:var(--watch)} .dir-other{color:var(--muted)}
+.tier{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);
+      margin:22px 0 10px;padding-bottom:5px;border-bottom:1px dashed var(--line)}
+
+/* topics */
+.topic{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--muted);
+       border-radius:var(--radius);padding:15px 17px;margin:12px 0}
+.topic .t{font-weight:650;margin-bottom:9px}
+
+/* index */
+.days{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:9px}
+.days a{display:flex;justify-content:space-between;align-items:center;gap:14px;
+        background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+        padding:14px 17px;color:inherit}
+.days a:hover{border-color:var(--accent);text-decoration:none}
+.days .d{font-family:var(--serif);font-size:17px;font-weight:600}
+.days .s{color:var(--muted);font-size:13px;text-align:right}
+
+
+/* right-side outline rail (desktop) */
+.layout{display:block}
+@media(min-width:1150px){
+  .layout{display:grid;grid-template-columns:minmax(0,820px) 220px;gap:44px;
+          max-width:1120px;margin:0 auto;padding:0 20px}
+  .layout>.wrap{max-width:none;padding:0}
+  .layout .rail{display:block}
+}
+.rail{display:none;position:sticky;top:76px;align-self:start;max-height:calc(100vh - 100px);
+      overflow-y:auto;padding:8px 0 24px;font-size:12.5px}
+.rail .rt{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);
+          margin-bottom:10px}
+.rail a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--line);
+        line-height:1.4}
+.rail a:hover{color:var(--accent);text-decoration:none}
+.rail a.on{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+
+/* floating buttons */
+.fab{position:fixed;right:16px;z-index:40;display:flex;align-items:center;justify-content:center;
+     width:44px;height:44px;border-radius:50%;background:var(--panel);color:var(--ink);
+     border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:18px;
+     cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.fab.show{opacity:1;pointer-events:auto}
+.fab:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+#fab-top{bottom:18px}
+#fab-toc{bottom:72px}
+@media(min-width:1150px){#fab-toc{display:none}}
+
+/* outline drawer (mobile) */
+.drawer-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;opacity:0;
+           pointer-events:none;transition:opacity .2s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(320px,85vw);background:var(--panel);
+        z-index:61;transform:translateX(105%);transition:transform .22s ease;
+        padding:20px 18px;overflow-y:auto;border-left:1px solid var(--line)}
+body.drawer-open .drawer{transform:none}
+body.drawer-open .drawer-bg{opacity:1;pointer-events:auto}
+.drawer .rt{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);
+            margin:2px 0 12px}
+.drawer a{display:block;padding:9px 10px;border-radius:8px;color:var(--ink);font-size:14.5px}
+.drawer a:hover{background:var(--accent-soft);text-decoration:none}
+.drawer a.on{color:var(--accent);font-weight:600}
+
+/* search */
+.sbtn{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;min-height:36px;
+      border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--muted);
+      font-size:13px;cursor:pointer;white-space:nowrap}
+.sbtn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.search-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:70;opacity:0;
+           pointer-events:none;transition:opacity .15s}
+.search-box{position:fixed;top:min(12vh,110px);left:50%;transform:translateX(-50%) scale(.98);
+            width:min(620px,92vw);background:var(--panel);border:1px solid var(--line);
+            border-radius:14px;z-index:71;opacity:0;pointer-events:none;transition:all .15s;
+            box-shadow:0 18px 60px rgba(0,0,0,.35);overflow:hidden}
+body.search-open .search-bg{opacity:1;pointer-events:auto}
+body.search-open .search-box{opacity:1;pointer-events:auto;transform:translateX(-50%) scale(1)}
+.search-box input{width:100%;border:0;outline:0;background:transparent;color:var(--ink);
+                  font-size:17px;padding:17px 19px;border-bottom:1px solid var(--line);
+                  font-family:var(--sans)}
+.search-res{max-height:52vh;overflow-y:auto;padding:8px}
+.search-res a{display:block;padding:10px 12px;border-radius:9px;color:var(--ink)}
+.search-res a:hover,.search-res a.sel{background:var(--accent-soft);text-decoration:none}
+.search-res .st{font-weight:600;font-size:14.5px}
+.search-res .ss{color:var(--muted);font-size:12.5px;margin-top:1px}
+.search-res .empty{padding:16px;color:var(--muted);font-size:14px;text-align:center}
+
+/* episode cards inside a digest's episode index */
+.eplist{display:grid;gap:10px}
+.eplist a.epc{display:block;background:var(--panel);border:1px solid var(--line);
+              border-radius:var(--radius);padding:13px 16px;color:inherit}
+.eplist a.epc:hover{border-color:var(--accent);text-decoration:none}
+.eplist .epc .es{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.eplist .epc .et{font-family:var(--serif);font-size:16.5px;font-weight:600;margin:2px 0 3px}
+.eplist .epc .em{color:var(--muted);font-size:13px}
+.eplist div.epc{background:var(--panel);border:1px solid var(--line);opacity:.75;
+                border-radius:var(--radius);padding:13px 16px}
+
+/* episode page */
+blockquote.q{margin:14px 0;padding:13px 17px;background:var(--panel);border-left:3px solid var(--accent);
+             border-radius:var(--radius);font-family:var(--serif);font-size:16px;font-style:italic}
+blockquote.q .qw{display:block;margin-top:7px;font-family:var(--sans);font-size:12.5px;
+                 font-style:normal;color:var(--muted)}
+.verdict{background:var(--accent-soft);border:1px solid var(--line);border-left:3px solid var(--accent);
+         border-radius:var(--radius);padding:15px 18px;font-family:var(--serif);font-size:16.5px}
+.ivrow{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);
+       font-size:14.5px;flex-wrap:wrap}
+.ivrow:last-child{border-bottom:0}
+.ivrow .who{font-weight:600;min-width:130px}
+.ivrow .what{color:var(--ink)}
+
+footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);
+       color:var(--muted);font-size:12.5px}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+      padding:12px 15px;font-size:12.5px;color:var(--muted);margin-top:20px}
+@media(max-width:600px){
+  .hero{padding:30px 0 20px}
+  nav.toc{position:static}
+  .card .head{gap:6px}
+}
+
+/* ── thoughts: highlight-to-save journaling ─────────────────────────────
+   Everything here is device-local (localStorage). No account, no backend,
+   nothing leaves the browser — which is also why the Thoughts page carries
+   an export: localStorage does not sync between a phone and a laptop. */
+.tpill{position:absolute;z-index:90;display:none;align-items:center;gap:6px;
+       padding:9px 14px;min-height:40px;border-radius:99px;border:1px solid var(--line);
+       background:var(--panel);color:var(--ink);font:550 13.5px/1 var(--sans);
+       box-shadow:0 6px 22px rgba(0,0,0,.18);cursor:pointer;white-space:nowrap}
+.tpill.show{display:inline-flex}
+.tpill:active{transform:translateY(1px)}
+.tcomp-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;opacity:0;
+          pointer-events:none;transition:opacity .16s}
+.tcomp{position:fixed;z-index:101;left:50%;transform:translateX(-50%) scale(.98);
+       top:min(9vh,80px);width:min(640px,94vw);background:var(--panel);
+       border:1px solid var(--line);border-radius:14px;opacity:0;pointer-events:none;
+       box-shadow:0 20px 60px rgba(0,0,0,.34);transition:opacity .16s,transform .16s;
+       overflow:hidden}
+body.tcomp-open .tcomp-bg{opacity:1;pointer-events:auto}
+body.tcomp-open .tcomp{opacity:1;pointer-events:auto;transform:translateX(-50%) scale(1)}
+.tcomp .th{padding:14px 18px;border-bottom:1px solid var(--line);
+           font:600 14px/1.3 var(--sans);display:flex;align-items:center;gap:8px}
+.tcomp .th .x{margin-left:auto;cursor:pointer;color:var(--muted);font-size:20px;
+              line-height:1;padding:2px 6px}
+.tcomp blockquote{margin:0;padding:14px 18px;border-left:3px solid var(--accent);
+       background:var(--accent-soft);font-family:var(--serif);font-size:15.5px;
+       line-height:1.55;max-height:31vh;overflow-y:auto}
+.tcomp textarea{width:100%;border:0;outline:0;background:transparent;color:var(--ink);
+       font:15px/1.6 var(--sans);padding:14px 18px;min-height:104px;resize:vertical}
+.tcomp .tf{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--line);
+           align-items:center;flex-wrap:wrap}
+.tcomp .src{color:var(--muted);font-size:12.5px;margin-right:auto;
+            overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:52%}
+.tbtn{padding:9px 16px;min-height:38px;border-radius:99px;border:1px solid var(--line);
+      background:var(--bg);color:var(--ink);font:550 13.5px/1 var(--sans);cursor:pointer}
+.tbtn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.tbtn:active{transform:translateY(1px)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(12px);
+       background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:99px;
+       font:550 13.5px/1 var(--sans);z-index:120;opacity:0;pointer-events:none;
+       transition:opacity .2s,transform .2s;box-shadow:0 8px 26px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.tbadge{display:inline-block;min-width:17px;padding:0 5px;margin-left:5px;
+        border-radius:99px;background:var(--accent);color:#fff;
+        font:600 11px/17px var(--sans);text-align:center;vertical-align:middle}
+.tbadge:empty,.tbadge[data-n="0"]{display:none}
+/* saved passages keep a mark on the page they came from */
+mark.tmark{background:var(--accent-soft);color:inherit;
+           box-shadow:inset 0 -2px 0 var(--accent);border-radius:2px}
+
+/* thoughts page */
+.th-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+         padding:16px 18px;margin:0 0 14px}
+.th-card blockquote{margin:0 0 10px;padding-left:13px;border-left:3px solid var(--accent);
+         font-family:var(--serif);font-size:15.5px;line-height:1.55;color:var(--ink)}
+.th-card .note{white-space:pre-wrap;font-size:15px;line-height:1.6;margin:0 0 10px}
+.th-card .note:empty{display:none}
+.th-card .m{display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+            color:var(--muted);font-size:12.5px}
+.th-card .m .del{margin-left:auto;cursor:pointer;border:0;background:none;
+                 color:var(--muted);font-size:12.5px;padding:4px}
+.th-card .m .del:hover{color:var(--short)}
+.th-tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px;align-items:center}
+.th-tools input[type=search]{flex:1;min-width:180px;padding:10px 14px;border-radius:99px;
+      border:1px solid var(--line);background:var(--panel);color:var(--ink);font:14px var(--sans)}
+.th-empty{text-align:center;padding:56px 20px;color:var(--muted)}
+.th-empty .big{font-size:34px;margin-bottom:10px}
+/* header actions wrap instead of overflowing once there are four of them */
+.hbtns{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:560px){
+  header.top .wrap{gap:8px}
+  .hbtns{gap:6px;width:100%;justify-content:flex-start}
+  .btn{padding:8px 12px;font-size:13px}
+}
+
+/* calls table */
+.c-chips{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px}
+.c-chips button{padding:7px 13px;min-height:36px;border-radius:99px;cursor:pointer;
+  border:1px solid var(--line);background:var(--panel);color:var(--muted);
+  font:550 13px/1 var(--sans);display:inline-flex;align-items:center;gap:6px}
+.c-chips button.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.c-chips .n{font-size:11px;opacity:.75}
+.c-tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.c-tools input,.c-tools select{padding:9px 13px;border-radius:99px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);font:13.5px var(--sans);min-height:38px}
+.c-tools input{flex:1;min-width:180px}
+.c-count{color:var(--muted);font-size:12.5px;margin:0 0 10px}
+.c-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--panel)}
+.ctab{width:100%;border-collapse:collapse;font-size:14px}
+.ctab th{text-align:left;font:600 11px/1 var(--sans);text-transform:uppercase;
+  letter-spacing:.1em;color:var(--muted);padding:12px 14px;border-bottom:1px solid var(--line);
+  position:sticky;top:0;background:var(--panel);z-index:1}
+.ctab td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.ctab tr:last-child td{border-bottom:0}
+.ctab .cd{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.ctab .cw{font-weight:600;min-width:130px}
+.ctab .cs{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+.ctab .ca{min-width:220px}
+.ctab .ca a{font-weight:600}
+.ctab .cr{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.ctab .cempty{text-align:center;color:var(--muted);padding:34px}
+@media(max-width:640px){
+  .ctab thead{display:none}
+  .ctab,.ctab tbody,.ctab tr,.ctab td{display:block;width:100%}
+  .ctab tr{border-bottom:1px solid var(--line);padding:12px 14px}
+  .ctab tr:last-child{border-bottom:0}
+  .ctab td{border:0;padding:2px 0}
+  .ctab .cd{font-size:12px}
+}
+#th-import{display:none;width:100%;margin:14px 0 0;padding:12px;border-radius:10px;
+      border:1px solid var(--line);background:var(--panel);color:var(--ink);
+      font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;min-height:120px}
+</style><script>window.PLM_SYNC={"url": "https://script.google.com/macros/s/AKfycbx2ObwbqlptbkCgTLSFxxhli-fkEfYknFLGTx3hVSaVK1tsHUgzzV1q_yXkHrfXFyq1zg/exec", "key": "1FbfvC8B6hV8n1eTfvQ5I9khFoWjtiqj"};</script></head><body data-root="" data-canon="2027-01-01.html"><header class="top"><div class="wrap"><span class="brand"><a href="index.html">PodcastLM</a></span><span class="crumb">Friday, 1 January 2027</span><span class="hbtns"><button class="sbtn" type="button">⌕ Search</button><a class="btn" href="weekly.html">◷&nbsp; Weekly</a><a class="btn" href="calls.html">◈&nbsp; Calls</a><a class="btn" href="thoughts.html">✎&nbsp; Thoughts<span class="tbadge" data-n="0"></span></a><a class="btn" href="archive.html">☰&nbsp; Archive</a></span></div></header><div class="layout"><div class="wrap"><div class="hero"><h1>Friday, 1 January 2027</h1><div class="meta"><span class="pill">7 episodes</span>Commodities &amp; Hard Assets, Investment Analysis &amp; Factors, Macroeconomics &amp; Strategy</div></div><section id="tl-dr-read-this-first"><h2>TL;DR (read this first)</h2><div class="tldr"><p>Aggressive monetary tightening under Federal Reserve Chair Kevin Warsh collides with an exhausted artificial intelligence capital expenditure cycle, pitting systemic valuation bears against the mechanical buying power of passive retirement flows. Michael Gapin — Morgan Stanley projects three consecutive rate hikes that threaten debt-financed corporate expenditure, while Vincent Deluard — Macro Voices and David Hunter — Wealthion warn that negative fiscal impulses and credit overextension will force a 25% to 40% equity drawdown. This secular reset will resolve only when rising unemployment chokes off automatic payroll deductions or sovereign debt repudiation forces an emergency currency debasement.</p>
+<ul><li>CENTRAL TENSION: Passive 401(k) inflows and high corporate earnings expectations versus aggressive Fed rate hikes and unbacked AI capital expenditure debt.</li><li>TOP THEME: The AI Capex Reckoning and Equity Valuation Reset — Corporate cash flows fail to cover technology infrastructure spending as monetary tightening removes liquidity.</li><li>DIVERGENT: S&amp;P 500 2027 Trajectory — David Hunter — Wealthion targets 5,500 on an unwinding tech bubble, while Deutsche Bank (cited by Jack Forehand — Excess Returns) targets 9,000 on earnings expansion to $430.</li><li>HIGH-CONVICTION TRADE: Physical Gold LONG — backed by Dave Collum — Adam Taggart | Thoughtful Money®, Martin Armstrong — Competent Man Podcast - Tom Bodrovics, and Harley Bassman — The Monetary Matters Network.</li><li>CALENDAR: FOMC Policy Decision in January 2027 — first of three forecasted consecutive 25-basis-point rate hikes under Kevin Warsh.</li></ul></div></section>
+<section id="trade-ideas-positions"><h2>TRADE IDEAS &amp; POSITIONS</h2><div class="cards"><div class="tier">HIGH CONVICTION</div>
+<div class="card"><div class="head"><span class="asset">Physical Gold</span><span class="tag dir-long">LONG</span><span class="who">Dave Collum — Adam Taggart | Thoughtful Money® · Martin Armstrong — Competent Man Podcast - Tom Bodrovics · Harley Bassman — The Monetary Matters Network</span></div><p><span class="label">why</span>Unprecedented peacetime fiscal deficits running above 6% of GDP and looming sovereign debt defaults are destroying trust in fiat currencies and public debt, making unencumbered tangible reserves the premier defensive anchor.</p><p><span class="label">context</span>Multi-year holding horizon; Collum sizes precious metals across gold, silver, and platinum at 30% to 40% of total wealth.</p><p><span class="label">voices</span>Dave Collum — Adam Taggart | Thoughtful Money®: Allocates 30% to 40% of his liquid portfolio to physical precious metals to defend against inevitable 50% to 70% asset repricing. · Martin Armstrong — Competent Man Podcast - Tom Bodrovics: Prefers physical gold as a portable, universal store of value over sovereign debt and Bitcoin ahead of global sovereign debt crises. · Harley Bassman — The Monetary Matters Network: Holds gold as a core five-to-ten-year currency alternative to insulate capital from peacetime fiscal irresponsibility and fiat debasement.</p></div>
+<div class="tier">OPPORTUNISTIC</div>
+<div class="card"><div class="head"><span class="asset">U.S. Treasury Duration</span><span class="tag dir-long">LONG</span><span class="who">Vincent Deluard — Macro Voices</span></div><p><span class="label">Vincent Deluard — Macro Voices</span>Ten-year Treasury yields reached cyclical peaks around 5.5%, offering strong real yield protection as fiscal stimulus contracts and economic activity decelerates.</p><p><span class="label">context</span>Position entered in October at 5.5% yields; upside catalyst includes a potential federal government shutdown.</p></div>
+<div class="card"><div class="head"><span class="asset">Healthcare Sector (Defensive Equities)</span><span class="tag dir-long">LONG</span><span class="who">Vincent Deluard — Macro Voices</span></div><p><span class="label">Vincent Deluard — Macro Voices</span>Relative valuation discounts and non-cyclical revenue streams position healthcare to sharply outperform overextended mega-cap technology during a stagflationary slowdown.</p><p><span class="label">context</span>Designated as top equity sector pick for 2027.</p></div>
+<div class="card"><div class="head"><span class="asset">Cash (U.S. Dollars)</span><span class="tag dir-long">LONG</span><span class="who">Vincent Deluard — Macro Voices</span></div><p><span class="label">Vincent Deluard — Macro Voices</span>Preserves purchasing power and option value during negative wealth shocks caused by equity multiple compression and contracting fiscal transfers.</p></div>
+<div class="card"><div class="head"><span class="asset">Euro (EUR) against Japanese Yen (JPY) and South Korean Won (KRW)</span><span class="tag dir-short">SHORT</span><span class="who">Vincent Deluard — Macro Voices</span></div><p><span class="label">Vincent Deluard — Macro Voices</span>France faces an existential sovereign debt crisis with deficits at 6% of GDP and debt-to-GDP at 120%, forcing the European Central Bank to devalue the currency against Asian industrial exporters.</p><p><span class="label">context</span>Initiated in summer; extended by shorting Euro against the Canadian Dollar to capture positive energy carry.</p></div>
+<div class="card"><div class="head"><span class="asset">Euro (EUR) against Japanese Yen (JPY) and Chinese Renminbi (RMB)</span><span class="tag dir-short">SHORT</span><span class="who">Louis Vincent Gave — Macro Voices</span></div><p><span class="label">Louis Vincent Gave — Macro Voices</span>Europe requires structural currency devaluation to restore export competitiveness because its political fragmentation prevents fiscal integration or labour reform.</p></div>
+<div class="card"><div class="head"><span class="asset">California Municipal Bonds (AA-rated, maturing 2044–2048, callable 2029–2032)</span><span class="tag dir-long">LONG</span><span class="who">Harley Bassman — The Monetary Matters Network</span></div><p><span class="label">Harley Bassman — The Monetary Matters Network</span>Secondary-market municipal paper offers attractive tax-exempt yields of 5.25% to 5.35%, delivering superior risk-adjusted real income for high earners.</p></div>
+<div class="card"><div class="head"><span class="asset">5-Year Treasury Inflation-Protected Securities (TIPS)</span><span class="tag dir-long">LONG</span><span class="who">Harley Bassman — The Monetary Matters Network</span></div><p><span class="label">Harley Bassman — The Monetary Matters Network</span>Real yields between 2.50% and 3.25% provide an equity-like real hurdle rate without credit or duration risk.</p></div>
+<div class="card"><div class="head"><span class="asset">Energy Infrastructure and Master Limited Partnerships (MLPs)</span><span class="tag dir-long">LONG</span><span class="who">Harley Bassman — The Monetary Matters Network</span></div><p><span class="label">Harley Bassman — The Monetary Matters Network</span>Fossil fuel generation remains irreplaceable for baseload power needs, while pipeline MLPs generate stable, tax-deferred distribution yields.</p></div>
+<div class="card"><div class="head"><span class="asset">Small-Cap Uranium Miners</span><span class="tag dir-long">LONG</span><span class="who">Dave Collum — Adam Taggart | Thoughtful Money®</span></div><p><span class="label">Dave Collum — Adam Taggart | Thoughtful Money®</span>Structural global electrical deficits provide asymmetric upside that hedges against being prematurely defensive in core macro positions.</p><p><span class="label">context</span>Held via specialized Sprott and Rosenweig equity vehicles.</p></div>
+<div class="card"><div class="head"><span class="asset">Fixed Income (TIAA Traditional Annuity)</span><span class="tag dir-long">LONG</span><span class="who">Dave Collum — Adam Taggart | Thoughtful Money®</span></div><p><span class="label">Dave Collum — Adam Taggart | Thoughtful Money®</span>Guaranteed fixed yields near 4.00% insulate capital from systemic equity multiple mean-reversions.</p></div>
+<div class="card"><div class="head"><span class="asset">U.S. Private Sector Equities (Liquid Large-Cap)</span><span class="tag dir-long">LONG</span><span class="who">Martin Armstrong — Competent Man Podcast - Tom Bodrovics</span></div><p><span class="label">Martin Armstrong — Competent Man Podcast - Tom Bodrovics</span>Global capital is fleeing collapsing European sovereign bonds for the relative safety and liquidity of movable U.S. corporate assets.</p></div>
+<div class="card"><div class="head"><span class="asset">U.S. Equities (Broad Market)</span><span class="tag dir-reduce">UNDERWEIGHT</span><span class="who">Vincent Deluard — Macro Voices</span></div><p><span class="label">Vincent Deluard — Macro Voices</span>Trailing corporate tax collections fell 5% year-over-year while state and local spending growth stalled at 0%, removing the fiscal tailwind that supported previous market highs.</p></div>
+<div class="card"><div class="head"><span class="asset">Sovereign Government Debt (European and Global)</span><span class="tag dir-avoid">AVOID</span><span class="who">Martin Armstrong — Competent Man Podcast - Tom Bodrovics</span></div><p><span class="label">Martin Armstrong — Competent Man Podcast - Tom Bodrovics</span>The Economic Confidence Model forecasts an escalating sovereign debt crisis marked by forced loans, wealth confiscation, and capital controls.</p></div>
+<div class="card"><div class="head"><span class="asset">Pharmaceutical SSRI and SNRI Medications</span><span class="tag dir-avoid">AVOID</span><span class="who">Dave Collum — Adam Taggart | Thoughtful Money®</span></div><p><span class="label">Dave Collum — Adam Taggart | Thoughtful Money®</span>Clinical trials within commercial biomedical research are structurally compromised, obscuring dangerous side effects and difficult patient withdrawal profiles.</p></div>
+<div class="tier">WATCHING</div>
+<div class="card"><div class="head"><span class="asset">U.S. Equities (Broad Indices)</span><span class="tag dir-watching">WATCHING</span><span class="who">Harley Bassman — The Monetary Matters Network</span></div><p><span class="label">Harley Bassman — The Monetary Matters Network</span>Passive 401(k) retirement allocation mechanics will support market valuations until headline U.S. unemployment breaches 5.0% to 5.5%, which would cut off automatic payroll deduction inflows and trigger a liquidation cycle.</p></div></div></section>
+<section id="divergent-views"><h2>DIVERGENT VIEWS</h2><div class="topic"><div class="t">2027 S&amp;P 500 Index Trajectory and Valuation Sustainability</div><p>David Hunter — Wealthion: Cyclical Bear Market Crash to 5,500 <strong>Reasoning:</strong> The fundamental market top occurred on October 6th. The unwinding of extreme speculative leverage will trigger an initial 14% drop, followed by a mechanical 11% bear market bounce, before a final 27% collapse pulls the index down to 5,500 by late 2027 or early 2028.</p>
+<p>Deutsche Bank (cited by Jack Forehand — Excess Returns): Cyclical Bull Expansion to 9,000 <strong>Reasoning:</strong> Corporate profits will expand 19% to reach $430 per share in 2027, allowing price-to-earnings multiples to re-expand to 21x as share repurchases accelerate and earnings growth broadens beyond mega-cap technology into the wider index.</p>
+<p>Dave Collum — Adam Taggart | Thoughtful Money®: Multi-Decade Valuation Mean Reversion <strong>Reasoning:</strong> With the Shiller cyclically adjusted price-to-earnings ratio near 43, historical mean reversion demands a 65% to 70% real asset price haircut to restore intergenerational equity for retiring baby boomers.</p>
+<p>Harley Bassman — The Monetary Matters Network: Structural Passive Bid Support <strong>Reasoning:</strong> Valuation metrics are irrelevant as long as employment holds steady because mandatory corporate 401(k) matching and automated retirement contributions mechanically channel capital into market-cap-weighted indices regardless of underlying fundamental fundamentals.</p></div>
+<div class="topic"><div class="t">Federal Reserve Interest Rate Trajectory Under Kevin Warsh</div><p>Michael Gapin — Morgan Stanley: Aggressive Incremental Tightening Cycle <strong>Reasoning:</strong> The Federal Open Market Committee raised its estimate of potential growth and the neutral rate by 20 basis points due to persistent services inflation running at 40 basis points monthly, necessitating three consecutive 25-basis-point hikes in January, March, and April 2027.</p>
+<p>Andy Constan (cited by Matt Zeigler — Excess Returns): Approaching Peak Terminal Hawkishness <strong>Reasoning:</strong> Broader macroeconomic cooling mechanisms are disinflating the economy organically, which will eliminate the requirement for the Fed to overtighten policy further.</p>
+<p>Dave Collum — Adam Taggart | Thoughtful Money®: Secular Volcker Regime Shift <strong>Reasoning:</strong> Chair Warsh must adopt the persona of Paul Volcker, keeping short-term rates permanently elevated across a multi-decade bond bear market to clean out systemic financial rot.</p></div>
+<div class="topic"><div class="t">European Sovereign Debt Viability and Euro Longevity</div><p>Vincent Deluard — Macro Voices: French Debt Crisis Destabilizes Eurozone Stability <strong>Reasoning:</strong> France has run budget deficits for 50 straight years, pushing debt-to-GDP to 120% while 10-year yields trade at 5% against zero real growth. Because 55% of French debt is held externally and France cannot print currency, default, currency re-denomination, or a rupture with Germany is inevitable.</p>
+<p>Louis Vincent Gave — Macro Voices: Managed Devaluation Buffers Core Europe <strong>Reasoning:</strong> European equities in Sweden, Germany, and the UK are printing record highs because the European Central Bank can engineer a controlled currency depreciation against the Yen and Renminbi, repeating the 2012 playbook to restore periphery trade balance.</p>
+<p>Martin Armstrong — Competent Man Podcast - Tom Bodrovics: Imminent Institutional Disintegration <strong>Reasoning:</strong> Unmerged sovereign fiscal obligations and deep political rancour will cause Europe to fragment faster than any other economic bloc, triggering severe capital flight into U.S. dollar assets.</p></div>
+<div class="topic"><div class="t">Residential Real Estate Valuation Outlook</div><p>Dave Collum — Adam Taggart | Thoughtful Money®: 50% Asset Haircut Required <strong>Reasoning:</strong> Median boomer retirement savings of $105,000 are insufficient to cover retirement liabilities, requiring residential home values to halve so younger cohorts can afford shelter at sustainable debt-to-income multiples.</p>
+<p>Lawrence Yun (cited by Matt Zeigler — Excess Returns): Stagnant Zero-Percent Value Growth <strong>Reasoning:</strong> Entrenched structural housing inventory shortages and lock-in effects from legacy low mortgage rates prevent price declines, locking national home price changes at 0% flat.</p></div></section>
+<section id="dominant-themes"><h2>DOMINANT THEMES</h2><h3>THEME 1 — The AI Capital Expenditure Hangover and Equity Valuation Reset (5 shows)</h3>
+<p>THESIS: The corporate technology boom is transitioning from an initial speculative phase funded by internal operational cash flow into an unstable, debt-financed buildout that cannot generate returns commensurate with invested capital.</p>
+<p>BEARS (Steve Hanke, David Hunter, Mike Green, Vincent Deluard, Louis Vincent Gave) Steve Hanke — Wealthion notes that historical episodes featuring concurrent credit expansion and valuation spikes increase the probability of a systemic financial crisis to 40%, projecting that an unwinding AI bubble will trigger a 70% collapse in tech equities and a 40% drawdown across broad indices. David Hunter — Wealthion argues that broad markets topped on October 6th and are descending toward 5,500. Mike Green — Wealthion warns that current excessive capital deployment into compute infrastructure mirrors the late-1990s telecommunications buildout, leaving operators burdened by overcapacity. Vincent Deluard — Macro Voices emphasizes that physical constraints, including a six-year procurement backlog for natural gas turbines and regional electrical grid exhaustion, have halted data center scalability. Louis Vincent Gave — Macro Voices adds that the capital-intensive nature of the technology infrastructure buildout will structurally depress returns on invested capital, terminating the artificial stimulus that drove half of U.S. GDP growth in prior quarters.</p>
+<p>BULLS &amp; PRAGMATISTS (Jack Forehand, Matt Zeigler, Todd Horowitz, Harley Bassman) Matt Zeigler — Excess Returns cites Apollo balance sheet data indicating that while corporate operational cash flows no longer cover aggregate AI capital expenditure, mega-cap balance sheets continue to substitute corporate debt to bridge infrastructure construction. Jack Forehand — Excess Returns points out that institutional consensus still forecasts 19% corporate earnings expansion for 2027, with high-end targets anticipating multiple expansion to 21x. Harley Bassman — The Monetary Matters Network argues that regardless of underlying tech capital efficiency, equity markets cannot experience a systemic crash until rising unemployment halts passive retirement plan contributions. Todd Horowitz — Wealthion cautions that institutional managers remain forced to chase speculative index performance until liquidity fully dries up.</p>
+<p>KEY TENSION: Whether tier-one AI hyperscalers can extract cash enterprise software revenues from advanced models before debt service costs exhaust their balance sheets.</p>
+<h3>THEME 2 — Monetary Policy Resurgence and Sovereign Debt Fragility (5 shows)</h3>
+<p>THESIS: Persistent non-housing services inflation and massive peacetime sovereign deficits are forcing central banks to maintain higher interest rates, triggering structural debt sustainability crises across Western nations.</p>
+<p>HAWKS &amp; SOVEREIGN CRISIS BEARS (Michael Gapin, Matthew Hornbach, Vincent Deluard, Martin Armstrong, Dave Collum) Michael Gapin — Morgan Stanley reveals that the Federal Open Market Committee lifted potential growth and neutral rate benchmarks by 20 basis points, preparing three consecutive 25-basis-point rate increases through April 2027 to combat persistent services inflation running at 0.40% month-over-month. Matthew Hornbach — Morgan Stanley notes that Treasury yield curves are aggressively flattening as short-term rates reflect this hawkish policy trajectory. Vincent Deluard — Macro Voices warns that France represents the epicentre of sovereign vulnerability, with 10-year borrowing costs at 5% exceeding nominal GDP growth in an economy where half the sovereign debt is held by foreign institutions. Martin Armstrong — Competent Man Podcast - Tom Bodrovics projects that sovereign bond markets will crack under unsustainable deficits, forcing governments into emergency capital controls and financial repression. Dave Collum — Adam Taggart | Thoughtful Money® asserts that long-term yields have entered a secular 40-year bear market led by Kevin Warsh acting as a modern Paul Volcker.</p>
+<p>DOVES &amp; SYSTEM DEFENDERS (Andy Constan, Harley Bassman, Louis Vincent Gave) Andy Constan (cited by Matt Zeigler — Excess Returns) counters that fixed-income markets have reached maximum terminal rate hawkishness as broader macroeconomic deceleration cools price pressures without severe Fed tightening. Harley Bassman — The Monetary Matters Network notes that corporate pension funds have achieved fully funded status, creating massive structural asset-liability matching demand that caps long-dated fixed income yields. Louis Vincent Gave — Macro Voices argues that the European Central Bank will successfully use currency depreciation rather than debt default to absorb member-state fiscal imbalances.</p>
+<p>KEY TENSION: Whether Chair Kevin Warsh pauses rate hikes before sovereign debt refinancing costs force systemic fiscal crises in Europe and the United States.</p></section>
+<section id="guest-briefs"><h2>GUEST BRIEFS</h2><h3>Martin Armstrong — Competent Man Podcast - Tom Bodrovics</h3>
+<p><strong>Thesis:</strong> Sovereign indebtedness has crossed the threshold of mathematical sustainability, driving capital out of public obligations into liquid private assets and physical commodities ahead of systemic institutional fractures.</p>
+<p><strong>Predictions:</strong></p>
+<ul><li>Global Economic Confidence Model panic cycle and directional trend change will strike during the first week of January 2027, establishing an economic trough in the first quarter of 2027.</li><li>Progressive collectivist political movements will reach a cyclical peak in 2028, leading to a Democratic defeat in the 2028 U.S. presidential election.</li><li>China will systematically eclipse the United States as the dominant financial capital of the global economy.</li><li>The European Union will suffer political and institutional disintegration ahead of all other Western economic blocs.</li></ul>
+<p><strong>Would change view if:</strong> Not stated.</p>
+<h3>Harley Bassman — The Monetary Matters Network</h3>
+<p><strong>Thesis:</strong> Ten-year real TIPS yields near 3.0% reflect a vote of no confidence against chronic 6% peacetime fiscal deficits, yet equity markets will remain mechanically supported by automated 401(k) payroll liquidity until labour markets break.</p>
+<p><strong>Predictions:</strong></p>
+<ul><li>Broad equity markets will avoid a systemic liquidation until national unemployment climbs above 5.0% or 5.5%.</li><li>Front-end policy interest rates will remain higher for longer, preventing near-term Federal Reserve easing cycles.</li></ul>
+<p><strong>Would change view if:</strong> National unemployment breaches the 5.0% to 5.5% threshold, shutting down automatic payroll deductions into passive index funds.</p>
+<h3>Dave Collum — Adam Taggart | Thoughtful Money®</h3>
+<p><strong>Thesis:</strong> A 45-year asset price bubble driven by 7% annual M2 growth has created extreme wealth inequality that can only be resolved through a painful 50% to 70% mean-reversion in equities and residential real estate.</p>
+<p><strong>Predictions:</strong></p>
+<ul><li>Real estate values and risk assets held by the retiring generation will decline by 50% in real terms to restore historical affordability.</li><li>The S&amp;P 500 will experience a 65% to 70% structural repricing from current Shiller price-to-earnings valuations of 43.</li><li>Global interest rates will trend secularly higher over the coming decade in a generational shift.</li></ul>
+<p><strong>Would change view if:</strong> Not stated.</p>
+<h3>Vincent Deluard — Macro Voices</h3>
+<p><strong>Thesis:</strong> The exhaustion of $450 billion in U.S. federal stimulus, combined with negative wealth effects from falling non-withheld personal tax receipts and severe energy bottlenecks, has driven the domestic economy into a stagflationary bear market.</p>
+<p><strong>Predictions:</strong></p>
+<ul><li>The Euro will drop to 1.00 parity or lower against the U.S. Dollar by the end of 2027, ultimately sliding toward 0.90 and 0.80.</li><li>France will face an acute sovereign debt funding crisis that forces a debt restructuring, currency re-denomination, or political separation from Germany.</li></ul>
+<p><strong>Would change view if:</strong> Not stated.</p>
+<h3>Louis Vincent Gave — Macro Voices</h3>
+<p><strong>Thesis:</strong> The capital expenditure cycle supporting the artificial intelligence boom has concluded as physical infrastructure costs outstrip investment returns, shifting global economic momentum toward European exporters benefiting from currency devaluation.</p>
+<p><strong>Predictions:</strong></p>
+<ul><li>The Euro will continue to devalue substantially against the Japanese Yen, South Korean Won, and Chinese Renminbi.</li><li>Returns on invested capital across technology hardware and compute infrastructure will compress sharply below market expectations.</li></ul>
+<p><strong>Would change view if:</strong> Not stated.</p>
+<h3>Michael Gapin — Morgan Stanley</h3>
+<p><strong>Thesis:</strong> Persistent services inflation and upward revisions to potential economic growth are compelling the Federal Reserve to tighten policy beyond market pricing.</p>
+<p><strong>Predictions:</strong></p>
+<ul><li>The Federal Reserve will hike the federal funds rate by 25 basis points at three consecutive meetings in January, March, and April 2027.</li><li>The terminal policy rate will settle 50 to 75 basis points above current market expectations by late 2027.</li></ul>
+<p><strong>Would change view if:</strong> Not stated.</p>
+<h3>Mike Green — Wealthion</h3>
+<p><strong>Thesis:</strong> Professional asset managers are trapped in a mechanical performance-chasing cycle that mirrors the 1999 technology bubble, deploying capital into redundant compute infrastructure despite elevated overcapacity risks.</p>
+<p><strong>Predictions:</strong></p>
+<ul><li>Severe capital write-downs will hit technology infrastructure and equipment providers once debt financing for corporate capital expenditures dries up.</li></ul>
+<p><strong>Would change view if:</strong> Not stated.</p>
+<h3>Steve Hanke — Wealthion</h3>
+<p><strong>Thesis:</strong> Extreme dual expansions in bank credit and financial asset valuations have pushed the macro environment into an acute crisis zone that will end in a severe contraction.</p>
+<p><strong>Predictions:</strong></p>
+<ul><li>The probability of a systemic financial crisis occurring stands at 40%.</li><li>A collapse in the technology equity bubble will trigger a 70% drop in technology equities and a 40% general market decline over a 6 to 8 month duration.</li></ul>
+<p><strong>Would change view if:</strong> Not stated.</p>
+<h3>Todd Horowitz — Wealthion</h3>
+<p><strong>Thesis:</strong> Speculative chasing is masking deteriorating domestic macro fundamentals, leaving unhedged retail retirement capital exposed to a market rollover.</p>
+<p><strong>Predictions:</strong></p>
+<ul><li>The S&amp;P 500 and broad risk assets will roll over into a sustained downtrend as speculative retail and institutional momentum dissipates.</li></ul>
+<p><strong>Would change view if:</strong> Not stated.</p>
+<h3>David Hunter — Wealthion</h3>
+<p><strong>Thesis:</strong> The multi-year equity bull cycle completed a definitive fundamental peak on October 6th, initiating an Elliott-wave style cyclical bear market.</p>
+<p><strong>Predictions:</strong></p>
+<ul><li>The initial market down-leg will shave 14% off equities over four months, followed by an 11% bear market retracement lasting four months.</li><li>A final 27% collapse will pull the S&amp;P 500 down to fundamental lows of 5,500 by late 2027 or early 2028.</li></ul>
+<p><strong>Would change view if:</strong> Not stated.</p></section>
+<section id="conviction-scenarios"><h2>CONVICTION &amp; SCENARIOS</h2><p>Steve Hanke — Wealthion: Probability Assessment on Systemic Asset Crisis If dual spikes in credit growth and equity multiples unwind: Tech equities drop 70%, broad equities fall 40% over 6 to 8 months. Stated crisis probability: 40% historical likelihood based on dual valuation and credit spikes.</p>
+<p>David Hunter — Wealthion: Three-Stage Cyclical Bear Market Path If October 6th peak holds: Initial decline of 14% over four months, reflexive bear bounce of 11% over four months, final capitulation drop of 27%. Ultimate target: S&amp;P 500 reaches 5,500 by late 2027 or early 2028.</p>
+<p>Harley Bassman — The Monetary Matters Network: Passive Liquidity Disruption Level If national unemployment remains below 5.0%: Automated 401(k) payroll allocations will support broad equities. If national unemployment rises above 5.0% or 5.5%: Payroll deductions halt, breaking the passive bid and triggering an equity decline.</p>
+<p>Michael Gapin — Morgan Stanley: Federal Reserve Tightening Path Conviction level: High conviction on 25-basis-point hikes at the January and March 2027 FOMC meetings; moderate conviction on a third 25-basis-point hike in April 2027.</p>
+<p>Vincent Deluard — Macro Voices: Fixed Income Duration Entry Condition If federal government shutdown materializes: U.S. Treasury duration positions entered at 5.5% 10-year yield will appreciate.</p></section>
+<section id="tickers-assets"><h2>TICKERS &amp; ASSETS</h2><h3>THESIS TICKERS</h3>
+<ul><li>[<strong>Physical Gold</strong>] — Dave Collum — Adam Taggart | Thoughtful Money® — Tangible monetary reserve protecting against systemic asset deflation and sovereign default.</li><li>[<strong>California Municipal Bonds</strong>] — Harley Bassman — The Monetary Matters Network — AA-rated secondary-market debt yielding 5.25% to 5.35% tax-free.</li><li>[<strong>5-Year TIPS</strong>] — Harley Bassman — The Monetary Matters Network — Real return vehicle capturing 2.50% to 3.25% real yields without credit risk.</li><li>[<strong>Healthcare Equities</strong>] — Vincent Deluard — Macro Voices — Defensive sector hedge against equity multiple compression and stagflation.</li><li>[<strong>Energy MLPs</strong>] — Harley Bassman — The Monetary Matters Network — Cash-flow vehicle delivering tax-deferred income supported by baseload fossil power demand.</li><li>[<strong>Canadian Dollar</strong>] — Vincent Deluard — Macro Voices — Commodity-linked currency capturing positive carry against the depreciating Euro.</li></ul>
+<h3>TRADE EXPRESSION</h3>
+<ul><li>[<strong>SPY</strong>] — Core short proxy for U.S. equity exposure — Vincent Deluard — Macro Voices</li><li>[<strong>IVV</strong>] — Passive index mechanism channelling automated 401(k) flows — Harley Bassman — The Monetary Matters Network</li><li>[<strong>DXY</strong>] — Monetary tightening expression driven by Fed rate hikes and European capital flight — Matthew Hornbach — Morgan Stanley</li><li>[<strong>EUR/JPY</strong>] — Cross-currency vehicle shorting European sovereign risk into Asian exporter strength — Vincent Deluard — Macro Voices</li><li>[<strong>French OATs</strong>] — Sovereign debt proxy reflecting unsustainability of 120% debt-to-GDP — Vincent Deluard — Macro Voices</li></ul>
+<h3>WATCH LEVELS</h3>
+<ul><li>[<strong>S&amp;P 500: 5,500</strong>] — Ultimate cyclical bear market downside target — David Hunter — Wealthion</li><li>[<strong>S&amp;P 500: 6,500</strong>] — Bearish 2027 baseline target on Fed overtightening — Joseph Wong (cited by Matt Zeigler — Excess Returns)</li><li>[<strong>S&amp;P 500: 8,300</strong>] — Median 2027 Wall Street institutional target — Jack Forehand — Excess Returns</li><li>[<strong>S&amp;P 500: 9,000</strong>] — Bullish 2027 target on $430 EPS and 21x PE — Deutsche Bank (cited by Jack Forehand — Excess Returns)</li><li>[<strong>U.S. Unemployment: 5.0% - 5.5%</strong>] — Invalidation trigger for passive equity retirement bid — Harley Bassman — The Monetary Matters Network</li><li>[<strong>10-Year U.S. Treasury Yield: 5.50%</strong>] — Long duration entry benchmark level — Vincent Deluard — Macro Voices</li><li>[<strong>Brent Crude Oil: $70 - $80</strong>] — Expected 2027 price channel — Warren Pies (cited by Matt Zeigler — Excess Returns)</li><li>[<strong>EUR/USD: 1.00</strong>] — 2027 parity target heading toward 0.80 — Vincent Deluard — Macro Voices</li></ul>
+<h3>CONTEXT MENTIONS</h3>
+<ul><li>[NVDA] — Cited by Harley Bassman — The Monetary Matters Network and Maggie Lake — Wealthion as the bellwether for AI capital expenditure concentration.</li><li>[AAPL] — Referenced by Harley Bassman — The Monetary Matters Network as a primary beneficiary of passive index liquidity.</li><li>[GOOG / GOOGL] — Highlighted by Harley Bassman — The Monetary Matters Network regarding concentrated large-cap index weightings.</li><li>[MOS] — Mentioned by Harley Bassman — The Monetary Matters Network in the context of tangible agricultural asset valuations.</li><li>[HD] — Referenced by Vincent Deluard — Macro Voices regarding consumer discretionary retail performance.</li><li>[LENS] — Cited by Harley Bassman — The Monetary Matters Network as an ETF proxy for capital rotating into tangible assets.</li><li>[Central Fund of Canada] — Mentioned by Dave Collum — Adam Taggart | Thoughtful Money® as a closed-end physical bullion holding vehicle.</li><li>[DAX] — Highlighted by Louis Vincent Gave — Macro Voices as trading at record highs despite German economic stagnation.</li><li>[FTSE] — Cited by Louis Vincent Gave — Macro Voices as an outperforming European value equity index.</li><li>[OMX] — Referenced by Louis Vincent Gave — Macro Voices as showing Nordic equity market strength.</li><li>[VIX] — Noted by Vincent Deluard — Macro Voices regarding compressed equity volatility pricing.</li><li>[Bitcoin] — Contrasted against physical gold reserves by Martin Armstrong — Competent Man Podcast - Tom Bodrovics.</li><li>[CHF] — Mentioned by Martin Armstrong — Competent Man Podcast - Tom Bodrovics regarding traditional European capital haven flows.</li><li>[LBP] — Referenced by Martin Armstrong — Competent Man Podcast - Tom Bodrovics as an example of systemic fiat currency collapse.</li></ul></section>
+<section id="spotlight-competent-man-podcast-tom-bodr"><h2>SPOTLIGHT: Competent Man Podcast - Tom Bodrovics: Martin Armstrong: Cuba, Iran, and Why Sanctions Always Fail to Topple Regimes</h2><p><strong>Host:</strong> Tom Bodrovics <strong>Guest:</strong> Martin Armstrong, Founder of ArmstrongEconomics.com</p>
+<ul><li>Economic sanctions against adversarial regimes such as Russia, Iran, and Cuba invariably fail to achieve geopolitical capitulation, functioning instead as catalysts that accelerate alternative trade architecture like BRICS.</li><li>Strategic diplomatic manoeuvring regarding Cuba represents a domestic political wedge designed to force progressive factions into publicly defending failed communist regimes ahead of the 2028 election cycle.</li><li>The proprietary Economic Confidence Model identifies a global sovereign debt inflection point culminating in the first week of January 2027, setting up systemic capital flight away from government bonds.</li><li>European institutions will face earlier and more severe fractures than the United States because eurozone nations lack unified sovereign debt backing and cannot independently monetize deficits.</li><li>Global institutional capital will continue to shun public debt obligations, rotating aggressively into portable private sector corporate equities and unencumbered physical gold.</li></ul></section>
+<section id="notable-data-figures"><h2>NOTABLE DATA &amp; FIGURES</h2><ul><li>S&amp;P 500 median Wall Street year-end 2027 target stands at 8,300 across 26 major bank forecasts — Jack Forehand — Excess Returns</li><li>Deutsche Bank projects 2027 S&amp;P 500 earnings of $430 per share, an increase of 19% — Jack Forehand — Excess Returns</li><li>S&amp;P 500 price-to-earnings multiple compressed from 22x to 17x during 2026 despite corporate earnings expanding nearly 30% — Matt Zeigler — Excess Returns</li><li>Apollo corporate balance sheet data reveals operational cash flows no longer cover aggregate corporate AI capital expenditure — Matt Zeigler — Excess Returns</li><li>U.S. non-withheld personal income tax collections dropped 5% year-over-year over the past two months after expanding 25% previously — Vincent Deluard — Macro Voices</li><li>U.S. state and local government expenditure growth decelerated from 10% to 0% — Vincent Deluard — Macro Voices</li><li>France debt-to-GDP ratio stands at 120%, with an annual budget deficit of 6% and an unbroken 50-year string of budget shortfalls — Vincent Deluard — Macro Voices</li><li>Ten-year French sovereign OAT yields trade near 5.0% against approximately 0.0% real French GDP growth — Vincent Deluard — Macro Voices</li><li>Foreign international entities hold over 55% of all outstanding French sovereign debt — Vincent Deluard — Macro Voices</li><li>Natural gas power generation turbines face a six-year manufacturing backlog for data center energy infrastructure — Vincent Deluard — Macro Voices</li><li>Median U.S. baby boomer retirement account balance contains $105,000 — Dave Collum — Adam Taggart | Thoughtful Money®</li><li>Median U.S. baby boomer residential home equity sits at approximately $200,000 — Dave Collum — Adam Taggart | Thoughtful Money®</li><li>Median annual U.S. Social Security boomer retirement disbursement is $27,000 — Dave Collum — Adam Taggart | Thoughtful Money®</li><li>Shiller Cyclically Adjusted Price-to-Earnings (CAPE) ratio stands at 43 — Dave Collum — Adam Taggart | Thoughtful Money®</li><li>U.S. M2 broad money supply has expanded at a historical average compound rate of 7% per year — Dave Collum — Adam Taggart | Thoughtful Money®</li><li>U.S. 10-year TIPS real yield is trading near 3.0%, while 10-year implied inflation breakevens hold stable at 2.3% — Harley Bassman — The Monetary Matters Network</li><li>Federal peacetime fiscal deficit continues to exceed 6% of national GDP — Harley Bassman — The Monetary Matters Network</li><li>Secondary-market California AA-rated municipal bonds maturing 2044–2048 yield between 5.25% and 5.35% — Harley Bassman — The Monetary Matters Network</li><li>November U.S. services CPI excluding housing rose 0.40% month-over-month for the fourth consecutive month — Michael Gapin — Morgan Stanley</li><li>FOMC raised its baseline projections for potential growth and the neutral rate by 20 basis points — Michael Gapin — Morgan Stanley</li></ul></section>
+<section id="watch-catalysts"><h2>WATCH CATALYSTS</h2><ul><li>January 2027: Federal Open Market Committee rate decision; Michael Gapin — Morgan Stanley forecasts a 25-basis-point rate hike.</li><li>First week of January 2027: Economic Confidence Model turning point; Martin Armstrong — Competent Man Podcast - Tom Bodrovics projects a panic cycle trigger.</li><li>Q1 2027: Economic Confidence Model cycle bottom; Martin Armstrong — Competent Man Podcast - Tom Bodrovics projects a macroeconomic cyclical trough.</li><li>March 2027: FOMC monetary policy meeting; Michael Gapin — Morgan Stanley forecasts a second consecutive 25-basis-point rate hike.</li><li>April 2027: French presidential election; Louis Vincent Gave — Macro Voices flags this as the deadline for European markets&#x27; wait-and-see stance.</li><li>April 2027: FOMC rate decision; Michael Gapin — Morgan Stanley projects a third potential 25-basis-point rate hike.</li><li>U.S. Unemployment monthly releases: Harley Bassman — The Monetary Matters Network monitors the 5.0% to 5.5% range as the trigger for an equity breakdown.</li><li>U.S. Federal Government Budget negotiations: Vincent Deluard — Macro Voices monitors a potential government shutdown as an upside catalyst for Treasury duration.</li></ul></section>
+<section id="miscellaneous"><h2>MISCELLANEOUS</h2><ul><li>Corporate pension funds have achieved fully funded status across the United States, creating an institutional wall of asset-liability matching demand that stabilizes long-term bond yields regardless of Treasury supply — Harley Bassman — The Monetary Matters Network</li><li>Passive 401(k) automated investing structures allocate capital disproportionately into mega-cap equities because passive fund flows prioritize market-cap weightings over underlying corporate share liquidity — Harley Bassman — The Monetary Matters Network</li><li>Spot physical gold prices adjust downward mathematically relative to forward futures curves to reflect prevailing interest rate differentials rather than physical selling — Harley Bassman — The Monetary Matters Network</li><li>Peripheral eurozone economies successfully implemented structural economic and pension reforms following currency devaluations in 2012, whereas France failed to utilize the window to reform its retirement liabilities — Louis Vincent Gave — Macro Voices</li><li>Biomedical literature and pharmaceutical clinical trials suffer from severe commercial bias and rigged trial methodologies, masking negative side effects and withdrawal symptoms for widely prescribed antidepressants and statins — Dave Collum — Adam Taggart | Thoughtful Money®</li><li>Artificial intelligence adoption threatens to disrupt white-collar professions including legal, medical, and administrative labor faster than the macro economy can repurpose displaced human capital — Dave Collum — Adam Taggart | Thoughtful Money®</li></ul></section>
+<section id="data-quality-note"><h2>DATA QUALITY NOTE</h2><ul><li>Overlapping Analysis: Jack Forehand and Matt Zeigler — Excess Returns review third-party outlooks from Wall Street institutions (including Deutsche Bank, Joseph Wong, Warren Pies, Andy Constan, and Lawrence Yun) via Meb Faber&#x27;s Idea Farm compilation. These viewpoints are attributed to the cited analysts with Excess Returns identified as the reporting program.</li><li>Multi-Guest Compilations: The Wealthion episode compiles commentary from eight market experts. Where speakers (such as the sector rotation specialist) were not explicitly named in the source audio, insights were attributed to macro takeaways rather than inferred identities.</li><li>Ticker Verifications: SPY and IVV are confirmed as S&amp;P 500 tracking ETFs. DXY corresponds to the U.S. Dollar Index. OAT references French government sovereign bonds (Obligations Assimilables du Trésor). LENS represents the Return to Tangibles ETF. All ticker and currency expressions accurately correspond to their named underlying assets.</li></ul></section>
+<section id="episode-index"><h2>EPISODE INDEX</h2><div class="eplist"><a class="epc" href="ep/2027-01-01/wealthion-sp-500-to-5500-8-experts-on-wh.html"><span class="es">Wealthion</span><div class="et">SP 500 to 5500 8 Experts on What Comes Next Rosenberg More</div><div class="em">Host: Maggie Lake · Guest: Multiple guests (Todd Horowitz, Mike Green, David Hunter, Steve Hanke, and others)</div></a><a class="epc" href="ep/2027-01-01/excess-returns-we-read-twenty-2027-marke.html"><span class="es">Excess Returns</span><div class="et">We Read Twenty 2027 Market Forecasts So You Dont Have To</div><div class="em">Host: Jack Forehand, Matt Zeigler · Solo episode</div></a><a class="epc" href="ep/2027-01-01/morgan-stanley-special-encore-the-feds-p.html"><span class="es">Morgan Stanley</span><div class="et">Special Encore The Feds Path to More Hikes</div><div class="em">Host: Matthew Hornbach · Guest: Michael Gapin, Chief U.S. Economist, Morgan Stanley</div></a><a class="epc" href="ep/2027-01-01/adam-taggart-thoughtful-money-were-compl.html"><span class="es">Adam Taggart Thoughtful Money</span><div class="et">Were Completely Utterly Screwed Dave Collum</div><div class="em">Host: Adam Taggart · Guest: Dave Collum, Chemistry Professor at Cornell University</div></a><a class="epc" href="ep/2027-01-01/competent-man-podcast-tom-bodrovics-mart.html"><span class="es">Competent Man Podcast - Tom Bodrovics</span><div class="et">Martin Armstrong Cuba Iran and Why Sanctions Always Fail to Topple Regimes</div><div class="em">Host: Tom Bodrovics · Guest: Martin Armstrong, Founder of ArmstrongEconomics.com</div></a><a class="epc" href="ep/2027-01-01/macro-voices-macrovoices-565-vincent-del.html"><span class="es">Macro Voices</span><div class="et">MacroVoices 565 Vincent Deluard French Debt Crisis--Existential Threat to the EU</div><div class="em">Host: Erik Townsend and Louis Vincent Gave · Guest: Vincent Deluard, Director of Global Macro Strategy at StoneX</div></a><a class="epc" href="ep/2027-01-01/the-monetary-matters-network-stocks-wont.html"><span class="es">The Monetary Matters Network</span><div class="et">Stocks Wont Fall Until Unemployment Hits 5 Heres Why Harley Bassman</div><div class="em">Host: Jack Farley · Guest: Harley Bassman, Convexity Maven / Tier One Alpha</div></a></div></section><div class="note"><strong>How this page was made.</strong> Automatically generated from public podcast transcripts by a language model, and published without human review. Speaker attributions are inferred, not labelled — the transcripts carry no speaker tags. Measured against hand-checked ground truth, roughly 6% of calls are attributed to the wrong person, names are sometimes garbled, and about 1 quote in 1,400 does not appear in the source at all. Coverage is partial: dense episodes lose about a third of what was said. Nothing here is investment advice, and no one named on this page has reviewed or endorsed what is attributed to them. Treat every line as a pointer back to the original episode, not as a record of what someone said. Corrections: <a href="https://github.com/joeedessa/podcast-digest/issues">open an issue</a>.</div><footer>Built 2027-01-01 · <a href="archive.html">All days</a></footer></div><aside class="rail"><div class="rt">On this page</div><a href="#tl-dr-read-this-first">TL;DR (read this first)</a><a href="#trade-ideas-positions">TRADE IDEAS &amp; POSITIONS</a><a href="#divergent-views">DIVERGENT VIEWS</a><a href="#dominant-themes">DOMINANT THEMES</a><a href="#guest-briefs">GUEST BRIEFS</a><a href="#conviction-scenarios">CONVICTION &amp; SCENARIOS</a><a href="#tickers-assets">TICKERS &amp; ASSETS</a><a href="#spotlight-competent-man-podcast-tom-bodr">★ Competent Man Podcast …</a><a href="#notable-data-figures">NOTABLE DATA &amp; FIGURES</a><a href="#watch-catalysts">WATCH CATALYSTS</a><a href="#miscellaneous">MISCELLANEOUS</a><a href="#data-quality-note">DATA QUALITY NOTE</a><a href="#episode-index">EPISODE INDEX</a></aside></div><div class="drawer-bg"></div><nav class="drawer"><div class="rt">On this page</div><a href="#tl-dr-read-this-first">TL;DR (read this first)</a><a href="#trade-ideas-positions">TRADE IDEAS &amp; POSITIONS</a><a href="#divergent-views">DIVERGENT VIEWS</a><a href="#dominant-themes">DOMINANT THEMES</a><a href="#guest-briefs">GUEST BRIEFS</a><a href="#conviction-scenarios">CONVICTION &amp; SCENARIOS</a><a href="#tickers-assets">TICKERS &amp; ASSETS</a><a href="#spotlight-competent-man-podcast-tom-bodr">★ Competent Man Podcast …</a><a href="#notable-data-figures">NOTABLE DATA &amp; FIGURES</a><a href="#watch-catalysts">WATCH CATALYSTS</a><a href="#miscellaneous">MISCELLANEOUS</a><a href="#data-quality-note">DATA QUALITY NOTE</a><a href="#episode-index">EPISODE INDEX</a></nav><button id="fab-toc" class="fab" type="button" aria-label="Outline">☰</button><a id="fab-top" class="fab" aria-label="Back to top">↑</a><div class="search-bg"></div><div class="search-box"><input type="search" placeholder="Search digests and episodes…" aria-label="Search"><div class="search-res"></div></div><button class="tpill" type="button">✎ Save as thought</button><div class="tcomp-bg"></div><div class="tcomp"><div class="th">✎ New thought<span class="x" role="button" aria-label="Close">×</span></div><blockquote></blockquote><textarea placeholder="What do you make of it? (optional)"></textarea><div class="tf"><span class="src"></span><button class="tbtn cancel" type="button">Cancel</button><button class="tbtn primary save" type="button">Save</button></div></div><div class="toast"></div><script>
+(function(){
+var qs=function(x){return document.querySelector(x)},qa=function(x){return [].slice.call(document.querySelectorAll(x))};
+var top=qs('#fab-top');
+if(top){addEventListener('scroll',function(){top.classList.toggle('show',scrollY>600)},{passive:true});
+        top.onclick=function(){scrollTo({top:0,behavior:'smooth'})};}
+var toc=qs('#fab-toc');
+if(toc){toc.classList.add('show');
+        addEventListener('scroll',function(){toc.classList.toggle('show',true)},{passive:true});}
+function closeDrawer(){document.body.classList.remove('drawer-open')}
+if(toc){toc.onclick=function(){document.body.classList.add('drawer-open')};
+        qs('.drawer-bg').onclick=closeDrawer;
+        qa('.drawer a').forEach(function(a){a.addEventListener('click',closeDrawer)});}
+var links=qa('.rail a, .drawer a');
+if(links.length){
+  var map={};links.forEach(function(a){var id=a.getAttribute('href').slice(1);(map[id]=map[id]||[]).push(a)});
+  var cur=null;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){
+      if(cur&&map[cur])map[cur].forEach(function(a){a.classList.remove('on')});
+      cur=e.target.id;
+      if(map[cur])map[cur].forEach(function(a){a.classList.add('on')});
+    }});
+  },{rootMargin:'-10% 0px -80% 0px'});
+  qa('section[id]').forEach(function(x){io.observe(x)});
+}
+var ROOT=document.body.getAttribute('data-root')||'';
+var idx=null,inp=qs('.search-box input'),res=qs('.search-res');
+function openS(){document.body.classList.add('search-open');inp.focus();
+  if(!idx){fetch(ROOT+'search-index.json').then(function(r){return r.json()})
+    .then(function(j){idx=j;run()}).catch(function(){res.innerHTML='<div class=empty>index unavailable</div>'});}}
+function closeS(){document.body.classList.remove('search-open')}
+function run(){
+  if(!idx)return;
+  var q=inp.value.trim().toLowerCase();
+  var hits=!q?idx.slice(0,20):idx.filter(function(e){
+    return (e.t+' '+e.s+' '+e.d).toLowerCase().indexOf(q)>=0}).slice(0,30);
+  res.innerHTML=hits.length?hits.map(function(e){
+    return '<a href="'+ROOT+e.u+'"><div class=st>'+e.t+'</div><div class=ss>'+e.d+' · '+e.s+'</div></a>';
+  }).join(''):'<div class=empty>no matches</div>';}
+if(inp){inp.addEventListener('input',run);
+  qs('.sbtn').onclick=openS;qs('.search-bg').onclick=closeS;
+  addEventListener('keydown',function(e){
+    if(e.key==='/'&&!document.body.classList.contains('search-open')&&
+       document.activeElement.tagName!=='INPUT'){e.preventDefault();openS();}
+    if(e.key==='Escape'){closeS();closeDrawer();}});}
+})();
+
+(function(){
+/* ── thoughts ───────────────────────────────────────────────────────────
+   Select text on any page -> a pill offers to keep it, with a note. Stored
+   in localStorage under one key, so it is private to this browser and
+   survives the nightly rebuild (the store is keyed to the origin, not to
+   the page). Cross-device is deliberately export/import rather than an
+   account: the site is static and has nowhere to put a server. */
+var KEY='plm_thoughts', MIN=12, SYNC=window.PLM_SYNC||null;
+var qs=function(x){return document.querySelector(x)};
+function load(){try{var j=JSON.parse(localStorage.getItem(KEY)||'{}');
+                    return Array.isArray(j.items)?j.items:[]}catch(e){return []}}
+function put(items){try{localStorage.setItem(KEY,JSON.stringify({v:1,items:items}));return 1}
+                    catch(e){return 0}}
+function badge(){var b=qs('.tbadge');if(!b)return;var n=load().length;
+                 b.textContent=n?n:'';b.setAttribute('data-n',n)}
+var toastEl=qs('.toast'),toastT;
+function toast(m){if(!toastEl)return;toastEl.textContent=m;toastEl.classList.add('show');
+  clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('show')},2200)}
+/* ── sync ────────────────────────────────────────────────────────────────
+   When an endpoint is configured the browser copy becomes a cache rather
+   than the record: every page pulls the shared set on load and pushes what
+   it has that the server does not. Everything degrades to local-only if the
+   network or the endpoint is unavailable — a thought is never lost because
+   sync failed, it just has not travelled yet. Deletes are tombstoned server
+   side so they propagate instead of resurrecting from another device. */
+function post(payload,cb){
+  if(!SYNC)return cb&&cb(0);
+  payload.k=SYNC.key;
+  /* text/plain keeps this a "simple request": Apps Script cannot answer the
+     CORS preflight that application/json would trigger. */
+  fetch(SYNC.url,{method:'POST',mode:'cors',redirect:'follow',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify(payload)})
+    .then(function(r){return r.json()}).then(function(j){cb&&cb(!j.error)})
+    .catch(function(){cb&&cb(0)});
+}
+function pull(cb){
+  if(!SYNC)return cb&&cb(null);
+  fetch(SYNC.url+'?k='+encodeURIComponent(SYNC.key)+'&_='+Date.now(),
+        {mode:'cors',redirect:'follow'})
+    .then(function(r){return r.json()})
+    .then(function(j){cb&&cb(j&&j.items?j.items:null)})
+    .catch(function(){cb&&cb(null)});
+}
+function merge(remote){
+  /* union by id, newest timestamp wins; anything local the server has not
+     seen is pushed up so a thought written offline still arrives. */
+  var local=load(),seen={},out=[];
+  remote.forEach(function(i){seen[i.id]=i});
+  var missing=local.filter(function(i){return !seen[i.id]});
+  local.forEach(function(i){
+    var r=seen[i.id];
+    if(!r||(i.ts||0)>(r.ts||0))seen[i.id]=i;
+  });
+  for(var k in seen)out.push(seen[k]);
+  out.sort(function(a,b){return (b.ts||0)-(a.ts||0)});
+  put(out);badge();
+  if(missing.length)post({action:'save',items:missing});
+  return out;
+}
+function sync(cb){
+  pull(function(remote){
+    if(remote)merge(remote);
+    cb&&cb(!!remote);
+  });
+}
+window.plmThoughts={load:load,put:put,toast:toast,badge:badge,
+                    sync:sync,post:post,enabled:!!SYNC};
+
+/* index.html is a copy of the newest digest, so its own address points at
+   whatever is newest — a thought saved there must record the dated page. */
+function permalink(){
+  var b=document.body,c=b.getAttribute('data-canon');
+  if(!c)return location.href.split('#')[0];
+  try{return new URL((b.getAttribute('data-root')||'')+c,location.href).href}
+  catch(e){return location.href.split('#')[0]}
+}
+var pill=qs('.tpill'),comp=qs('.tcomp'),pending=null;
+if(pill&&comp){
+  var ta=comp.querySelector('textarea'),quoteEl=comp.querySelector('blockquote'),
+      srcEl=comp.querySelector('.src');
+  /* asked per selection, not cached at load: a touchscreen laptop can switch
+     between pointer types, and the answer decides which side of the selection
+     the pill goes on. */
+  function coarse(){return matchMedia('(pointer:coarse)').matches}
+
+  function sectionOf(node){
+    var el=node&&node.nodeType===1?node:(node&&node.parentElement);
+    if(!el||!el.closest)return '';
+    if(el.closest('.tcomp,header.top,.rail,.drawer,.search-box'))return null; /* not content */
+    var sec=el.closest('section[id]');
+    if(sec){var h=sec.querySelector('h2,h3');if(h)return h.textContent.trim()}
+    return '';
+  }
+  function hide(){pill.classList.remove('show')}
+  function onSelect(){
+    var s=getSelection();
+    if(!s||s.isCollapsed||!s.rangeCount)return hide();
+    var txt=s.toString().replace(/\s+/g,' ').trim();
+    if(txt.length<MIN)return hide();
+    var r=s.getRangeAt(0), sec=sectionOf(r.startContainer);
+    if(sec===null)return hide();                      /* selection in chrome, not prose */
+    var rect=r.getBoundingClientRect();
+    if(!rect.width&&!rect.height)return hide();
+    pending={q:txt,s:sec};
+    pill.classList.add('show');
+    var pw=pill.offsetWidth,ph=pill.offsetHeight,
+        x=rect.left+rect.width/2+scrollX,
+        /* on touch devices the OS callout sits above the selection, so go below */
+        y=coarse()?(rect.bottom+scrollY+14):(rect.top+scrollY-ph-10);
+    x=Math.max(8+pw/2,Math.min(x,innerWidth-8-pw/2));
+    if(y<scrollY+4)y=rect.bottom+scrollY+12;
+    pill.style.left=(x-pw/2)+'px';pill.style.top=y+'px';
+  }
+  document.addEventListener('mouseup',function(){setTimeout(onSelect,10)});
+  document.addEventListener('touchend',function(){setTimeout(onSelect,260)});
+  document.addEventListener('selectionchange',function(){
+    var s=getSelection();if(!s||s.isCollapsed)hide()});
+  addEventListener('scroll',function(){if(pill.classList.contains('show'))hide()},{passive:true});
+
+  /* keep the selection alive when the pill is tapped */
+  pill.addEventListener('pointerdown',function(e){e.preventDefault()});
+  pill.addEventListener('click',function(){
+    if(!pending)return;
+    quoteEl.textContent=pending.q;
+    srcEl.textContent=(pending.s?pending.s+' · ':'')+document.title.replace(/^PodcastLM — /,'');
+    ta.value='';hide();document.body.classList.add('tcomp-open');
+    setTimeout(function(){ta.focus()},60);
+  });
+  function close(){document.body.classList.remove('tcomp-open');
+                   var s=getSelection();if(s)s.removeAllRanges()}
+  comp.querySelector('.x').onclick=close;
+  qs('.tcomp-bg').onclick=close;
+  comp.querySelector('.cancel').onclick=close;
+  comp.querySelector('.save').onclick=function(){
+    if(!pending)return close();
+    var items=load(),rec={id:'t'+Date.now()+Math.random().toString(36).slice(2,6),
+      q:pending.q,n:ta.value.trim(),s:pending.s||'',
+      t:document.title.replace(/^PodcastLM — /,''),u:permalink(),ts:Date.now()};
+    items.unshift(rec);
+    var ok=put(items);
+    toast(ok?(SYNC?'Saved · syncing…':'Saved to Thoughts')
+            :'Could not save — storage is full');
+    if(ok&&SYNC)post({action:'save',items:[rec]},function(sent){
+      if(sent)toast('Saved to all your devices');
+      else toast('Saved here — will sync when reachable');
+    });
+    badge();close();mark();
+  };
+  addEventListener('keydown',function(e){
+    if(e.key==='Escape')close();
+    if((e.metaKey||e.ctrlKey)&&e.key==='Enter'&&document.body.classList.contains('tcomp-open'))
+      comp.querySelector('.save').click();
+  });
+
+  /* re-mark passages saved from THIS page. Only when the quote sits inside a
+     single text node — spanning elements would mean rewriting markup, and a
+     highlight is never worth corrupting the page it decorates. */
+  function mark(){
+    var here=permalink(),
+        want=load().filter(function(i){return i.u===here}).map(function(i){return i.q});
+    if(!want.length)return;
+    var w=document.createTreeWalker(qs('.layout')||document.body,NodeFilter.SHOW_TEXT),
+        nodes=[],n;
+    while((n=w.nextNode()))if(n.nodeValue.trim().length>MIN&&
+        !(n.parentElement&&n.parentElement.closest('mark.tmark,script,style')))nodes.push(n);
+    want.forEach(function(q){
+      for(var i=0;i<nodes.length;i++){
+        var idx=nodes[i].nodeValue.indexOf(q);
+        if(idx<0)continue;
+        var r=document.createRange();
+        r.setStart(nodes[i],idx);r.setEnd(nodes[i],idx+q.length);
+        var m=document.createElement('mark');m.className='tmark';
+        try{r.surroundContents(m)}catch(e){}
+        return;
+      }
+    });
+  }
+  mark();
+}
+badge();
+/* pull on every page so a thought saved on the phone shows up marked on the
+   laptop; re-mark afterwards in case the pull brought new ones for this page */
+if(SYNC)sync(function(){badge();if(pill&&comp)mark();});
+})();
+</script></body></html>
